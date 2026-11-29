@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "graph_name": "zephyr",
+    "sink_type": "COPY_SINK",
+    "max_hops": 5,
+    "source_run": "v2_20260413_1952_COPY_SINK_maxhop5_anyfile__zephyr_nolimit_hop1..5"
+  },
+  "expected": {
+    "count": 9,
+    "required_file_lines": [
+      "toy_copy_sink/src/main.c:49",
+      "zs01_strlen_chain/src/main.c:44",
+      "toy_copy_sink/src/main.c:59",
+      "toy_copy_sink/src/main.c:93",
+      "fp_copy_sink/src/main.c:61",
+      "toy_copy_sink/src/main.c:70",
+      "toy_copy_sink/src/main.c:81",
+      "fp_copy_sink/src/main.c:87",
+      "zs02_buf_size/src/main.c:46",
+      "subsys/bluetooth/audio/tbs.c:1735",
+      "subsys/bluetooth/mesh/blob_io_flash.c:174"
+    ],
+    "safe_file_lines": [
+      "toy_copy_sink/src/main.c:122"
+    ],
+    "forbidden_file_lines": [
+      "subsys/bluetooth/audio/Kconfig.pacs:10",
+      "subsys/bluetooth/audio/csip_set_member.c:260",
+      "subsys/bluetooth/audio/csip_set_member.c:261",
+      "drivers/sensor/st/lsm6dsv16x/lsm6dsv16x_rtio_stream.c:606",
+      "drivers/sensor/st/lsm6dsv16x/lsm6dsv16x_rtio_stream.c:478"
+    ]
+  }
+}

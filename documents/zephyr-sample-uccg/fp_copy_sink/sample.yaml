@@ -1,0 +1,6 @@
+sample:
+  name: UCCG False-Positive Regression Test
+  description: >
+    Verifies struct-field-size propagation does not fire on structs whose
+    addr field is unrelated to CONFIG_UCCG_ADDR_LEN.  FP-01 must be
+    detected; FP-02 and FP-03 must not.

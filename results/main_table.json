@@ -1,0 +1,42 @@
+{
+  "artifact": "UCCG",
+  "submission": "CCS 2026 anonymous",
+  "main_results": [
+    {
+      "dataset": "Zephyr",
+      "metric": "Total graph nodes",
+      "value": 1286531,
+      "source": "documents/summary/resultZephyr/graph/zephyr_graph_summary.json"
+    },
+    {
+      "dataset": "Zephyr",
+      "metric": "Total graph edges",
+      "value": 2466407,
+      "source": "documents/summary/resultZephyr/graph/zephyr_graph_summary.json"
+    },
+    {
+      "dataset": "U-Boot",
+      "metric": "Total graph nodes",
+      "value": 1582712,
+      "source": "documents/summary/resultUboot/graph/uboot_graph_summary.json"
+    },
+    {
+      "dataset": "U-Boot",
+      "metric": "Total graph edges",
+      "value": 2559925,
+      "source": "documents/summary/resultUboot/graph/uboot_graph_summary.json"
+    },
+    {
+      "dataset": "Zephyr 3.7",
+      "metric": "CVE path coverage",
+      "value": "8/9",
+      "source": "documents/summary/resultZephyr/discovery/zephyr37_CVE_coverage.json"
+    },
+    {
+      "dataset": "Zephyr 3.6",
+      "metric": "CVE path coverage",
+      "value": "8/9",
+      "source": "documents/summary/resultZephyr/discovery/zephyr36_CVE_coverage.json"
+    }
+  ]
+}

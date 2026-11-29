@@ -1,0 +1,151 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_table",
+  "generated_at": "2026-04-19T10:22:11.975214",
+  "graph_name": "zephyr",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "zephyr",
+      "hop": 1,
+      "scenario": "all",
+      "safe_rows": 46,
+      "unsafe_rows": 22,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.676471
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 1,
+      "scenario": "P1_only",
+      "safe_rows": 14,
+      "unsafe_rows": 54,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.205882
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 1,
+      "scenario": "P2_only",
+      "safe_rows": 26,
+      "unsafe_rows": 42,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.382353
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 1,
+      "scenario": "P3_only",
+      "safe_rows": 8,
+      "unsafe_rows": 60,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.117647
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 2,
+      "scenario": "all",
+      "safe_rows": 114,
+      "unsafe_rows": 99,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.535211
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 2,
+      "scenario": "P1_only",
+      "safe_rows": 114,
+      "unsafe_rows": 99,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.535211
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 2,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 213,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 2,
+      "scenario": "P3_only",
+      "safe_rows": 7,
+      "unsafe_rows": 206,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.032864
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 3,
+      "scenario": "all",
+      "safe_rows": 236,
+      "unsafe_rows": 112,
+      "recall_vuln": 0.5,
+      "triage_reduction": 0.678161
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 3,
+      "scenario": "P1_only",
+      "safe_rows": 235,
+      "unsafe_rows": 113,
+      "recall_vuln": 0.5,
+      "triage_reduction": 0.675287
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 3,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 348,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "zephyr",
+      "hop": 3,
+      "scenario": "P3_only",
+      "safe_rows": 6,
+      "unsafe_rows": 342,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.017241
+    }
+  ],
+  "total_table": [
+    {
+      "graph_name": "zephyr",
+      "scenario": "all",
+      "safe_rows": 396,
+      "unsafe_rows": 233,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.629571
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "P1_only",
+      "safe_rows": 363,
+      "unsafe_rows": 266,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.577107
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "P2_only",
+      "safe_rows": 26,
+      "unsafe_rows": 603,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.041335
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "P3_only",
+      "safe_rows": 21,
+      "unsafe_rows": 608,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.033386
+    }
+  ]
+}

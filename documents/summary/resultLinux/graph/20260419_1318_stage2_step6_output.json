@@ -1,0 +1,31 @@
+{
+  "step": "1.6",
+  "step_name": "Create Edges",
+  "total_edges": 29280052,
+  "total_CALLS": 4070551,
+  "total_DEFINES": 1544755,
+  "total_USES": 13819180,
+  "total_DATA_FLOW": 5073919,
+  "total_RESULT_FLOWS_TO": 3031453,
+  "total_CONTAINED_IN": 18803,
+  "total_CONTAINS": 707545,
+  "total_AFFECTS": 11647,
+  "total_CONTROLS": 150571,
+  "execution_time_seconds": 580.76,
+  "execution_time_formatted": "9m 40s",
+  "edges_dir": "$PROJECT_ROOT/pipeline/output/20260419_1318_stage2_step6_edges",
+  "edge_files": {
+    "CALLS": "CALLS.jsonl",
+    "DEFINES": "DEFINES.jsonl",
+    "USES": "USES.jsonl",
+    "DATA_FLOW": "DATA_FLOW.jsonl",
+    "RESULT_FLOWS_TO": "RESULT_FLOWS_TO.jsonl",
+    "CONTAINED_IN": "CONTAINED_IN.jsonl",
+    "CONTAINS": "CONTAINS.jsonl",
+    "AFFECTS": "AFFECTS.jsonl",
+    "CONTROLS": "CONTROLS.jsonl",
+    "TYPE_CONTAINS": "TYPE_CONTAINS.jsonl",
+    "INSTANCE_OF": "INSTANCE_OF.jsonl"
+  },
+  "graph_name": "linux"
+}

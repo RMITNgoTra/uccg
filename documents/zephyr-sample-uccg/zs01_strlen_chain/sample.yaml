@@ -1,0 +1,10 @@
+sample:
+  name: UCCG ZS-01 strlen-chain
+tests:
+  sample.uccg.zs01_strlen_chain:
+    tags: uccg
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "UCCG ZS-01"

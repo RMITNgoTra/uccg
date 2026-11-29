@@ -1,0 +1,160 @@
+{
+  "kind": "copy_sink_hops_merged_summary",
+  "generated_at": "2026-04-19T02:46:35.843273+00:00",
+  "inputs": [
+    {
+      "hop": 1,
+      "path": "$PROJECT_ROOT/uccg_discovery/output/v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop1.json"
+    },
+    {
+      "hop": 2,
+      "path": "$PROJECT_ROOT/uccg_discovery/output/v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop2.json"
+    },
+    {
+      "hop": 3,
+      "path": "$PROJECT_ROOT/uccg_discovery/output/v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop3.json"
+    }
+  ],
+  "meta": {
+    "graph_name": "uboot",
+    "sink_type": "COPY_SINK",
+    "max_hop_allow": 3,
+    "ground_truth_filter_enabled": true,
+    "raw_candidate_count": 292,
+    "sanitizer_candidate_count": 158,
+    "post_sanitizer_count": 158,
+    "discovery_elapsed_seconds": 358.32
+  },
+  "merged_counts": {
+    "total_rows": 158,
+    "safe_rows": 69,
+    "unsafe_rows": 89,
+    "ground_truth_safe_count": 141,
+    "ground_truth_vuln_count": 17,
+    "ground_truth_pending_count": 0,
+    "accuracy_labeled_count": 158,
+    "accuracy_correct": 84,
+    "confusion_tp": 16,
+    "confusion_fp": 73,
+    "confusion_tn": 68,
+    "confusion_fn": 1,
+    "accuracy": 0.5316,
+    "precision_vuln": 0.1798,
+    "recall_vuln": 0.9412
+  },
+  "per_pattern_merged": [
+    {
+      "p_index": 1,
+      "pattern": "P1_sizeof",
+      "fire": 37,
+      "safe_match_count": 37,
+      "false_safe_count": 0,
+      "soundness": 1.0
+    },
+    {
+      "p_index": 2,
+      "pattern": "P2_config_size_naming",
+      "fire": 10,
+      "safe_match_count": 10,
+      "false_safe_count": 0,
+      "soundness": 1.0
+    },
+    {
+      "p_index": 3,
+      "pattern": "P3_bounded_format",
+      "fire": 22,
+      "safe_match_count": 21,
+      "false_safe_count": 1,
+      "soundness": 0.9545
+    }
+  ],
+  "per_hop": [
+    {
+      "hop": 1,
+      "path": "$PROJECT_ROOT/uccg_discovery/output/v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop1.json",
+      "file": "v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop1.json",
+      "total_rows": 53,
+      "safe_rows": 32,
+      "unsafe_rows": 21,
+      "ground_truth_safe_count": 52,
+      "ground_truth_vuln_count": 1,
+      "ground_truth_pending_count": 0,
+      "accuracy_labeled_count": 53,
+      "accuracy_correct": 31,
+      "confusion_tp": 0,
+      "confusion_fp": 21,
+      "confusion_tn": 31,
+      "confusion_fn": 1,
+      "graph_name": "uboot",
+      "sink_type": "COPY_SINK",
+      "max_hop_allow": 3,
+      "accuracy": 0.5849,
+      "precision_vuln": 0.0,
+      "recall_vuln": 0.0,
+      "raw_candidate_count": 292,
+      "sanitizer_candidate_count": 158,
+      "post_sanitizer_count": 158,
+      "post_dedup_count": 53,
+      "distinct_config_count": 29,
+      "distinct_sink_count": 53
+    },
+    {
+      "hop": 2,
+      "path": "$PROJECT_ROOT/uccg_discovery/output/v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop2.json",
+      "file": "v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop2.json",
+      "total_rows": 50,
+      "safe_rows": 13,
+      "unsafe_rows": 37,
+      "ground_truth_safe_count": 34,
+      "ground_truth_vuln_count": 16,
+      "ground_truth_pending_count": 0,
+      "accuracy_labeled_count": 50,
+      "accuracy_correct": 29,
+      "confusion_tp": 16,
+      "confusion_fp": 21,
+      "confusion_tn": 13,
+      "confusion_fn": 0,
+      "graph_name": "uboot",
+      "sink_type": "COPY_SINK",
+      "max_hop_allow": 3,
+      "accuracy": 0.58,
+      "precision_vuln": 0.4324,
+      "recall_vuln": 1.0,
+      "raw_candidate_count": 292,
+      "sanitizer_candidate_count": 158,
+      "post_sanitizer_count": 158,
+      "post_dedup_count": 50,
+      "distinct_config_count": 17,
+      "distinct_sink_count": 50
+    },
+    {
+      "hop": 3,
+      "path": "$PROJECT_ROOT/uccg_discovery/output/v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop3.json",
+      "file": "v2_20260419_0946_COPY_SINK_maxhop3_anyfile__uboot_nolimit_hop3.json",
+      "total_rows": 55,
+      "safe_rows": 24,
+      "unsafe_rows": 31,
+      "ground_truth_safe_count": 55,
+      "ground_truth_vuln_count": 0,
+      "ground_truth_pending_count": 0,
+      "accuracy_labeled_count": 55,
+      "accuracy_correct": 24,
+      "confusion_tp": 0,
+      "confusion_fp": 31,
+      "confusion_tn": 24,
+      "confusion_fn": 0,
+      "graph_name": "uboot",
+      "sink_type": "COPY_SINK",
+      "max_hop_allow": 3,
+      "accuracy": 0.4364,
+      "precision_vuln": 0.0,
+      "recall_vuln": null,
+      "raw_candidate_count": 292,
+      "sanitizer_candidate_count": 158,
+      "post_sanitizer_count": 158,
+      "post_dedup_count": 55,
+      "distinct_config_count": 22,
+      "distinct_sink_count": 55
+    }
+  ]
+}

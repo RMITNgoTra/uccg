@@ -1,0 +1,41 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_table_total",
+  "generated_at": "2026-04-19T15:25:08.248106",
+  "graph_name": "linux",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "linux",
+      "scenario": "all",
+      "safe_rows": 63,
+      "unsafe_rows": 32,
+      "recall_vuln": null,
+      "triage_reduction": 0.663158
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "P1_only",
+      "safe_rows": 54,
+      "unsafe_rows": 41,
+      "recall_vuln": null,
+      "triage_reduction": 0.568421
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 95,
+      "recall_vuln": null,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "P3_only",
+      "safe_rows": 9,
+      "unsafe_rows": 86,
+      "recall_vuln": null,
+      "triage_reduction": 0.094737
+    }
+  ]
+}

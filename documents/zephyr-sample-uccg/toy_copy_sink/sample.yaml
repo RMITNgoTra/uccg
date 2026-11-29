@@ -1,0 +1,10 @@
+sample:
+  name: UCCG toy copy sink 3-hop
+tests:
+  sample.uccg.toy_copy_sink_3hop:
+    tags: uccg
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "UCCG toy"

@@ -1,0 +1,18 @@
+{
+  "tool": "Joern",
+  "version": "4.0.516",
+  "target": "zephyr",
+  "commit_hash": "8bb2b52f",
+  "build_time_seconds": 1194.0,
+  "query_time_seconds": 142.04,
+  "query_timestamp": "2026-04-16T23:04:33.245435",
+  "nodes": {
+    "Method": 131757,
+    "Call": 1450792,
+    "Identifier": 1144433,
+    "total": 2726982
+  },
+  "has_config_param_nodes": false,
+  "config_param_count": 0,
+  "config_identifier_count": 10645
+}

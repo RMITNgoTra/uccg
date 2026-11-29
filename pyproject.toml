@@ -1,0 +1,16 @@
+[project]
+name = "uccg"
+version = "0.1.0"
+description = "Processing pipeline for code and config analysis"
+requires-python = ">=3.8"
+dependencies = [
+    "chardet>=5.0.0",
+    "neo4j>=5.0.0",
+    "pyyaml>=6.0.1",
+    "tree-sitter>=0.21.0",
+    "tree-sitter-c>=0.21.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

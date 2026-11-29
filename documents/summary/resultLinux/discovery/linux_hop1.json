@@ -1,0 +1,618 @@
+{
+  "summary": {
+    "graph_name": "linux",
+    "database": "neo4j",
+    "sink_type": "COPY_SINK",
+    "max_hop_allow": 3,
+    "hop": 1,
+    "file_prefix": null,
+    "limit": null,
+    "ground_truth_filter_enabled": false,
+    "raw_candidate_count": 154,
+    "sanitizer_candidate_count": 154,
+    "post_sanitizer_count": 154,
+    "post_dedup_count": 4,
+    "total_rows": 4,
+    "safe_rows": 2,
+    "ground_truth_safe_count": 4,
+    "unsafe_rows": 2,
+    "ground_truth_vuln_count": 0,
+    "ground_truth_pending_count": 0,
+    "distinct_config_count": 4,
+    "distinct_sink_count": 4,
+    "accuracy_labeled_count": 4,
+    "accuracy_correct": 2,
+    "accuracy": 0.5,
+    "confusion_tp": 0,
+    "confusion_fp": 2,
+    "confusion_tn": 2,
+    "confusion_fn": 0,
+    "precision_vuln": 0.0,
+    "recall_vuln": null,
+    "discovery_elapsed_seconds": 1210.29,
+    "per_pattern_stats": [
+      {
+        "p_index": 1,
+        "pattern": "P1_sizeof",
+        "fire": 1,
+        "safe_match_count": 1,
+        "false_safe_count": 0,
+        "soundness": 1.0
+      },
+      {
+        "p_index": 2,
+        "pattern": "P2_config_size_naming",
+        "fire": 0,
+        "safe_match_count": 0,
+        "false_safe_count": 0,
+        "soundness": null
+      },
+      {
+        "p_index": 3,
+        "pattern": "P3_bounded_format",
+        "fire": 1,
+        "safe_match_count": 1,
+        "false_safe_count": 0,
+        "soundness": 1.0
+      }
+    ],
+    "sanitizer_ablation_table": [
+      {
+        "graph_name": "linux",
+        "hop": 1,
+        "scenario": "P1_sizeof",
+        "safe_rows": 0,
+        "unsafe_rows": 4,
+        "recall_vuln": null,
+        "triage_reduction": 0.0
+      },
+      {
+        "graph_name": "linux",
+        "hop": 1,
+        "scenario": "P2_config_size_naming",
+        "safe_rows": 0,
+        "unsafe_rows": 4,
+        "recall_vuln": null,
+        "triage_reduction": 0.0
+      },
+      {
+        "graph_name": "linux",
+        "hop": 1,
+        "scenario": "P3_bounded_format",
+        "safe_rows": 0,
+        "unsafe_rows": 4,
+        "recall_vuln": null,
+        "triage_reduction": 0.0
+      }
+    ],
+    "sanitizer_ablation_table_disabled": [
+      {
+        "graph_name": "linux",
+        "hop": 1,
+        "scenario": "P1_sizeof",
+        "disabled_p_index": null,
+        "disabled_pattern": null,
+        "safe_rows": 0,
+        "unsafe_rows": 4,
+        "recall_vuln": null,
+        "triage_reduction": 0.0,
+        "safe_rows_delta_vs_all": 0
+      },
+      {
+        "graph_name": "linux",
+        "hop": 1,
+        "scenario": "P2_config_size_naming",
+        "disabled_p_index": null,
+        "disabled_pattern": null,
+        "safe_rows": 0,
+        "unsafe_rows": 4,
+        "recall_vuln": null,
+        "triage_reduction": 0.0,
+        "safe_rows_delta_vs_all": 0
+      },
+      {
+        "graph_name": "linux",
+        "hop": 1,
+        "scenario": "P3_bounded_format",
+        "disabled_p_index": null,
+        "disabled_pattern": null,
+        "safe_rows": 0,
+        "unsafe_rows": 4,
+        "recall_vuln": null,
+        "triage_reduction": 0.0,
+        "safe_rows_delta_vs_all": 0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "triage": "vuln",
+      "ground_truth": "safe",
+      "correctness": true,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "bool",
+        "depends_on": "ATM_ENI_TUNE_BURST",
+        "dependent_count": 0,
+        "graph_name": "linux",
+        "dependency_depth": 4,
+        "source_file": "drivers/atm/Kconfig:88",
+        "selects": "[]",
+        "help": "Burst sixteen words at once in the send direction. This may work\nwith recent PCI chipsets, but is known to fail with older chipsets.",
+        "depends_on_all": [
+          "CONFIG_ATM_ENI",
+          "CONFIG_ATM_ENI_TUNE_BURST",
+          "CONFIG_MMU",
+          "CONFIG_PCI"
+        ],
+        "menu_path": "[]",
+        "name": "CONFIG_ATM_ENI_BURST_TX_16W",
+        "location": "drivers/atm/Kconfig:88",
+        "id": "CONFIG:CONFIG_ATM_ENI_BURST_TX_16W",
+        "prompt": "Enable 16W TX bursts (discouraged)",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/atm/eni.c",
+        "graph_name": "linux",
+        "operation_type": "COPY_SINK",
+        "line": 2096,
+        "call_count": 1,
+        "name": "sprintf",
+        "column": 8,
+        "sink_type": "COPY_SINK",
+        "arguments": "[\"page\", \"\\\"%4sBursts: TX\\\"\\n#if\", \"!defined(CONFIG_ATM_ENI_BURST_TX_16W) && \\\\\\n!defined(CONFIG_ATM_ENI_BURST_TX_8W) && \\\\\\n!defined(CONFIG\", \"\\\"\\\"\"]",
+        "id": "O:drivers/atm/eni.c:2096:sprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": {
+        "args": "",
+        "init": "",
+        "var_type": "char*",
+        "file": "drivers/atm/eni.c",
+        "line": 2082,
+        "name": "page",
+        "text": "",
+        "type": "Variable"
+      },
+      "len_def_node": null,
+      "len_source": "macro_expression",
+      "len_macro_name": "CONFIG_ATM_ENI_BURST_TX_16W",
+      "path_node_count": 2,
+      "path_rel_count": 1,
+      "path_nodes": [
+        {
+          "value_type": "bool",
+          "depends_on": "ATM_ENI_TUNE_BURST",
+          "dependent_count": 0,
+          "graph_name": "linux",
+          "dependency_depth": 4,
+          "source_file": "drivers/atm/Kconfig:88",
+          "selects": "[]",
+          "help": "Burst sixteen words at once in the send direction. This may work\nwith recent PCI chipsets, but is known to fail with older chipsets.",
+          "depends_on_all": [
+            "CONFIG_ATM_ENI",
+            "CONFIG_ATM_ENI_TUNE_BURST",
+            "CONFIG_MMU",
+            "CONFIG_PCI"
+          ],
+          "menu_path": "[]",
+          "name": "CONFIG_ATM_ENI_BURST_TX_16W",
+          "location": "drivers/atm/Kconfig:88",
+          "id": "CONFIG:CONFIG_ATM_ENI_BURST_TX_16W",
+          "prompt": "Enable 16W TX bursts (discouraged)",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/atm/eni.c",
+          "graph_name": "linux",
+          "operation_type": "COPY_SINK",
+          "line": 2096,
+          "call_count": 1,
+          "name": "sprintf",
+          "column": 8,
+          "sink_type": "COPY_SINK",
+          "arguments": "[\"page\", \"\\\"%4sBursts: TX\\\"\\n#if\", \"!defined(CONFIG_ATM_ENI_BURST_TX_16W) && \\\\\\n!defined(CONFIG_ATM_ENI_BURST_TX_8W) && \\\\\\n!defined(CONFIG\", \"\\\"\\\"\"]",
+          "id": "O:drivers/atm/eni.c:2096:sprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_ATM_ENI_BURST_TX_16W",
+          "end_node_id": "O:drivers/atm/eni.c:2096:sprintf"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "safe",
+      "correctness": true,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "bool",
+        "depends_on": "SCSI_ACORNSCSI_3",
+        "dependent_count": 0,
+        "graph_name": "linux",
+        "dependency_depth": 4,
+        "source_file": "drivers/scsi/arm/Kconfig:13",
+        "selects": "[]",
+        "help": "Say Y here to enable synchronous transfer negotiation with all\ntargets on the Acorn SCSI card.",
+        "depends_on_all": [
+          "CONFIG_ARCH_ACORN",
+          "CONFIG_BLOCK",
+          "CONFIG_SCSI",
+          "CONFIG_SCSI_ACORNSCSI_3"
+        ],
+        "menu_path": "[]",
+        "name": "CONFIG_SCSI_ACORNSCSI_SYNC",
+        "location": "drivers/scsi/arm/Kconfig:13",
+        "id": "CONFIG:CONFIG_SCSI_ACORNSCSI_SYNC",
+        "prompt": "Support SCSI 2 Synchronous Transfers",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/scsi/arm/acornscsi.c",
+        "graph_name": "linux",
+        "operation_type": "COPY_SINK",
+        "call_count": 1,
+        "line": 2688,
+        "name": "sprintf",
+        "column": 6,
+        "sink_type": "COPY_SINK",
+        "arguments": "[\"string\", \"\\\"%s at port %08lX irq %d v%d.%d.%d\\\"\\n#ifdef CONFIG_SCSI_ACORNSCSI_SYNC\\n\\\" SYNC\\\"\\n#endif\\n#if (DEBUG & DE\", \"\\\"\\n#endif\", \"host->hostt->name\", \"host->io_port\", \"host->irq\", \"VER_MAJOR\", \"VER_MINOR\", \"VER_PATCH\"]",
+        "id": "O:drivers/scsi/arm/acornscsi.c:2688:sprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": {
+        "args": "",
+        "init": "",
+        "var_type": "char*",
+        "file": "drivers/scsi/arm/acornscsi.c",
+        "line": 2684,
+        "name": "string",
+        "text": "",
+        "type": "Variable"
+      },
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 2,
+      "path_rel_count": 1,
+      "path_nodes": [
+        {
+          "value_type": "bool",
+          "depends_on": "SCSI_ACORNSCSI_3",
+          "dependent_count": 0,
+          "graph_name": "linux",
+          "dependency_depth": 4,
+          "source_file": "drivers/scsi/arm/Kconfig:13",
+          "selects": "[]",
+          "help": "Say Y here to enable synchronous transfer negotiation with all\ntargets on the Acorn SCSI card.",
+          "depends_on_all": [
+            "CONFIG_ARCH_ACORN",
+            "CONFIG_BLOCK",
+            "CONFIG_SCSI",
+            "CONFIG_SCSI_ACORNSCSI_3"
+          ],
+          "menu_path": "[]",
+          "name": "CONFIG_SCSI_ACORNSCSI_SYNC",
+          "location": "drivers/scsi/arm/Kconfig:13",
+          "id": "CONFIG:CONFIG_SCSI_ACORNSCSI_SYNC",
+          "prompt": "Support SCSI 2 Synchronous Transfers",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/scsi/arm/acornscsi.c",
+          "graph_name": "linux",
+          "operation_type": "COPY_SINK",
+          "call_count": 1,
+          "line": 2688,
+          "name": "sprintf",
+          "column": 6,
+          "sink_type": "COPY_SINK",
+          "arguments": "[\"string\", \"\\\"%s at port %08lX irq %d v%d.%d.%d\\\"\\n#ifdef CONFIG_SCSI_ACORNSCSI_SYNC\\n\\\" SYNC\\\"\\n#endif\\n#if (DEBUG & DE\", \"\\\"\\n#endif\", \"host->hostt->name\", \"host->io_port\", \"host->irq\", \"VER_MAJOR\", \"VER_MINOR\", \"VER_PATCH\"]",
+          "id": "O:drivers/scsi/arm/acornscsi.c:2688:sprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SCSI_ACORNSCSI_SYNC",
+          "end_node_id": "O:drivers/scsi/arm/acornscsi.c:2688:sprintf"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "safe",
+      "correctness": true,
+      "sanitizer": "P3_bounded_format",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "string",
+        "depends_on": "DRM_PANIC_SCREEN_QR_CODE",
+        "dependent_count": 0,
+        "graph_name": "linux",
+        "dependency_depth": 7,
+        "source_file": "drivers/gpu/drm/Kconfig:112",
+        "selects": "[]",
+        "help": "This option sets the base URL to report the kernel panic. If it's set\nthe QR code will contain the URL and the kmsg compressed with zlib as\na URL parameter. If it's empty, the QR code will contain the kmsg as\nuncompressed text only.\nThere is a demo code in javascript, to decode and uncompress the kmsg\ndata from the URL parameter at https://github.com/kdj0c/panic_report",
+        "depends_on_all": [
+          "CONFIG_CC_HAS_WORKING_NOSANITIZE_ADDRESS",
+          "CONFIG_DRM",
+          "CONFIG_DRM_PANIC",
+          "CONFIG_DRM_PANIC_SCREEN_QR_CODE",
+          "CONFIG_KASAN_SW_TAGS",
+          "CONFIG_PRINTK",
+          "CONFIG_RUST"
+        ],
+        "menu_path": "[]",
+        "name": "CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL",
+        "location": "drivers/gpu/drm/Kconfig:112",
+        "id": "CONFIG:CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL",
+        "prompt": "Base URL of the QR code in the panic screen",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/gpu/drm/drm_panic.c",
+        "graph_name": "linux",
+        "operation_type": "COPY_SINK",
+        "call_count": 1,
+        "line": 659,
+        "name": "snprintf",
+        "column": 11,
+        "sink_type": "COPY_SINK",
+        "arguments": "[\"url\", \"sizeof(url)\", \"CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL \\\"?a=%s&v=%s&z=\\\"\", \"utsname()->machine\", \"utsname()->release\"]",
+        "id": "O:drivers/gpu/drm/drm_panic.c:659:snprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": {
+        "args": "",
+        "init": "",
+        "var_type": "char*",
+        "file": "drivers/gpu/drm/drm_panic.c",
+        "line": 654,
+        "name": "url",
+        "text": "",
+        "type": "Variable"
+      },
+      "len_def_node": null,
+      "len_source": "macro_expression",
+      "len_macro_name": "CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL",
+      "path_node_count": 2,
+      "path_rel_count": 1,
+      "path_nodes": [
+        {
+          "value_type": "string",
+          "depends_on": "DRM_PANIC_SCREEN_QR_CODE",
+          "dependent_count": 0,
+          "graph_name": "linux",
+          "dependency_depth": 7,
+          "source_file": "drivers/gpu/drm/Kconfig:112",
+          "selects": "[]",
+          "help": "This option sets the base URL to report the kernel panic. If it's set\nthe QR code will contain the URL and the kmsg compressed with zlib as\na URL parameter. If it's empty, the QR code will contain the kmsg as\nuncompressed text only.\nThere is a demo code in javascript, to decode and uncompress the kmsg\ndata from the URL parameter at https://github.com/kdj0c/panic_report",
+          "depends_on_all": [
+            "CONFIG_CC_HAS_WORKING_NOSANITIZE_ADDRESS",
+            "CONFIG_DRM",
+            "CONFIG_DRM_PANIC",
+            "CONFIG_DRM_PANIC_SCREEN_QR_CODE",
+            "CONFIG_KASAN_SW_TAGS",
+            "CONFIG_PRINTK",
+            "CONFIG_RUST"
+          ],
+          "menu_path": "[]",
+          "name": "CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL",
+          "location": "drivers/gpu/drm/Kconfig:112",
+          "id": "CONFIG:CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL",
+          "prompt": "Base URL of the QR code in the panic screen",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/gpu/drm/drm_panic.c",
+          "graph_name": "linux",
+          "operation_type": "COPY_SINK",
+          "call_count": 1,
+          "line": 659,
+          "name": "snprintf",
+          "column": 11,
+          "sink_type": "COPY_SINK",
+          "arguments": "[\"url\", \"sizeof(url)\", \"CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL \\\"?a=%s&v=%s&z=\\\"\", \"utsname()->machine\", \"utsname()->release\"]",
+          "id": "O:drivers/gpu/drm/drm_panic.c:659:snprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DRM_PANIC_SCREEN_QR_CODE_URL",
+          "end_node_id": "O:drivers/gpu/drm/drm_panic.c:659:snprintf"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "safe",
+      "correctness": true,
+      "sanitizer": "P1_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "tristate",
+        "dependent_count": 23,
+        "graph_name": "linux",
+        "line": 45,
+        "dependency_depth": 0,
+        "source_file": "arch/xtensa/configs/xip_kc705_defconfig",
+        "selects": "[\"CONFIG_CRYPTO_LIB_SHA1\"]",
+        "help": "Support for IP version 6 (IPv6).",
+        "default": "y",
+        "depends_on_all": [],
+        "menu_path": "[]",
+        "name": "CONFIG_IPV6",
+        "location": "net/ipv6/Kconfig:6",
+        "id": "CONFIG:CONFIG_IPV6",
+        "prompt": "The IPv6 protocol",
+        "value": "n",
+        "dependents_all": [
+          "CONFIG_6LOWPAN",
+          "CONFIG_AF_RXRPC_IPV6",
+          "CONFIG_BRIDGE_EBT_IP6",
+          "CONFIG_IP6_NF_IPTABLES",
+          "CONFIG_IPV6_IOAM6_LWTUNNEL",
+          "CONFIG_IPV6_MROUTE",
+          "CONFIG_IPV6_MROUTE_MULTIPLE_TABLES",
+          "CONFIG_IPV6_PIMSM_V2",
+          "CONFIG_IPV6_RPL_LWTUNNEL",
+          "CONFIG_IPV6_SEG6_BPF",
+          "CONFIG_IPV6_SEG6_HMAC",
+          "CONFIG_IPV6_SEG6_LWTUNNEL",
+          "CONFIG_IP_MROUTE_COMMON",
+          "CONFIG_IP_VS_IPV6",
+          "CONFIG_MPTCP_IPV6",
+          "CONFIG_NETFILTER_XT_MATCH_SOCKET",
+          "CONFIG_NETFILTER_XT_TARGET_TEE",
+          "CONFIG_NET_L3_MASTER_DEV",
+          "CONFIG_NET_VRF",
+          "CONFIG_NFT_REJECT_INET",
+          "CONFIG_NF_TABLES_INET",
+          "CONFIG_RDS_TCP",
+          "CONFIG_XFRM_INTERFACE"
+        ],
+        "menuconfig": "True",
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "net/ipv4/tcp_ipv4.c",
+        "graph_name": "linux",
+        "operation_type": "COPY_SINK",
+        "call_count": 1,
+        "line": 1383,
+        "name": "memcpy",
+        "column": 1,
+        "sink_type": "COPY_SINK",
+        "arguments": "[\"&key->addr\", \"addr\", \"(IS_ENABLED(CONFIG_IPV6) && family == AF_INET6) ? sizeof(struct in6_addr) :\\nsizeof(struct in_addr)\"]",
+        "id": "O:net/ipv4/tcp_ipv4.c:1383:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": "macro_expression",
+      "len_macro_name": "IS_ENABLED",
+      "path_node_count": 2,
+      "path_rel_count": 1,
+      "path_nodes": [
+        {
+          "value_type": "tristate",
+          "dependent_count": 23,
+          "graph_name": "linux",
+          "line": 45,
+          "dependency_depth": 0,
+          "source_file": "arch/xtensa/configs/xip_kc705_defconfig",
+          "selects": "[\"CONFIG_CRYPTO_LIB_SHA1\"]",
+          "help": "Support for IP version 6 (IPv6).",
+          "default": "y",
+          "depends_on_all": [],
+          "menu_path": "[]",
+          "name": "CONFIG_IPV6",
+          "location": "net/ipv6/Kconfig:6",
+          "id": "CONFIG:CONFIG_IPV6",
+          "prompt": "The IPv6 protocol",
+          "value": "n",
+          "dependents_all": [
+            "CONFIG_6LOWPAN",
+            "CONFIG_AF_RXRPC_IPV6",
+            "CONFIG_BRIDGE_EBT_IP6",
+            "CONFIG_IP6_NF_IPTABLES",
+            "CONFIG_IPV6_IOAM6_LWTUNNEL",
+            "CONFIG_IPV6_MROUTE",
+            "CONFIG_IPV6_MROUTE_MULTIPLE_TABLES",
+            "CONFIG_IPV6_PIMSM_V2",
+            "CONFIG_IPV6_RPL_LWTUNNEL",
+            "CONFIG_IPV6_SEG6_BPF",
+            "CONFIG_IPV6_SEG6_HMAC",
+            "CONFIG_IPV6_SEG6_LWTUNNEL",
+            "CONFIG_IP_MROUTE_COMMON",
+            "CONFIG_IP_VS_IPV6",
+            "CONFIG_MPTCP_IPV6",
+            "CONFIG_NETFILTER_XT_MATCH_SOCKET",
+            "CONFIG_NETFILTER_XT_TARGET_TEE",
+            "CONFIG_NET_L3_MASTER_DEV",
+            "CONFIG_NET_VRF",
+            "CONFIG_NFT_REJECT_INET",
+            "CONFIG_NF_TABLES_INET",
+            "CONFIG_RDS_TCP",
+            "CONFIG_XFRM_INTERFACE"
+          ],
+          "menuconfig": "True",
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "net/ipv4/tcp_ipv4.c",
+          "graph_name": "linux",
+          "operation_type": "COPY_SINK",
+          "call_count": 1,
+          "line": 1383,
+          "name": "memcpy",
+          "column": 1,
+          "sink_type": "COPY_SINK",
+          "arguments": "[\"&key->addr\", \"addr\", \"(IS_ENABLED(CONFIG_IPV6) && family == AF_INET6) ? sizeof(struct in6_addr) :\\nsizeof(struct in_addr)\"]",
+          "id": "O:net/ipv4/tcp_ipv4.c:1383:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_IPV6",
+          "end_node_id": "O:net/ipv4/tcp_ipv4.c:1383:memcpy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+mainmenu "UCCG ZS-02 buf-size benchmark configuration"
+
+config ZS02_LINK_ADDR_LEN
+	int "Link-layer address length (buf-size-through-const test)"
+	default 8
+	range 0 16
+
+config ZS02_USE_EXTENDED
+	bool "Use extended (IEEE 802.15.4-style) address length"
+	default n
+
+osource "Kconfig.zephyr"

@@ -1,0 +1,137 @@
+# copy_sink_sanitizer.yml — COPY_SINK: dst/len argument indices (0-based) and sanitizer settings.
+# 1-based "argument N" = index N-1.
+# memcpy/memmove/...: len is the 3rd parameter -> len_arg_index: 2.
+# snprintf family: size is the 2nd parameter -> len_arg_index: 1.
+# sprintf/vsprintf: slot aligned to 2nd arg (index 1); no true memcpy-style count.
+# bcopy: dest is 2nd parameter -> dst_arg_index: 1, len is 3rd -> len_arg_index: 2.
+# memccpy: void *memccpy(void *dest, const void *src, int c, size_t n) -> len at 4th -> 3.
+
+defaults:
+  dst_arg_index: 0
+  len_arg_index: 2
+
+functions:
+  bcopy:
+    dst_arg_index: 1
+    len_arg_index: 2
+  memccpy:
+    dst_arg_index: 0
+    len_arg_index: 3
+  __memccpy_chk:
+    dst_arg_index: 0
+    len_arg_index: 3
+  memcpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  memmove:
+    dst_arg_index: 0
+    len_arg_index: 2
+  mempcpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  wmempcpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  wmemcpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  wmemmove:
+    dst_arg_index: 0
+    len_arg_index: 2
+  __memcpy_chk:
+    dst_arg_index: 0
+    len_arg_index: 2
+  __memmove_chk:
+    dst_arg_index: 0
+    len_arg_index: 2
+  __mempcpy_chk:
+    dst_arg_index: 0
+    len_arg_index: 2
+  memcpy_s:
+    dst_arg_index: 0
+    len_arg_index: 3
+  memmove_s:
+    dst_arg_index: 0
+    len_arg_index: 3
+  strcat:
+    dst_arg_index: 0
+    len_arg_index: null
+  strcpy:
+    dst_arg_index: 0
+    len_arg_index: null
+  stpcpy:
+    dst_arg_index: 0
+    len_arg_index: null
+  wcscpy:
+    dst_arg_index: 0
+    len_arg_index: null
+  strncat:
+    dst_arg_index: 0
+    len_arg_index: 2
+  strncpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  strlcpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  strlcat:
+    dst_arg_index: 0
+    len_arg_index: 2
+  stpncpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  strxfrm:
+    dst_arg_index: 0
+    len_arg_index: 2
+  wcsncpy:
+    dst_arg_index: 0
+    len_arg_index: 2
+  wcsncat:
+    dst_arg_index: 0
+    len_arg_index: 2
+  __strcpy_chk:
+    dst_arg_index: 0
+    len_arg_index: 2
+  __stpcpy_chk:
+    dst_arg_index: 0
+    len_arg_index: 2
+  sprintf:
+    dst_arg_index: 0
+    len_arg_index: 1
+  vsprintf:
+    dst_arg_index: 0
+    len_arg_index: 1
+  snprintf:
+    dst_arg_index: 0
+    len_arg_index: 1
+  vsnprintf:
+    dst_arg_index: 0
+    len_arg_index: 1
+  snprintk:
+    dst_arg_index: 0
+    len_arg_index: 1
+  vsnprintk:
+    dst_arg_index: 0
+    len_arg_index: 1
+  snprintf_s:
+    dst_arg_index: 0
+    len_arg_index: 1
+  vsnprintf_s:
+    dst_arg_index: 0
+    len_arg_index: 1
+  sprintf_s:
+    dst_arg_index: 0
+    len_arg_index: 1
+  vsprintf_s:
+    dst_arg_index: 0
+    len_arg_index: 1
+
+sanitizer:
+  bounded_output_pattern_id: P3_bounded_format
+  bounded_output_functions:
+    - snprintf
+    - vsnprintf
+    - snprintk
+    - vsnprintk
+    - snprintf_s
+    - vsnprintf_s

@@ -1,0 +1,127 @@
+{
+  "source": [
+    "uboot_triage_hop1.json",
+    "uboot_triage_hop2.json",
+    "uboot_triage_hop3.json"
+  ],
+  "ground_truth_only": true,
+  "overall": {
+    "total": 159,
+    "vuln": 17,
+    "syntheticVuln": 0,
+    "realVuln": 17,
+    "safe": 141,
+    "vuln_ratio": 0.106918
+  },
+  "per_file": [
+    {
+      "file": "uboot_triage_hop1.json",
+      "total": 54,
+      "vuln": 1,
+      "safe": 52,
+      "vuln_ratio": 0.018519
+    },
+    {
+      "file": "uboot_triage_hop2.json",
+      "total": 50,
+      "vuln": 16,
+      "safe": 34,
+      "vuln_ratio": 0.32
+    },
+    {
+      "file": "uboot_triage_hop3.json",
+      "total": 55,
+      "vuln": 0,
+      "safe": 55,
+      "vuln_ratio": 0.0
+    }
+  ],
+  "vuln_items_count": 17,
+  "vuln_items": [
+    {
+      "hop": 1,
+      "config": "CONFIG_SYS_SOC",
+      "sink_file_line": "board/samsung/common/misc.c:107"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_BOARD",
+      "sink_file_line": "board/samsung/common/misc.c:104"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/friendlyarm/nanopi2/board.c:392"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/friendlyarm/nanopi2/board.c:368"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/friendlyarm/nanopi2/board.c:361"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/friendlyarm/nanopi2/board.c:384"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/friendlyarm/nanopi2/board.c:372"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "cmd/nvedit.c:236"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:536"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:522"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:509"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:908"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:750"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:745"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:764"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_CBSIZE",
+      "sink_file_line": "board/toradex/common/tdx-cfg-block.c:800"
+    },
+    {
+      "hop": 2,
+      "config": "CONFIG_SYS_MAX_NAND_DEVICE",
+      "sink_file_line": "drivers/mtd/nand/raw/nand.c:63"
+    }
+  ]
+}

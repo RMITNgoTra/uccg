@@ -1,0 +1,151 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_table",
+  "generated_at": "2026-04-19T15:25:08.247930",
+  "graph_name": "linux",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "linux",
+      "hop": 1,
+      "scenario": "all",
+      "safe_rows": 2,
+      "unsafe_rows": 2,
+      "recall_vuln": null,
+      "triage_reduction": 0.5
+    },
+    {
+      "graph_name": "linux",
+      "hop": 1,
+      "scenario": "P1_only",
+      "safe_rows": 1,
+      "unsafe_rows": 3,
+      "recall_vuln": null,
+      "triage_reduction": 0.25
+    },
+    {
+      "graph_name": "linux",
+      "hop": 1,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 4,
+      "recall_vuln": null,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "linux",
+      "hop": 1,
+      "scenario": "P3_only",
+      "safe_rows": 1,
+      "unsafe_rows": 3,
+      "recall_vuln": null,
+      "triage_reduction": 0.25
+    },
+    {
+      "graph_name": "linux",
+      "hop": 2,
+      "scenario": "all",
+      "safe_rows": 19,
+      "unsafe_rows": 13,
+      "recall_vuln": null,
+      "triage_reduction": 0.59375
+    },
+    {
+      "graph_name": "linux",
+      "hop": 2,
+      "scenario": "P1_only",
+      "safe_rows": 14,
+      "unsafe_rows": 18,
+      "recall_vuln": null,
+      "triage_reduction": 0.4375
+    },
+    {
+      "graph_name": "linux",
+      "hop": 2,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 32,
+      "recall_vuln": null,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "linux",
+      "hop": 2,
+      "scenario": "P3_only",
+      "safe_rows": 5,
+      "unsafe_rows": 27,
+      "recall_vuln": null,
+      "triage_reduction": 0.15625
+    },
+    {
+      "graph_name": "linux",
+      "hop": 3,
+      "scenario": "all",
+      "safe_rows": 42,
+      "unsafe_rows": 17,
+      "recall_vuln": null,
+      "triage_reduction": 0.711864
+    },
+    {
+      "graph_name": "linux",
+      "hop": 3,
+      "scenario": "P1_only",
+      "safe_rows": 39,
+      "unsafe_rows": 20,
+      "recall_vuln": null,
+      "triage_reduction": 0.661017
+    },
+    {
+      "graph_name": "linux",
+      "hop": 3,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 59,
+      "recall_vuln": null,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "linux",
+      "hop": 3,
+      "scenario": "P3_only",
+      "safe_rows": 3,
+      "unsafe_rows": 56,
+      "recall_vuln": null,
+      "triage_reduction": 0.050847
+    }
+  ],
+  "total_table": [
+    {
+      "graph_name": "linux",
+      "scenario": "all",
+      "safe_rows": 63,
+      "unsafe_rows": 32,
+      "recall_vuln": null,
+      "triage_reduction": 0.663158
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "P1_only",
+      "safe_rows": 54,
+      "unsafe_rows": 41,
+      "recall_vuln": null,
+      "triage_reduction": 0.568421
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 95,
+      "recall_vuln": null,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "P3_only",
+      "safe_rows": 9,
+      "unsafe_rows": 86,
+      "recall_vuln": null,
+      "triage_reduction": 0.094737
+    }
+  ]
+}

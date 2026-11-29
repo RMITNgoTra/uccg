@@ -1,0 +1,64 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_disabled_table_total",
+  "generated_at": "2026-04-19T10:22:11.976384",
+  "graph_name": "zephyr",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "zephyr",
+      "scenario": "all",
+      "disabled_p_index": null,
+      "disabled_pattern": null,
+      "safe_rows": 396,
+      "unsafe_rows": 233,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.629571,
+      "safe_rows_delta_vs_all": 0
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "all-P1",
+      "disabled_p_index": 1,
+      "disabled_pattern": "P1_sizeof",
+      "safe_rows": 47,
+      "unsafe_rows": 582,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.074722,
+      "safe_rows_delta_vs_all": 349
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "all-P2",
+      "disabled_p_index": 2,
+      "disabled_pattern": "P2_config_size_naming",
+      "safe_rows": 370,
+      "unsafe_rows": 259,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.588235,
+      "safe_rows_delta_vs_all": 26
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "all-P3",
+      "disabled_p_index": 3,
+      "disabled_pattern": "P3_bounded_format",
+      "safe_rows": 389,
+      "unsafe_rows": 240,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.618442,
+      "safe_rows_delta_vs_all": 7
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "none",
+      "disabled_p_index": null,
+      "disabled_pattern": null,
+      "safe_rows": 0,
+      "unsafe_rows": 629,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.0,
+      "safe_rows_delta_vs_all": 396
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "kind": "copy_sink_hops_merged_summary",
+  "generated_at": "2026-07-31T02:35:21.052057+00:00",
+  "inputs": [
+    {
+      "hop": 1,
+      "path": "/Volumes/NgoTra/RMIT/SourceCode/llm-config/llm-triage/uccg/uccg_discovery/output/v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop1.json"
+    },
+    {
+      "hop": 2,
+      "path": "/Volumes/NgoTra/RMIT/SourceCode/llm-config/llm-triage/uccg/uccg_discovery/output/v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop2.json"
+    },
+    {
+      "hop": 3,
+      "path": "/Volumes/NgoTra/RMIT/SourceCode/llm-config/llm-triage/uccg/uccg_discovery/output/v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop3.json"
+    }
+  ],
+  "meta": {
+    "graph_name": "zephyr",
+    "sink_type": "COPY_SINK",
+    "max_hop_allow": 3,
+    "ground_truth_filter_enabled": false,
+    "raw_candidate_count": 2739,
+    "sanitizer_candidate_count": 2739,
+    "post_sanitizer_count": 2739,
+    "discovery_elapsed_seconds": 11.56
+  },
+  "merged_counts": {
+    "total_rows": 1321,
+    "safe_rows": 716,
+    "unsafe_rows": 605,
+    "ground_truth_safe_count": 0,
+    "ground_truth_vuln_count": 0,
+    "ground_truth_pending_count": 1321,
+    "accuracy_labeled_count": 0,
+    "accuracy_correct": 0,
+    "confusion_tp": 0,
+    "confusion_fp": 0,
+    "confusion_tn": 0,
+    "confusion_fn": 0,
+    "accuracy": null,
+    "precision_vuln": null,
+    "recall_vuln": null
+  },
+  "per_pattern_merged": [
+    {
+      "p_index": 1,
+      "pattern": "P1_sizeof",
+      "fire": 0,
+      "safe_match_count": 0,
+      "false_safe_count": 0,
+      "soundness": null
+    },
+    {
+      "p_index": 2,
+      "pattern": "P2_config_size_naming",
+      "fire": 0,
+      "safe_match_count": 0,
+      "false_safe_count": 0,
+      "soundness": null
+    },
+    {
+      "p_index": 3,
+      "pattern": "P3_bounded_format",
+      "fire": 0,
+      "safe_match_count": 0,
+      "false_safe_count": 0,
+      "soundness": null
+    }
+  ],
+  "per_hop": [
+    {
+      "hop": 1,
+      "path": "/Volumes/NgoTra/RMIT/SourceCode/llm-config/llm-triage/uccg/uccg_discovery/output/v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop1.json",
+      "file": "v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop1.json",
+      "total_rows": 0,
+      "safe_rows": 0,
+      "unsafe_rows": 0,
+      "ground_truth_safe_count": 0,
+      "ground_truth_vuln_count": 0,
+      "ground_truth_pending_count": 0,
+      "accuracy_labeled_count": 0,
+      "accuracy_correct": 0,
+      "confusion_tp": 0,
+      "confusion_fp": 0,
+      "confusion_tn": 0,
+      "confusion_fn": 0,
+      "graph_name": "zephyr",
+      "sink_type": "COPY_SINK",
+      "max_hop_allow": 3,
+      "accuracy": null,
+      "precision_vuln": null,
+      "recall_vuln": null,
+      "raw_candidate_count": 2739,
+      "sanitizer_candidate_count": 2739,
+      "post_sanitizer_count": 2739,
+      "post_dedup_count": 0,
+      "distinct_config_count": 0,
+      "distinct_sink_count": 0
+    },
+    {
+      "hop": 2,
+      "path": "/Volumes/NgoTra/RMIT/SourceCode/llm-config/llm-triage/uccg/uccg_discovery/output/v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop2.json",
+      "file": "v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop2.json",
+      "total_rows": 1305,
+      "safe_rows": 710,
+      "unsafe_rows": 595,
+      "ground_truth_safe_count": 0,
+      "ground_truth_vuln_count": 0,
+      "ground_truth_pending_count": 1305,
+      "accuracy_labeled_count": 0,
+      "accuracy_correct": 0,
+      "confusion_tp": 0,
+      "confusion_fp": 0,
+      "confusion_tn": 0,
+      "confusion_fn": 0,
+      "graph_name": "zephyr",
+      "sink_type": "COPY_SINK",
+      "max_hop_allow": 3,
+      "accuracy": null,
+      "precision_vuln": null,
+      "recall_vuln": null,
+      "raw_candidate_count": 2739,
+      "sanitizer_candidate_count": 2739,
+      "post_sanitizer_count": 2739,
+      "post_dedup_count": 1305,
+      "distinct_config_count": 408,
+      "distinct_sink_count": 1305
+    },
+    {
+      "hop": 3,
+      "path": "/Volumes/NgoTra/RMIT/SourceCode/llm-config/llm-triage/uccg/uccg_discovery/output/v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop3.json",
+      "file": "v2_20260731_0935_COPY_SINK_maxhop3_anyfile__zephyr_nolimit_hop3.json",
+      "total_rows": 16,
+      "safe_rows": 6,
+      "unsafe_rows": 10,
+      "ground_truth_safe_count": 0,
+      "ground_truth_vuln_count": 0,
+      "ground_truth_pending_count": 16,
+      "accuracy_labeled_count": 0,
+      "accuracy_correct": 0,
+      "confusion_tp": 0,
+      "confusion_fp": 0,
+      "confusion_tn": 0,
+      "confusion_fn": 0,
+      "graph_name": "zephyr",
+      "sink_type": "COPY_SINK",
+      "max_hop_allow": 3,
+      "accuracy": null,
+      "precision_vuln": null,
+      "recall_vuln": null,
+      "raw_candidate_count": 2739,
+      "sanitizer_candidate_count": 2739,
+      "post_sanitizer_count": 2739,
+      "post_dedup_count": 16,
+      "distinct_config_count": 9,
+      "distinct_sink_count": 16
+    }
+  ]
+}

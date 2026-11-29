@@ -1,0 +1,9 @@
+{
+  "step": "1.7",
+  "step_name": "Build Database and Indexes",
+  "nodes_created": 17643343,
+  "relationships_created": 29280052,
+  "execution_time_seconds": 2906.86,
+  "execution_time_formatted": "48m 26s",
+  "graph_name": "linux"
+}

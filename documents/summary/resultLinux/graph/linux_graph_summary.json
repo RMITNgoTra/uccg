@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-04-19T14:51:06",
+  "graph_name": "linux",
+  "timing_seconds": {
+    "phase1_stage1_config_steps_1_to_3": 2.67,
+    "phase1_stage2_code_steps_1_to_5": 9571.89,
+    "phase1_total": 9574.56,
+    "neo4j_stage1_config_step4": 2049.41,
+    "neo4j_stage2_code_step6": 2907.0,
+    "neo4j_total": 4956.4,
+    "pipeline_total": 14530.96
+  },
+  "kconfig_parse": {
+    "parameters": 21944,
+    "choices": 189,
+    "menus": 709
+  },
+  "config_lookup_parameter_count": 21944,
+  "nodes": {
+    "in_memory_before_neo4j": {
+      "code_by_label": {
+        "Function": 715359,
+        "Variable": 7229446,
+        "Operation": 4899990,
+        "Statement": 4697121,
+        "ConfigBranch": 67474
+      },
+      "config_by_label": {
+        "ConfigParam": 21944,
+        "ConfigChoice": 189,
+        "ConfigMenu": 709
+      },
+      "total": 17632232
+    }
+  },
+  "edges": {
+    "in_memory_before_neo4j": {
+      "code_by_type": {
+        "total_edges": 29280052,
+        "CALLS": 4070551,
+        "DEFINES": 1544755,
+        "USES": 13819180,
+        "DATA_FLOW": 5073919,
+        "RESULT_FLOWS_TO": 3031453,
+        "CONTAINED_IN": 18803,
+        "CONTAINS": 707545,
+        "AFFECTS": 11647,
+        "CONTROLS": 150571
+      },
+      "config_by_type": {
+        "DEPENDS_ON": 22079,
+        "SELECTS": 21819,
+        "IN_CHOICE": 943,
+        "IN_MENU": 10308,
+        "total": 55149
+      }
+    }
+  }
+}

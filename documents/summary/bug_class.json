@@ -1,0 +1,20 @@
+[
+  {
+    "bug_class": "dst_overflow",
+    "cwe": "CWE-120, CWE-787",
+    "description": "Copy length over destination capacity",
+    "scope": "in-scope"
+  },
+  {
+    "bug_class": "src_overread",
+    "cwe": "CWE-126",
+    "description": "Copy length over source capacity (read past end)",
+    "scope": "out-of-scope"
+  },
+  {
+    "bug_class": "format_truncation",
+    "cwe": "CWE-222",
+    "description": "Long config value truncates format output",
+    "scope": "out-of-scope"
+  }
+]

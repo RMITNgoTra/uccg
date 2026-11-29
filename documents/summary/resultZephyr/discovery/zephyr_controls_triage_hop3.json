@@ -1,0 +1,2439 @@
+{
+ "summary": {
+  "graph_name": "zephyr",
+  "database": "neo4j",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "hop": 3,
+  "file_prefix": null,
+  "limit": null,
+  "ground_truth_filter_enabled": false,
+  "raw_candidate_count": 2739,
+  "sanitizer_candidate_count": 2739,
+  "post_sanitizer_count": 2739,
+  "post_dedup_count": 16,
+  "total_rows": 16,
+  "safe_rows": 6,
+  "ground_truth_safe_count": 16,
+  "unsafe_rows": 10,
+  "ground_truth_vuln_count": 0,
+  "ground_truth_pending_count": 0,
+  "distinct_config_count": 9,
+  "distinct_sink_count": 16,
+  "accuracy_labeled_count": 0,
+  "accuracy_correct": 0,
+  "accuracy": null,
+  "confusion_tp": 0,
+  "confusion_fp": 0,
+  "confusion_tn": 0,
+  "confusion_fn": 0,
+  "precision_vuln": null,
+  "recall_vuln": null,
+  "discovery_elapsed_seconds": 11.56,
+  "per_pattern_stats": [
+   {
+    "p_index": 1,
+    "pattern": "P1_sizeof",
+    "fire": 0,
+    "safe_match_count": 0,
+    "false_safe_count": 0,
+    "soundness": null
+   },
+   {
+    "p_index": 2,
+    "pattern": "P2_config_size_naming",
+    "fire": 0,
+    "safe_match_count": 0,
+    "false_safe_count": 0,
+    "soundness": null
+   },
+   {
+    "p_index": 3,
+    "pattern": "P3_bounded_format",
+    "fire": 0,
+    "safe_match_count": 0,
+    "false_safe_count": 0,
+    "soundness": null
+   }
+  ]
+ },
+ "rows": [
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "LV_COLOR_DEPTH_1",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "modules/lvgl/Kconfig:97",
+    "selects": "[]",
+    "depends_on_all": [
+     "CONFIG_LV_COLOR_DEPTH_1"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_LV_Z_COLOR_MONO_HW_INVERSION",
+    "location": "modules/lvgl/Kconfig:97",
+    "id": "CONFIG:CONFIG_LV_Z_COLOR_MONO_HW_INVERSION",
+    "prompt": "Hardware pixel inversion (disables software pixel inversion).",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "modules/lvgl/lvgl_display_mono.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 61,
+    "name": "memset",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"mono_conv_buf\", \"clear_color\", \"mono_conv_buf_size\"]",
+    "id": "O:modules/lvgl/lvgl_display_mono.c:61:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "modules/lvgl/lvgl_display_mono.c",
+    "line": 14,
+    "name": "",
+    "text": "static uint8_t *mono_conv_buf;",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "LV_COLOR_DEPTH_1",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "modules/lvgl/Kconfig:97",
+     "selects": "[]",
+     "depends_on_all": [
+      "CONFIG_LV_COLOR_DEPTH_1"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_LV_Z_COLOR_MONO_HW_INVERSION",
+     "location": "modules/lvgl/Kconfig:97",
+     "id": "CONFIG:CONFIG_LV_Z_COLOR_MONO_HW_INVERSION",
+     "prompt": "Hardware pixel inversion (disables software pixel inversion).",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_LV_Z_COLOR_MONO_HW_INVERSION",
+     "condition": "!(defined(CONFIG_LV_Z_COLOR_MONO_HW_INVERSION))",
+     "negated": true,
+     "file": "modules/lvgl/lvgl_display_mono.c",
+     "config_parameters": [
+      "CONFIG_LV_Z_COLOR_MONO_HW_INVERSION"
+     ],
+     "graph_name": "zephyr",
+     "line": 57,
+     "column": 1,
+     "block_start": 58,
+     "id": "C:modules/lvgl/lvgl_display_mono.c:57:else",
+     "block_end": 58,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "modules/lvgl/lvgl_display_mono.c",
+     "graph_name": "zephyr",
+     "line": 58,
+     "variable": "clear_color",
+     "column": 1,
+     "id": "S:modules/lvgl/lvgl_display_mono.c:58:1",
+     "compressed_text": "uint8_t clear_color = caps->current_pixel_format == PIXEL_FORMAT_MONO01 ? 0x00 : 0xFF;",
+     "initializer": "caps->current_pixel_format == PIXEL_FORMAT_MONO01 ? 0x00 : 0xFF",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "modules/lvgl/lvgl_display_mono.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 61,
+     "name": "memset",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"mono_conv_buf\", \"clear_color\", \"mono_conv_buf_size\"]",
+     "id": "O:modules/lvgl/lvgl_display_mono.c:61:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_LV_Z_COLOR_MONO_HW_INVERSION",
+     "end_node_id": "C:modules/lvgl/lvgl_display_mono.c:57:else"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:modules/lvgl/lvgl_display_mono.c:57:else",
+     "end_node_id": "S:modules/lvgl/lvgl_display_mono.c:58:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:modules/lvgl/lvgl_display_mono.c:58:1",
+     "end_node_id": "O:modules/lvgl/lvgl_display_mono.c:61:memset"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "selects": "[]",
+    "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+    "depends_on_all": [
+     "CONFIG_HEAP_MEM_POOL_SIZE"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+    "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "prompt": "Heap (dynamic size)",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 201,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+    "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:201:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "{ 0 }",
+    "var_type": "",
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "line": 47,
+    "name": "",
+    "text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN] = { 0 };",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "selects": "[]",
+     "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+     "depends_on_all": [
+      "CONFIG_HEAP_MEM_POOL_SIZE"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+     "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "prompt": "Heap (dynamic size)",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "condition": "!(defined(CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP))",
+     "negated": true,
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP"
+     ],
+     "line": 168,
+     "column": 1,
+     "block_start": 169,
+     "id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:168:else",
+     "block_end": 169,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "line": 169,
+     "variable": "key_name",
+     "column": 1,
+     "id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:169:1",
+     "compressed_text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 201,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+     "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:201:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "end_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:168:else"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:168:else",
+     "end_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:169:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:169:1",
+     "end_node_id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:201:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "selects": "[]",
+    "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+    "depends_on_all": [
+     "CONFIG_HEAP_MEM_POOL_SIZE"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+    "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "prompt": "Heap (dynamic size)",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 485,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+    "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:485:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "line": 448,
+    "name": "",
+    "text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "selects": "[]",
+     "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+     "depends_on_all": [
+      "CONFIG_HEAP_MEM_POOL_SIZE"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+     "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "prompt": "Heap (dynamic size)",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "condition": "!(defined(CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP))",
+     "negated": true,
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP"
+     ],
+     "line": 447,
+     "column": 1,
+     "block_start": 448,
+     "id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:447:else",
+     "block_end": 448,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "line": 448,
+     "variable": "key_name",
+     "column": 1,
+     "id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:448:1",
+     "compressed_text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 485,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+     "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:485:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "end_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:447:else"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:447:else",
+     "end_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:448:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:448:1",
+     "end_node_id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:485:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "selects": "[]",
+    "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+    "depends_on_all": [
+     "CONFIG_HEAP_MEM_POOL_SIZE"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+    "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "prompt": "Heap (dynamic size)",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 90,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+    "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:90:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "{ 0 }",
+    "var_type": "",
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "line": 47,
+    "name": "",
+    "text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN] = { 0 };",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "selects": "[]",
+     "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+     "depends_on_all": [
+      "CONFIG_HEAP_MEM_POOL_SIZE"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+     "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "prompt": "Heap (dynamic size)",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "condition": "!(defined(CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP))",
+     "negated": true,
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP"
+     ],
+     "line": 46,
+     "column": 1,
+     "block_start": 47,
+     "id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:46:else",
+     "block_end": 48,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "line": 47,
+     "variable": "key_name",
+     "column": 1,
+     "id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:47:1",
+     "compressed_text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN] = { 0 };",
+     "initializer": "{ 0 }",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 90,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+     "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:90:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "end_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:46:else"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:46:else",
+     "end_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:47:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:47:1",
+     "end_node_id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:90:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "selects": "[]",
+    "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+    "depends_on_all": [
+     "CONFIG_HEAP_MEM_POOL_SIZE"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+    "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+    "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+    "prompt": "Heap (dynamic size)",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 302,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+    "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:302:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+    "line": 169,
+    "name": "",
+    "text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "HEAP_MEM_POOL_SIZE > 0",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "selects": "[]",
+     "help": "Use dynamic heap memory allocation through k_malloc, if there is insufficient heap\nmemory for the allocation then the request will be rejected.",
+     "depends_on_all": [
+      "CONFIG_HEAP_MEM_POOL_SIZE"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "location": "subsys/mgmt/mcumgr/grp/settings_mgmt/Kconfig:33",
+     "in_choice": "MCUMGR_GRP_SETTINGS_BUFFER_TYPE",
+     "id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "prompt": "Heap (dynamic size)",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "condition": "!(defined(CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP))",
+     "negated": true,
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP"
+     ],
+     "line": 270,
+     "column": 1,
+     "block_start": 271,
+     "id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:270:else",
+     "block_end": 271,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "line": 271,
+     "variable": "key_name",
+     "column": 1,
+     "id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:271:1",
+     "compressed_text": "char key_name[CONFIG_MCUMGR_GRP_SETTINGS_NAME_LEN];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 302,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"key_name\", \"key.value\", \"key.len\"]",
+     "id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:302:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_MCUMGR_GRP_SETTINGS_BUFFER_TYPE_HEAP",
+     "end_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:270:else"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:270:else",
+     "end_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:271:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:271:1",
+     "end_node_id": "O:subsys/mgmt/mcumgr/grp/settings_mgmt/src/settings_mgmt.c:302:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "SHELL",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/modem/Kconfig:147",
+    "selects": "[]",
+    "help": "Enables modem statistics shell commands which track the usage of\nbuffers across the modem modules. The statistics are useful for\nscaling buffer sizes, as these are application specific.",
+    "depends_on_all": [
+     "CONFIG_SHELL"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_MODEM_STATS",
+    "location": "subsys/modem/Kconfig:147",
+    "id": "CONFIG:CONFIG_MODEM_STATS",
+    "prompt": "Modem statistics",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/modem/backends/modem_backend_uart_async_hwfc.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 337,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"buf\", \"backend->async.rx_event.buf\", \"copy_size\"]",
+    "id": "O:subsys/modem/backends/modem_backend_uart_async_hwfc.c:337:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "subsys/modem/backends/modem_backend_uart_async_hwfc.c",
+    "line": 177,
+    "name": "",
+    "text": "if (evt->data.rx.buf) {\nrx_buf_ref(&backend->async, evt->data.rx.buf);\nrx_event.buf = &evt->data.rx.buf[evt->data.rx.offset];\nrx_event.len = evt->data.rx.len;\nerr = k_msgq_put(&backend->async.rx_queue, &rx_event, K_NO_WAIT);\nif (err) {\nLOG_WRN(\"RX queue overflow: %d (dropped %u)\", err,\nevt->data.rx.len);\nrx_buf_unref(&backend->async, evt->data.rx.buf);\nbreak;\n}\nmodem_work_schedule(&backend->receive_ready_work, K_NO_WAIT);\n}",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "SHELL",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/modem/Kconfig:147",
+     "selects": "[]",
+     "help": "Enables modem statistics shell commands which track the usage of\nbuffers across the modem modules. The statistics are useful for\nscaling buffer sizes, as these are application specific.",
+     "depends_on_all": [
+      "CONFIG_SHELL"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_MODEM_STATS",
+     "location": "subsys/modem/Kconfig:147",
+     "id": "CONFIG:CONFIG_MODEM_STATS",
+     "prompt": "Modem statistics",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_MODEM_STATS",
+     "condition": "CONFIG_MODEM_STATS",
+     "negated": false,
+     "file": "subsys/modem/backends/modem_backend_uart_async_hwfc.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_MODEM_STATS"
+     ],
+     "line": 314,
+     "column": 1,
+     "block_start": 315,
+     "id": "C:subsys/modem/backends/modem_backend_uart_async_hwfc.c:314",
+     "block_end": 324,
+     "branch": "if",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/modem/backends/modem_backend_uart_async_hwfc.c",
+     "graph_name": "zephyr",
+     "line": 315,
+     "variable": "rx_event",
+     "column": 1,
+     "id": "S:subsys/modem/backends/modem_backend_uart_async_hwfc.c:315:1",
+     "compressed_text": "struct rx_queue_event rx_event;",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/modem/backends/modem_backend_uart_async_hwfc.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 337,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"buf\", \"backend->async.rx_event.buf\", \"copy_size\"]",
+     "id": "O:subsys/modem/backends/modem_backend_uart_async_hwfc.c:337:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_MODEM_STATS",
+     "end_node_id": "C:subsys/modem/backends/modem_backend_uart_async_hwfc.c:314"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/modem/backends/modem_backend_uart_async_hwfc.c:314",
+     "end_node_id": "S:subsys/modem/backends/modem_backend_uart_async_hwfc.c:315:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/modem/backends/modem_backend_uart_async_hwfc.c:315:1",
+     "end_node_id": "O:subsys/modem/backends/modem_backend_uart_async_hwfc.c:337:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "dependent_count": 4,
+    "graph_name": "zephyr",
+    "dependency_depth": 0,
+    "source_file": "subsys/net/Kconfig.hostname:6",
+    "selects": "[]",
+    "help": "This is used for example in mDNS to respond to <hostname>.local\nmDNS queries.",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_NET_HOSTNAME_ENABLE",
+    "location": "subsys/net/Kconfig.hostname:6",
+    "id": "CONFIG:CONFIG_NET_HOSTNAME_ENABLE",
+    "prompt": "Add hostname to the device",
+    "dependents_all": [
+     "CONFIG_DNS_SOCKET_DISPATCHER",
+     "CONFIG_LLMNR_RESPONDER",
+     "CONFIG_MDNS_RESPONDER",
+     "CONFIG_NET_STATISTICS_DNS"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/logging/backends/log_backend_net.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 128,
+    "name": "strncpy",
+    "column": 7,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"dev_hostname\", \"net_hostname_get()\", \"MAX_HOSTNAME_LEN\"]",
+    "id": "O:subsys/logging/backends/log_backend_net.c:128:strncpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "subsys/logging/backends/log_backend_net.c",
+    "line": 31,
+    "name": "",
+    "text": "static char dev_hostname[MAX_HOSTNAME_LEN + 1];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "MAX_HOSTNAME_LEN",
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "dependent_count": 4,
+     "graph_name": "zephyr",
+     "dependency_depth": 0,
+     "source_file": "subsys/net/Kconfig.hostname:6",
+     "selects": "[]",
+     "help": "This is used for example in mDNS to respond to <hostname>.local\nmDNS queries.",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_NET_HOSTNAME_ENABLE",
+     "location": "subsys/net/Kconfig.hostname:6",
+     "id": "CONFIG:CONFIG_NET_HOSTNAME_ENABLE",
+     "prompt": "Add hostname to the device",
+     "dependents_all": [
+      "CONFIG_DNS_SOCKET_DISPATCHER",
+      "CONFIG_LLMNR_RESPONDER",
+      "CONFIG_MDNS_RESPONDER",
+      "CONFIG_NET_STATISTICS_DNS"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_NET_IPV6",
+     "condition": "!(defined(CONFIG_NET_IPV6) || CONFIG_NET_HOSTNAME_ENABLE)",
+     "negated": true,
+     "file": "subsys/logging/backends/log_backend_net.c",
+     "config_parameters": [
+      "CONFIG_NET_IPV6",
+      "CONFIG_NET_HOSTNAME_ENABLE"
+     ],
+     "graph_name": "zephyr",
+     "line": 27,
+     "column": 1,
+     "block_start": 28,
+     "id": "C:subsys/logging/backends/log_backend_net.c:27:else",
+     "block_end": 28,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/logging/backends/log_backend_net.c",
+     "graph_name": "zephyr",
+     "variable_type": "macro",
+     "line": 26,
+     "scope": "macro",
+     "name": "MAX_HOSTNAME_LEN",
+     "column": 0,
+     "initialization": "",
+     "id": "V:M:subsys/logging/backends/log_backend_net.c:MAX_HOSTNAME_LEN",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "subsys/logging/backends/log_backend_net.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 128,
+     "name": "strncpy",
+     "column": 7,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"dev_hostname\", \"net_hostname_get()\", \"MAX_HOSTNAME_LEN\"]",
+     "id": "O:subsys/logging/backends/log_backend_net.c:128:strncpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_NET_HOSTNAME_ENABLE",
+     "end_node_id": "C:subsys/logging/backends/log_backend_net.c:27:else"
+    },
+    {
+     "type": "CONTROLS",
+     "start_node_id": "C:subsys/logging/backends/log_backend_net.c:27:else",
+     "end_node_id": "V:M:subsys/logging/backends/log_backend_net.c:MAX_HOSTNAME_LEN"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:subsys/logging/backends/log_backend_net.c:MAX_HOSTNAME_LEN",
+     "end_node_id": "O:subsys/logging/backends/log_backend_net.c:128:strncpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 0,
+    "source_file": "subsys/net/l2/Kconfig:23",
+    "selects": "[]",
+    "help": "A common config for all IEEE 802.15.4 based L2 implementations.",
+    "depends_on_all": [],
+    "menu_path": "[\"Link layer options\"]",
+    "name": "CONFIG_NET_L2_PHY_IEEE802154",
+    "location": "subsys/net/l2/Kconfig:23",
+    "id": "CONFIG:CONFIG_NET_L2_PHY_IEEE802154",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "include/zephyr/net/net_linkaddr.h",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 181,
+    "name": "memset",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"lladdr->addr\", \"0\", \"NET_LINK_ADDR_MAX_LENGTH\"]",
+    "id": "O:include/zephyr/net/net_linkaddr.h:181:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "include/zephyr/net/net_linkaddr.h",
+    "line": 119,
+    "name": "",
+    "text": "if (lladdr == NULL || new_addr == NULL) {\nreturn -EINVAL;\n}",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "NET_LINK_ADDR_MAX_LENGTH",
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 0,
+     "source_file": "subsys/net/l2/Kconfig:23",
+     "selects": "[]",
+     "help": "A common config for all IEEE 802.15.4 based L2 implementations.",
+     "depends_on_all": [],
+     "menu_path": "[\"Link layer options\"]",
+     "name": "CONFIG_NET_L2_PHY_IEEE802154",
+     "location": "subsys/net/l2/Kconfig:23",
+     "id": "CONFIG:CONFIG_NET_L2_PHY_IEEE802154",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_NET_L2_PHY_IEEE802154",
+     "condition": "defined(CONFIG_NET_L2_PHY_IEEE802154) || defined(CONFIG_NET_L2_PPP)",
+     "negated": false,
+     "file": "include/zephyr/net/net_linkaddr.h",
+     "config_parameters": [
+      "CONFIG_NET_L2_PHY_IEEE802154",
+      "CONFIG_NET_L2_PPP"
+     ],
+     "graph_name": "zephyr",
+     "line": 35,
+     "column": 1,
+     "block_start": 36,
+     "id": "C:include/zephyr/net/net_linkaddr.h:35",
+     "block_end": 36,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "include/zephyr/net/net_linkaddr.h",
+     "graph_name": "zephyr",
+     "variable_type": "macro",
+     "line": 34,
+     "scope": "macro",
+     "name": "NET_LINK_ADDR_MAX_LENGTH",
+     "column": 0,
+     "initialization": "CONFIG_NET_LINK_ADDR_CUSTOM_LENGTH",
+     "id": "V:M:include/zephyr/net/net_linkaddr.h:NET_LINK_ADDR_MAX_LENGTH",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "include/zephyr/net/net_linkaddr.h",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 181,
+     "name": "memset",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"lladdr->addr\", \"0\", \"NET_LINK_ADDR_MAX_LENGTH\"]",
+     "id": "O:include/zephyr/net/net_linkaddr.h:181:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_NET_L2_PHY_IEEE802154",
+     "end_node_id": "C:include/zephyr/net/net_linkaddr.h:35"
+    },
+    {
+     "type": "CONTROLS",
+     "start_node_id": "C:include/zephyr/net/net_linkaddr.h:35",
+     "end_node_id": "V:M:include/zephyr/net/net_linkaddr.h:NET_LINK_ADDR_MAX_LENGTH"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:include/zephyr/net/net_linkaddr.h:NET_LINK_ADDR_MAX_LENGTH",
+     "end_node_id": "O:include/zephyr/net/net_linkaddr.h:181:memset"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "depends_on": "THREAD_NAME",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "range_min": 8,
+    "range": "[\"8\", \"128\"]",
+    "dependency_depth": 1,
+    "source_file": "kernel/Kconfig:500",
+    "selects": "[]",
+    "help": "Thread names get stored in the k_thread struct. Indicate the max\nname length, including the terminating NULL byte. Reduce this value\nto conserve memory.",
+    "default": "64 if ZTEST",
+    "depends_on_all": [
+     "CONFIG_THREAD_NAME"
+    ],
+    "menu_path": "[\"General Kernel Options\", \"Kernel Debugging and Metrics\"]",
+    "name": "CONFIG_THREAD_MAX_NAME_LEN",
+    "location": "kernel/Kconfig:500",
+    "range_max": 128,
+    "id": "CONFIG:CONFIG_THREAD_MAX_NAME_LEN",
+    "prompt": "Max length of a thread name",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/shell/modules/kernel_service/thread/stacks.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 59,
+    "name": "memset",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"pad\", \"' '\", \"MAX((THREAD_MAX_NAM_LEN - strlen(\\\"IRQ 00\\\")), 1)\"]",
+    "id": "O:subsys/shell/modules/kernel_service/thread/stacks.c:59:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "{ 0 }",
+    "var_type": "",
+    "file": "subsys/shell/modules/kernel_service/thread/stacks.c",
+    "line": 57,
+    "name": "",
+    "text": "char pad[THREAD_MAX_NAM_LEN] = { 0 };",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": "macro_expression",
+   "len_macro_name": "MAX",
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "depends_on": "THREAD_NAME",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "range_min": 8,
+     "range": "[\"8\", \"128\"]",
+     "dependency_depth": 1,
+     "source_file": "kernel/Kconfig:500",
+     "selects": "[]",
+     "help": "Thread names get stored in the k_thread struct. Indicate the max\nname length, including the terminating NULL byte. Reduce this value\nto conserve memory.",
+     "default": "64 if ZTEST",
+     "depends_on_all": [
+      "CONFIG_THREAD_NAME"
+     ],
+     "menu_path": "[\"General Kernel Options\", \"Kernel Debugging and Metrics\"]",
+     "name": "CONFIG_THREAD_MAX_NAME_LEN",
+     "location": "kernel/Kconfig:500",
+     "range_max": 128,
+     "id": "CONFIG:CONFIG_THREAD_MAX_NAME_LEN",
+     "prompt": "Max length of a thread name",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_THREAD_MAX_NAME_LEN",
+     "condition": "!(defined(CONFIG_THREAD_MAX_NAME_LEN))",
+     "negated": true,
+     "file": "subsys/shell/modules/kernel_service/thread/stacks.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_THREAD_MAX_NAME_LEN"
+     ],
+     "line": 18,
+     "column": 1,
+     "block_start": 19,
+     "id": "C:subsys/shell/modules/kernel_service/thread/stacks.c:18:else",
+     "block_end": 19,
+     "branch": "else",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/shell/modules/kernel_service/thread/stacks.c",
+     "graph_name": "zephyr",
+     "variable_type": "macro",
+     "line": 17,
+     "scope": "macro",
+     "name": "THREAD_MAX_NAM_LEN",
+     "column": 0,
+     "initialization": "CONFIG_THREAD_MAX_NAME_LEN",
+     "id": "V:M:subsys/shell/modules/kernel_service/thread/stacks.c:THREAD_MAX_NAM_LEN",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "subsys/shell/modules/kernel_service/thread/stacks.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 59,
+     "name": "memset",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"pad\", \"' '\", \"MAX((THREAD_MAX_NAM_LEN - strlen(\\\"IRQ 00\\\")), 1)\"]",
+     "id": "O:subsys/shell/modules/kernel_service/thread/stacks.c:59:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_THREAD_MAX_NAME_LEN",
+     "end_node_id": "C:subsys/shell/modules/kernel_service/thread/stacks.c:18:else"
+    },
+    {
+     "type": "CONTROLS",
+     "start_node_id": "C:subsys/shell/modules/kernel_service/thread/stacks.c:18:else",
+     "end_node_id": "V:M:subsys/shell/modules/kernel_service/thread/stacks.c:THREAD_MAX_NAM_LEN"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:subsys/shell/modules/kernel_service/thread/stacks.c:THREAD_MAX_NAM_LEN",
+     "end_node_id": "O:subsys/shell/modules/kernel_service/thread/stacks.c:59:memset"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "depends_on": "THREAD_NAME",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "range_min": 8,
+    "range": "[\"8\", \"128\"]",
+    "dependency_depth": 1,
+    "source_file": "kernel/Kconfig:500",
+    "selects": "[]",
+    "help": "Thread names get stored in the k_thread struct. Indicate the max\nname length, including the terminating NULL byte. Reduce this value\nto conserve memory.",
+    "default": "64 if ZTEST",
+    "depends_on_all": [
+     "CONFIG_THREAD_NAME"
+    ],
+    "menu_path": "[\"General Kernel Options\", \"Kernel Debugging and Metrics\"]",
+    "name": "CONFIG_THREAD_MAX_NAME_LEN",
+    "location": "kernel/Kconfig:500",
+    "range_max": 128,
+    "id": "CONFIG:CONFIG_THREAD_MAX_NAME_LEN",
+    "prompt": "Max length of a thread name",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/tracing/sysview/sysview_config.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 29,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"name\", \"tname\", \"THREAD_NAME_LEN\"]",
+    "id": "O:subsys/tracing/sysview/sysview_config.c:29:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "subsys/tracing/sysview/sysview_config.c",
+    "line": 28,
+    "name": "",
+    "text": "if (tname != NULL && tname[0] != '\\0') {\nmemcpy(name, tname, THREAD_NAME_LEN);\nname[THREAD_NAME_LEN - 1] = '\\0';\n} else {\nsnprintk(name, THREAD_NAME_LEN, \"T%pE%p\",\nthread, &thread->entry);\n}",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "THREAD_NAME_LEN",
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "depends_on": "THREAD_NAME",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "range_min": 8,
+     "range": "[\"8\", \"128\"]",
+     "dependency_depth": 1,
+     "source_file": "kernel/Kconfig:500",
+     "selects": "[]",
+     "help": "Thread names get stored in the k_thread struct. Indicate the max\nname length, including the terminating NULL byte. Reduce this value\nto conserve memory.",
+     "default": "64 if ZTEST",
+     "depends_on_all": [
+      "CONFIG_THREAD_NAME"
+     ],
+     "menu_path": "[\"General Kernel Options\", \"Kernel Debugging and Metrics\"]",
+     "name": "CONFIG_THREAD_MAX_NAME_LEN",
+     "location": "kernel/Kconfig:500",
+     "range_max": 128,
+     "id": "CONFIG:CONFIG_THREAD_MAX_NAME_LEN",
+     "prompt": "Max length of a thread name",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_THREAD_MAX_NAME_LEN",
+     "condition": "CONFIG_THREAD_MAX_NAME_LEN",
+     "negated": false,
+     "file": "subsys/tracing/sysview/sysview_config.c",
+     "config_parameters": [
+      "CONFIG_THREAD_MAX_NAME_LEN"
+     ],
+     "graph_name": "zephyr",
+     "line": 17,
+     "column": 1,
+     "block_start": 18,
+     "id": "C:subsys/tracing/sysview/sysview_config.c:17",
+     "block_end": 18,
+     "branch": "if",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/tracing/sysview/sysview_config.c",
+     "graph_name": "zephyr",
+     "variable_type": "macro",
+     "line": 18,
+     "scope": "macro",
+     "name": "THREAD_NAME_LEN",
+     "column": 0,
+     "initialization": "CONFIG_THREAD_MAX_NAME_LEN",
+     "id": "V:M:subsys/tracing/sysview/sysview_config.c:THREAD_NAME_LEN",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "subsys/tracing/sysview/sysview_config.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 29,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"name\", \"tname\", \"THREAD_NAME_LEN\"]",
+     "id": "O:subsys/tracing/sysview/sysview_config.c:29:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_THREAD_MAX_NAME_LEN",
+     "end_node_id": "C:subsys/tracing/sysview/sysview_config.c:17"
+    },
+    {
+     "type": "CONTROLS",
+     "start_node_id": "C:subsys/tracing/sysview/sysview_config.c:17",
+     "end_node_id": "V:M:subsys/tracing/sysview/sysview_config.c:THREAD_NAME_LEN"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:subsys/tracing/sysview/sysview_config.c:THREAD_NAME_LEN",
+     "end_node_id": "O:subsys/tracing/sysview/sysview_config.c:29:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P3_bounded_format",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 0,
+    "source_file": "samples/subsys/fs/littlefs/Kconfig:20",
+    "selects": "[]",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+    "location": "samples/subsys/fs/littlefs/Kconfig:20",
+    "id": "CONFIG:CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+    "prompt": "Use block device (e.g. SD MMC) backend",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "samples/subsys/fs/littlefs/src/main.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 355,
+    "name": "snprintf",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"fname1\", \"sizeof(fname1)\", \"\\\"%s/boot_count\\\"\", \"mountpoint->mnt_point\"]",
+    "id": "O:samples/subsys/fs/littlefs/src/main.c:355:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "samples/subsys/fs/littlefs/src/main.c",
+    "line": 343,
+    "name": "",
+    "text": "char fname1[MAX_PATH_LEN];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 0,
+     "source_file": "samples/subsys/fs/littlefs/Kconfig:20",
+     "selects": "[]",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "location": "samples/subsys/fs/littlefs/Kconfig:20",
+     "id": "CONFIG:CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "prompt": "Use block device (e.g. SD MMC) backend",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "condition": "defined(CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC)",
+     "negated": false,
+     "file": "samples/subsys/fs/littlefs/src/main.c",
+     "config_parameters": [
+      "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC"
+     ],
+     "graph_name": "zephyr",
+     "line": 311,
+     "column": 1,
+     "block_start": 312,
+     "id": "C:samples/subsys/fs/littlefs/src/main.c:311",
+     "block_end": 338,
+     "branch": "ifdef",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "samples/subsys/fs/littlefs/src/main.c",
+     "graph_name": "zephyr",
+     "line": 327,
+     "variable": "mountpoint",
+     "column": 1,
+     "id": "S:samples/subsys/fs/littlefs/src/main.c:327:1",
+     "compressed_text": "struct fs_mount_t *mountpoint = &__mp;",
+     "initializer": "&__mp",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "samples/subsys/fs/littlefs/src/main.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 355,
+     "name": "snprintf",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"fname1\", \"sizeof(fname1)\", \"\\\"%s/boot_count\\\"\", \"mountpoint->mnt_point\"]",
+     "id": "O:samples/subsys/fs/littlefs/src/main.c:355:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "end_node_id": "C:samples/subsys/fs/littlefs/src/main.c:311"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:samples/subsys/fs/littlefs/src/main.c:311",
+     "end_node_id": "S:samples/subsys/fs/littlefs/src/main.c:327:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:samples/subsys/fs/littlefs/src/main.c:327:1",
+     "end_node_id": "O:samples/subsys/fs/littlefs/src/main.c:355:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P3_bounded_format",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 0,
+    "source_file": "samples/subsys/fs/littlefs/Kconfig:20",
+    "selects": "[]",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+    "location": "samples/subsys/fs/littlefs/Kconfig:20",
+    "id": "CONFIG:CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+    "prompt": "Use block device (e.g. SD MMC) backend",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "samples/subsys/fs/littlefs/src/main.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 356,
+    "name": "snprintf",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"fname2\", \"sizeof(fname2)\", \"\\\"%s/pattern.bin\\\"\", \"mountpoint->mnt_point\"]",
+    "id": "O:samples/subsys/fs/littlefs/src/main.c:356:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "samples/subsys/fs/littlefs/src/main.c",
+    "line": 344,
+    "name": "",
+    "text": "char fname2[MAX_PATH_LEN];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 0,
+     "source_file": "samples/subsys/fs/littlefs/Kconfig:20",
+     "selects": "[]",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "location": "samples/subsys/fs/littlefs/Kconfig:20",
+     "id": "CONFIG:CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "prompt": "Use block device (e.g. SD MMC) backend",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "condition": "defined(CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC)",
+     "negated": false,
+     "file": "samples/subsys/fs/littlefs/src/main.c",
+     "config_parameters": [
+      "CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC"
+     ],
+     "graph_name": "zephyr",
+     "line": 311,
+     "column": 1,
+     "block_start": 312,
+     "id": "C:samples/subsys/fs/littlefs/src/main.c:311",
+     "block_end": 338,
+     "branch": "ifdef",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "samples/subsys/fs/littlefs/src/main.c",
+     "graph_name": "zephyr",
+     "line": 327,
+     "variable": "mountpoint",
+     "column": 1,
+     "id": "S:samples/subsys/fs/littlefs/src/main.c:327:1",
+     "compressed_text": "struct fs_mount_t *mountpoint = &__mp;",
+     "initializer": "&__mp",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "samples/subsys/fs/littlefs/src/main.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 356,
+     "name": "snprintf",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"fname2\", \"sizeof(fname2)\", \"\\\"%s/pattern.bin\\\"\", \"mountpoint->mnt_point\"]",
+     "id": "O:samples/subsys/fs/littlefs/src/main.c:356:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_APP_LITTLEFS_STORAGE_BLK_SDMMC",
+     "end_node_id": "C:samples/subsys/fs/littlefs/src/main.c:311"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:samples/subsys/fs/littlefs/src/main.c:311",
+     "end_node_id": "S:samples/subsys/fs/littlefs/src/main.c:327:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:samples/subsys/fs/littlefs/src/main.c:327:1",
+     "end_node_id": "O:samples/subsys/fs/littlefs/src/main.c:356:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P1_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "NET_IPV6",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/net/lib/ptp/Kconfig:99",
+    "selects": "[\"CONFIG_NET_IPV6_MLD\"]",
+    "depends_on_all": [
+     "CONFIG_NET_IPV6"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+    "location": "subsys/net/lib/ptp/Kconfig:99",
+    "id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+    "prompt": "UDP with IPv6",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/net/lib/ptp/transport.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 97,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"&mreqn.imr_multiaddr\", \"&mcast_addr\", \"sizeof(struct net_in_addr)\"]",
+    "id": "O:subsys/net/lib/ptp/transport.c:97:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "NET_IPV6",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/net/lib/ptp/Kconfig:99",
+     "selects": "[\"CONFIG_NET_IPV6_MLD\"]",
+     "depends_on_all": [
+      "CONFIG_NET_IPV6"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "location": "subsys/net/lib/ptp/Kconfig:99",
+     "id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "prompt": "UDP with IPv6",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "condition": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "negated": false,
+     "file": "subsys/net/lib/ptp/transport.c",
+     "config_parameters": [
+      "CONFIG_PTP_UDP_IPv6_PROTOCOL"
+     ],
+     "graph_name": "zephyr",
+     "line": 27,
+     "column": 1,
+     "block_start": 28,
+     "id": "C:subsys/net/lib/ptp/transport.c:27",
+     "block_end": 29,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/net/lib/ptp/transport.c",
+     "graph_name": "zephyr",
+     "line": 28,
+     "variable": "mcast_addr",
+     "column": 1,
+     "id": "S:subsys/net/lib/ptp/transport.c:28:1",
+     "compressed_text": "static union mcast_addr mcast_addr = {.ipv6 = {{{0xff, 0xe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,\n0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x81}}}};",
+     "statement_type": "declaration",
+     "initializer": "{.ipv6 = {{{0xff, 0xe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,\n0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x81}}}}",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/net/lib/ptp/transport.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 97,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"&mreqn.imr_multiaddr\", \"&mcast_addr\", \"sizeof(struct net_in_addr)\"]",
+     "id": "O:subsys/net/lib/ptp/transport.c:97:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "end_node_id": "C:subsys/net/lib/ptp/transport.c:27"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/net/lib/ptp/transport.c:27",
+     "end_node_id": "S:subsys/net/lib/ptp/transport.c:28:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/net/lib/ptp/transport.c:28:1",
+     "end_node_id": "O:subsys/net/lib/ptp/transport.c:97:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P1_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "NET_IPV6",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/net/lib/ptp/Kconfig:99",
+    "selects": "[\"CONFIG_NET_IPV6_MLD\"]",
+    "depends_on_all": [
+     "CONFIG_NET_IPV6"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+    "location": "subsys/net/lib/ptp/Kconfig:99",
+    "id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+    "prompt": "UDP with IPv6",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/net/lib/ptp/transport.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 105,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"&mreqn.ipv6mr_multiaddr\", \"&mcast_addr\", \"sizeof(struct net_in6_addr)\"]",
+    "id": "O:subsys/net/lib/ptp/transport.c:105:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "NET_IPV6",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/net/lib/ptp/Kconfig:99",
+     "selects": "[\"CONFIG_NET_IPV6_MLD\"]",
+     "depends_on_all": [
+      "CONFIG_NET_IPV6"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "location": "subsys/net/lib/ptp/Kconfig:99",
+     "id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "prompt": "UDP with IPv6",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "condition": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "negated": false,
+     "file": "subsys/net/lib/ptp/transport.c",
+     "config_parameters": [
+      "CONFIG_PTP_UDP_IPv6_PROTOCOL"
+     ],
+     "graph_name": "zephyr",
+     "line": 27,
+     "column": 1,
+     "block_start": 28,
+     "id": "C:subsys/net/lib/ptp/transport.c:27",
+     "block_end": 29,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/net/lib/ptp/transport.c",
+     "graph_name": "zephyr",
+     "line": 28,
+     "variable": "mcast_addr",
+     "column": 1,
+     "id": "S:subsys/net/lib/ptp/transport.c:28:1",
+     "compressed_text": "static union mcast_addr mcast_addr = {.ipv6 = {{{0xff, 0xe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,\n0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x81}}}};",
+     "statement_type": "declaration",
+     "initializer": "{.ipv6 = {{{0xff, 0xe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,\n0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x81}}}}",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/net/lib/ptp/transport.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 105,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"&mreqn.ipv6mr_multiaddr\", \"&mcast_addr\", \"sizeof(struct net_in6_addr)\"]",
+     "id": "O:subsys/net/lib/ptp/transport.c:105:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "end_node_id": "C:subsys/net/lib/ptp/transport.c:27"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/net/lib/ptp/transport.c:27",
+     "end_node_id": "S:subsys/net/lib/ptp/transport.c:28:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/net/lib/ptp/transport.c:28:1",
+     "end_node_id": "O:subsys/net/lib/ptp/transport.c:105:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P1_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "NET_IPV6",
+    "dependent_count": 0,
+    "graph_name": "zephyr",
+    "dependency_depth": 1,
+    "source_file": "subsys/net/lib/ptp/Kconfig:99",
+    "selects": "[\"CONFIG_NET_IPV6_MLD\"]",
+    "depends_on_all": [
+     "CONFIG_NET_IPV6"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+    "location": "subsys/net/lib/ptp/Kconfig:99",
+    "id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+    "prompt": "UDP with IPv6",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "subsys/net/lib/ptp/transport.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 218,
+    "name": "memcpy",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"&net_sin6(&m_addr)->sin6_addr\", \"&mcast_addr\", \"sizeof(struct net_in6_addr)\"]",
+    "id": "O:subsys/net/lib/ptp/transport.c:218:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "NET_IPV6",
+     "dependent_count": 0,
+     "graph_name": "zephyr",
+     "dependency_depth": 1,
+     "source_file": "subsys/net/lib/ptp/Kconfig:99",
+     "selects": "[\"CONFIG_NET_IPV6_MLD\"]",
+     "depends_on_all": [
+      "CONFIG_NET_IPV6"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "location": "subsys/net/lib/ptp/Kconfig:99",
+     "id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "prompt": "UDP with IPv6",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "condition": "CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "negated": false,
+     "file": "subsys/net/lib/ptp/transport.c",
+     "config_parameters": [
+      "CONFIG_PTP_UDP_IPv6_PROTOCOL"
+     ],
+     "graph_name": "zephyr",
+     "line": 27,
+     "column": 1,
+     "block_start": 28,
+     "id": "C:subsys/net/lib/ptp/transport.c:27",
+     "block_end": 29,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "subsys/net/lib/ptp/transport.c",
+     "graph_name": "zephyr",
+     "line": 28,
+     "variable": "mcast_addr",
+     "column": 1,
+     "id": "S:subsys/net/lib/ptp/transport.c:28:1",
+     "compressed_text": "static union mcast_addr mcast_addr = {.ipv6 = {{{0xff, 0xe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,\n0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x81}}}};",
+     "statement_type": "declaration",
+     "initializer": "{.ipv6 = {{{0xff, 0xe, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,\n0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x1, 0x81}}}}",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "subsys/net/lib/ptp/transport.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 218,
+     "name": "memcpy",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"&net_sin6(&m_addr)->sin6_addr\", \"&mcast_addr\", \"sizeof(struct net_in6_addr)\"]",
+     "id": "O:subsys/net/lib/ptp/transport.c:218:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_PTP_UDP_IPv6_PROTOCOL",
+     "end_node_id": "C:subsys/net/lib/ptp/transport.c:27"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:subsys/net/lib/ptp/transport.c:27",
+     "end_node_id": "S:subsys/net/lib/ptp/transport.c:28:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:subsys/net/lib/ptp/transport.c:28:1",
+     "end_node_id": "O:subsys/net/lib/ptp/transport.c:218:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P1_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "tristate",
+    "depends_on": "MULTITHREADING",
+    "dependent_count": 6,
+    "graph_name": "zephyr",
+    "line": 16,
+    "dependency_depth": 1,
+    "source_file": "boards/microchip/mec172xmodular_assy6930/mec172xmodular_assy6930_defconfig",
+    "selects": "[\"CONFIG_POLL\"]",
+    "help": "This option enables the asynchronous API calls.",
+    "depends_on_all": [
+     "CONFIG_MULTITHREADING"
+    ],
+    "menu_path": "[]",
+    "name": "CONFIG_SPI_ASYNC",
+    "location": "drivers/spi/Kconfig:25",
+    "id": "CONFIG:CONFIG_SPI_ASYNC",
+    "prompt": "Asynchronous call support",
+    "value": "y",
+    "dependents_all": [
+     "CONFIG_SPI_MAX32_RTIO",
+     "CONFIG_SPI_MCHP_INTERRUPT_DRIVEN",
+     "CONFIG_SPI_RENESAS_RA_SCI_B_DTC",
+     "CONFIG_SPI_RENESAS_RA_SCI_B_INTERRUPT",
+     "CONFIG_SPI_RENESAS_RA_SCI_DTC",
+     "CONFIG_SPI_RENESAS_RA_SCI_INTERRUPT"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c",
+    "graph_name": "zephyr",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 453,
+    "name": "memset",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"sb\", \"0\", \"sizeof(sb)\"]",
+    "id": "O:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:453:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c",
+    "line": 370,
+    "name": "",
+    "text": "static struct spi_buf sb[NUM_ASYNC_SPI_BUFS];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "tristate",
+     "depends_on": "MULTITHREADING",
+     "dependent_count": 6,
+     "graph_name": "zephyr",
+     "line": 16,
+     "dependency_depth": 1,
+     "source_file": "boards/microchip/mec172xmodular_assy6930/mec172xmodular_assy6930_defconfig",
+     "selects": "[\"CONFIG_POLL\"]",
+     "help": "This option enables the asynchronous API calls.",
+     "depends_on_all": [
+      "CONFIG_MULTITHREADING"
+     ],
+     "menu_path": "[]",
+     "name": "CONFIG_SPI_ASYNC",
+     "location": "drivers/spi/Kconfig:25",
+     "id": "CONFIG:CONFIG_SPI_ASYNC",
+     "prompt": "Asynchronous call support",
+     "value": "y",
+     "dependents_all": [
+      "CONFIG_SPI_MAX32_RTIO",
+      "CONFIG_SPI_MCHP_INTERRUPT_DRIVEN",
+      "CONFIG_SPI_RENESAS_RA_SCI_B_DTC",
+      "CONFIG_SPI_RENESAS_RA_SCI_B_INTERRUPT",
+      "CONFIG_SPI_RENESAS_RA_SCI_DTC",
+      "CONFIG_SPI_RENESAS_RA_SCI_INTERRUPT"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_SPI_ASYNC",
+     "condition": "defined(CONFIG_SPI_ASYNC)",
+     "negated": false,
+     "file": "samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c",
+     "graph_name": "zephyr",
+     "config_parameters": [
+      "CONFIG_SPI_ASYNC"
+     ],
+     "line": 361,
+     "column": 1,
+     "block_start": 362,
+     "id": "C:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:361",
+     "block_end": 428,
+     "branch": "ifdef",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c",
+     "graph_name": "zephyr",
+     "line": 370,
+     "variable": "sb",
+     "column": 1,
+     "id": "S:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:370:1",
+     "compressed_text": "static struct spi_buf sb[NUM_ASYNC_SPI_BUFS];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c",
+     "graph_name": "zephyr",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 453,
+     "name": "memset",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"sb\", \"0\", \"sizeof(sb)\"]",
+     "id": "O:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:453:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_SPI_ASYNC",
+     "end_node_id": "C:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:361"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:361",
+     "end_node_id": "S:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:370:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:370:1",
+     "end_node_id": "O:samples/boards/microchip/mec172xevb_assy6906/qmspi_ldma/src/main.c:453:memset"
+    }
+   ]
+  }
+ ]
+}

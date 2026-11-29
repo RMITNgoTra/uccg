@@ -1,0 +1,6006 @@
+{
+ "summary": {
+  "graph_name": "uboot",
+  "database": "neo4j",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "hop": 2,
+  "file_prefix": null,
+  "limit": null,
+  "raw_candidate_count": 274,
+  "post_sanitizer_count": 274,
+  "post_dedup_count": 50,
+  "total_rows": 50,
+  "safe_rows": 12,
+  "ground_truth_safe_count": 34,
+  "unsafe_rows": 38,
+  "ground_truth_vuln_count": 16,
+  "ground_truth_pending_count": 0,
+  "distinct_config_count": 17,
+  "distinct_sink_count": 50,
+  "accuracy_labeled_count": 35,
+  "accuracy_correct": 12,
+  "accuracy": 0.3429,
+  "discovery_elapsed_seconds": 11.97
+ },
+ "rows": [
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 1052,
+    "dependency_depth": 0,
+    "source_file": ".config",
+    "selects": "[]",
+    "help": "Select maximal length of option 17 root path.",
+    "default": "64",
+    "depends_on_all": [],
+    "name": "CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+    "menu_path": "[]",
+    "location": "net/Kconfig:114",
+    "id": "CONFIG:CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+    "prompt": "Option 17 root path length",
+    "value": "64",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "net/bootp.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "call_count": 1,
+    "line": 291,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "memcpy",
+    "arguments": "[\"&net_root_path\", \"ext + 2\", \"size\"]",
+    "id": "O:net/bootp.c:291:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 1052,
+     "dependency_depth": 0,
+     "source_file": ".config",
+     "selects": "[]",
+     "help": "Select maximal length of option 17 root path.",
+     "default": "64",
+     "depends_on_all": [],
+     "name": "CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+     "menu_path": "[]",
+     "location": "net/Kconfig:114",
+     "id": "CONFIG:CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+     "prompt": "Option 17 root path length",
+     "value": "64",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "net/bootp.c",
+     "graph_name": "uboot",
+     "line": 76,
+     "column": 1,
+     "variable": "net_root_path",
+     "id": "S:net/bootp.c:76:1",
+     "compressed_text": "char net_root_path[CONFIG_BOOTP_MAX_ROOT_PATH_LEN] = {0,};",
+     "initializer": "{0,}",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "net/bootp.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "call_count": 1,
+     "line": 291,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "memcpy",
+     "arguments": "[\"&net_root_path\", \"ext + 2\", \"size\"]",
+     "id": "O:net/bootp.c:291:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+     "end_node_id": "S:net/bootp.c:76:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:net/bootp.c:76:1",
+     "end_node_id": "O:net/bootp.c:291:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 1052,
+    "dependency_depth": 0,
+    "source_file": ".config",
+    "selects": "[]",
+    "help": "Select maximal length of option 17 root path.",
+    "default": "64",
+    "depends_on_all": [],
+    "name": "CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+    "menu_path": "[]",
+    "location": "net/Kconfig:114",
+    "id": "CONFIG:CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+    "prompt": "Option 17 root path length",
+    "value": "64",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "net/bootp.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "call_count": 1,
+    "line": 919,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "memcpy",
+    "arguments": "[\"&net_root_path\", \"popt + 2\", \"size\"]",
+    "id": "O:net/bootp.c:919:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 1052,
+     "dependency_depth": 0,
+     "source_file": ".config",
+     "selects": "[]",
+     "help": "Select maximal length of option 17 root path.",
+     "default": "64",
+     "depends_on_all": [],
+     "name": "CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+     "menu_path": "[]",
+     "location": "net/Kconfig:114",
+     "id": "CONFIG:CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+     "prompt": "Option 17 root path length",
+     "value": "64",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "net/bootp.c",
+     "graph_name": "uboot",
+     "line": 76,
+     "column": 1,
+     "variable": "net_root_path",
+     "id": "S:net/bootp.c:76:1",
+     "compressed_text": "char net_root_path[CONFIG_BOOTP_MAX_ROOT_PATH_LEN] = {0,};",
+     "initializer": "{0,}",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "net/bootp.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "call_count": 1,
+     "line": 919,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "memcpy",
+     "arguments": "[\"&net_root_path\", \"popt + 2\", \"size\"]",
+     "id": "O:net/bootp.c:919:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_BOOTP_MAX_ROOT_PATH_LEN",
+     "end_node_id": "S:net/bootp.c:76:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:net/bootp.c:76:1",
+     "end_node_id": "O:net/bootp.c:919:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 21,
+    "dependency_depth": 0,
+    "source_file": "configs/s5p4418_nanopi2_defconfig",
+    "selects": "[]",
+    "help": "Environment variable bootpart is set to this value. bootpart determines\n(together with env. var. rootdev) where the OS (linux) is booted from.",
+    "depends_on_all": [],
+    "name": "CONFIG_BOOT_PART",
+    "menu_path": "[]",
+    "location": "board/friendlyarm/Kconfig:27",
+    "id": "CONFIG:CONFIG_BOOT_PART",
+    "value": "1",
+    "prompt": "BOOT_PART",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 489,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "snprintf",
+    "arguments": "[\"devpart\", \"ARRAY_SIZE(devpart)\", \"\\\"%d:%d\\\"\", \"rootdev\", \"bootpart\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:489:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 21,
+     "dependency_depth": 0,
+     "source_file": "configs/s5p4418_nanopi2_defconfig",
+     "selects": "[]",
+     "help": "Environment variable bootpart is set to this value. bootpart determines\n(together with env. var. rootdev) where the OS (linux) is booted from.",
+     "depends_on_all": [],
+     "name": "CONFIG_BOOT_PART",
+     "menu_path": "[]",
+     "location": "board/friendlyarm/Kconfig:27",
+     "id": "CONFIG:CONFIG_BOOT_PART",
+     "value": "1",
+     "prompt": "BOOT_PART",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 481,
+     "column": 1,
+     "variable": "bootpart",
+     "id": "S:board/friendlyarm/nanopi2/board.c:481:1",
+     "compressed_text": "int bootpart = env_get_ulong(\"bootpart\", 0, CONFIG_BOOT_PART);",
+     "initializer": "env_get_ulong(\"bootpart\", 0, CONFIG_BOOT_PART)",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 489,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "snprintf",
+     "arguments": "[\"devpart\", \"ARRAY_SIZE(devpart)\", \"\\\"%d:%d\\\"\", \"rootdev\", \"bootpart\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:489:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_BOOT_PART",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:481:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:481:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:489:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "MMC",
+    "dependent_count": 11,
+    "graph_name": "uboot",
+    "dependency_depth": 1,
+    "source_file": "drivers/fastboot/Kconfig:115",
+    "selects": "[]",
+    "depends_on_all": [
+     "CONFIG_MMC"
+    ],
+    "name": "CONFIG_FASTBOOT_FLASH_MMC",
+    "menu_path": "[\"Fastboot support\"]",
+    "location": "drivers/fastboot/Kconfig:115",
+    "id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+    "prompt": "FASTBOOT on MMC",
+    "dependents_all": [
+     "CONFIG_FASTBOOT_CMD_OEM_BOOTBUS",
+     "CONFIG_FASTBOOT_CMD_OEM_FORMAT",
+     "CONFIG_FASTBOOT_CMD_OEM_PARTCONF",
+     "CONFIG_FASTBOOT_FLASH_MMC_DEV",
+     "CONFIG_FASTBOOT_GPT_NAME",
+     "CONFIG_FASTBOOT_MBR_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT1_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT2_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT_SUPPORT",
+     "CONFIG_FASTBOOT_MMC_USER_NAME",
+     "CONFIG_FASTBOOT_MMC_USER_SUPPORT"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/fastboot/fb_command.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 491,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"cmdbuf\", \"\\\"gpt write mmc %x $partitions\\\"\", \"mmc_dev\"]",
+    "id": "O:drivers/fastboot/fb_command.c:491:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "MMC",
+     "dependent_count": 11,
+     "graph_name": "uboot",
+     "dependency_depth": 1,
+     "source_file": "drivers/fastboot/Kconfig:115",
+     "selects": "[]",
+     "depends_on_all": [
+      "CONFIG_MMC"
+     ],
+     "name": "CONFIG_FASTBOOT_FLASH_MMC",
+     "menu_path": "[\"Fastboot support\"]",
+     "location": "drivers/fastboot/Kconfig:115",
+     "id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+     "prompt": "FASTBOOT on MMC",
+     "dependents_all": [
+      "CONFIG_FASTBOOT_CMD_OEM_BOOTBUS",
+      "CONFIG_FASTBOOT_CMD_OEM_FORMAT",
+      "CONFIG_FASTBOOT_CMD_OEM_PARTCONF",
+      "CONFIG_FASTBOOT_FLASH_MMC_DEV",
+      "CONFIG_FASTBOOT_GPT_NAME",
+      "CONFIG_FASTBOOT_MBR_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT1_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT2_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT_SUPPORT",
+      "CONFIG_FASTBOOT_MMC_USER_NAME",
+      "CONFIG_FASTBOOT_MMC_USER_SUPPORT"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/fastboot/fb_command.c",
+     "graph_name": "uboot",
+     "variable_type": "int",
+     "line": 485,
+     "scope": "local",
+     "column": 11,
+     "name": "mmc_dev",
+     "initialization": "config_opt_enabled(CONFIG_FASTBOOT_FLASH_MMC,\nCONFIG_FASTBOOT_FLASH_MMC_DEV, -1)",
+     "id": "V:drivers/fastboot/fb_command.c:485:11:mmc_dev",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/fastboot/fb_command.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 491,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"cmdbuf\", \"\\\"gpt write mmc %x $partitions\\\"\", \"mmc_dev\"]",
+     "id": "O:drivers/fastboot/fb_command.c:491:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+     "end_node_id": "V:drivers/fastboot/fb_command.c:485:11:mmc_dev"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:drivers/fastboot/fb_command.c:485:11:mmc_dev",
+     "end_node_id": "O:drivers/fastboot/fb_command.c:491:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "tristate",
+    "depends_on": "SPL",
+    "dependent_count": 25,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 1,
+    "source_file": "configs/xilinx_zynqmp_virt_defconfig",
+    "selects": "[\"CONFIG_SPL_FIT\"]",
+    "help": "Normally with the SPL framework a legacy image is generated as part\nof the build. This contains U-Boot along with information as to\nwhere it should be loaded. This option instead enables generation\nof a FIT (Flat Image Tree) which provides more flexibility. In\nparticular it can handle selecting from multiple device tree\nand passing the correct one to U-Boot.",
+    "depends_on_all": [
+     "CONFIG_SPL"
+    ],
+    "name": "CONFIG_SPL_LOAD_FIT",
+    "menu_path": "[\"Boot options\", \"Boot images\"]",
+    "location": "boot/Kconfig:226",
+    "id": "CONFIG:CONFIG_SPL_LOAD_FIT",
+    "prompt": "Enable SPL loading U-Boot as a FIT (basic fitImage features)",
+    "value": "y",
+    "dependents_all": [
+     "CONFIG_SPL_ATF",
+     "CONFIG_SPL_ATF_LOAD_IMAGE_V2",
+     "CONFIG_SPL_ATF_NO_PLATFORM_PARAM",
+     "CONFIG_SPL_FIT_IMAGE_POST_PROCESS",
+     "CONFIG_SPL_FIT_SIGNATURE",
+     "CONFIG_SPL_FIT_SIGNATURE_MAX_SIZE",
+     "CONFIG_SPL_FS_LOAD_ARGS_NAME",
+     "CONFIG_SPL_HAS_LOAD_FIT_ADDRESS",
+     "CONFIG_SPL_LOAD_FIT_ADDRESS",
+     "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY",
+     "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY_BUF_SZ",
+     "CONFIG_SPL_LOAD_FIT_FULL",
+     "CONFIG_SPL_LOAD_FIT_OPENSBI_OS_BOOT",
+     "CONFIG_SPL_MULTI_DTB_FIT",
+     "CONFIG_SPL_OPENSBI",
+     "CONFIG_SPL_OPENSBI_SCRATCH_OPTIONS",
+     "CONFIG_SPL_OPTEE_IMAGE",
+     "CONFIG_SPL_OS_BOOT_ARGS",
+     "CONFIG_SPL_PAYLOAD_ARGS_ADDR",
+     "CONFIG_SPL_UBI_LOAD_ARGS_ID",
+     "CONFIG_SPL_UT_LOAD_OS",
+     "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTOR",
+     "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTORS",
+     "CONFIG_SYS_SPI_ARGS_OFFS",
+     "CONFIG_SYS_SPI_ARGS_SIZE"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "arch/arm/mach-rockchip/spl.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 166,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memcpy",
+    "arguments": "[\"buf\", \"map_sysmem(addr + sector, 0)\", \"count\"]",
+    "id": "O:arch/arm/mach-rockchip/spl.c:166:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "tristate",
+     "depends_on": "SPL",
+     "dependent_count": 25,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 1,
+     "source_file": "configs/xilinx_zynqmp_virt_defconfig",
+     "selects": "[\"CONFIG_SPL_FIT\"]",
+     "help": "Normally with the SPL framework a legacy image is generated as part\nof the build. This contains U-Boot along with information as to\nwhere it should be loaded. This option instead enables generation\nof a FIT (Flat Image Tree) which provides more flexibility. In\nparticular it can handle selecting from multiple device tree\nand passing the correct one to U-Boot.",
+     "depends_on_all": [
+      "CONFIG_SPL"
+     ],
+     "name": "CONFIG_SPL_LOAD_FIT",
+     "menu_path": "[\"Boot options\", \"Boot images\"]",
+     "location": "boot/Kconfig:226",
+     "id": "CONFIG:CONFIG_SPL_LOAD_FIT",
+     "prompt": "Enable SPL loading U-Boot as a FIT (basic fitImage features)",
+     "value": "y",
+     "dependents_all": [
+      "CONFIG_SPL_ATF",
+      "CONFIG_SPL_ATF_LOAD_IMAGE_V2",
+      "CONFIG_SPL_ATF_NO_PLATFORM_PARAM",
+      "CONFIG_SPL_FIT_IMAGE_POST_PROCESS",
+      "CONFIG_SPL_FIT_SIGNATURE",
+      "CONFIG_SPL_FIT_SIGNATURE_MAX_SIZE",
+      "CONFIG_SPL_FS_LOAD_ARGS_NAME",
+      "CONFIG_SPL_HAS_LOAD_FIT_ADDRESS",
+      "CONFIG_SPL_LOAD_FIT_ADDRESS",
+      "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY",
+      "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY_BUF_SZ",
+      "CONFIG_SPL_LOAD_FIT_FULL",
+      "CONFIG_SPL_LOAD_FIT_OPENSBI_OS_BOOT",
+      "CONFIG_SPL_MULTI_DTB_FIT",
+      "CONFIG_SPL_OPENSBI",
+      "CONFIG_SPL_OPENSBI_SCRATCH_OPTIONS",
+      "CONFIG_SPL_OPTEE_IMAGE",
+      "CONFIG_SPL_OS_BOOT_ARGS",
+      "CONFIG_SPL_PAYLOAD_ARGS_ADDR",
+      "CONFIG_SPL_UBI_LOAD_ARGS_ID",
+      "CONFIG_SPL_UT_LOAD_OS",
+      "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTOR",
+      "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTORS",
+      "CONFIG_SYS_SPI_ARGS_OFFS",
+      "CONFIG_SYS_SPI_ARGS_SIZE"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "arch/arm/mach-rockchip/spl.c",
+     "graph_name": "uboot",
+     "variable_type": "ulong",
+     "line": 163,
+     "scope": "local",
+     "column": 7,
+     "name": "addr",
+     "initialization": "IF_ENABLED_INT(CONFIG_SPL_LOAD_FIT,\nCONFIG_SPL_LOAD_FIT_ADDRESS)",
+     "id": "V:arch/arm/mach-rockchip/spl.c:163:7:addr",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "arch/arm/mach-rockchip/spl.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 166,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memcpy",
+     "arguments": "[\"buf\", \"map_sysmem(addr + sector, 0)\", \"count\"]",
+     "id": "O:arch/arm/mach-rockchip/spl.c:166:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SPL_LOAD_FIT",
+     "end_node_id": "V:arch/arm/mach-rockchip/spl.c:163:7:addr"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:arch/arm/mach-rockchip/spl.c:163:7:addr",
+     "end_node_id": "O:arch/arm/mach-rockchip/spl.c:166:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "tristate",
+    "depends_on": "SPL",
+    "dependent_count": 25,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 1,
+    "source_file": "configs/xilinx_zynqmp_virt_defconfig",
+    "selects": "[\"CONFIG_SPL_FIT\"]",
+    "help": "Normally with the SPL framework a legacy image is generated as part\nof the build. This contains U-Boot along with information as to\nwhere it should be loaded. This option instead enables generation\nof a FIT (Flat Image Tree) which provides more flexibility. In\nparticular it can handle selecting from multiple device tree\nand passing the correct one to U-Boot.",
+    "depends_on_all": [
+     "CONFIG_SPL"
+    ],
+    "name": "CONFIG_SPL_LOAD_FIT",
+    "menu_path": "[\"Boot options\", \"Boot images\"]",
+    "location": "boot/Kconfig:226",
+    "id": "CONFIG:CONFIG_SPL_LOAD_FIT",
+    "prompt": "Enable SPL loading U-Boot as a FIT (basic fitImage features)",
+    "value": "y",
+    "dependents_all": [
+     "CONFIG_SPL_ATF",
+     "CONFIG_SPL_ATF_LOAD_IMAGE_V2",
+     "CONFIG_SPL_ATF_NO_PLATFORM_PARAM",
+     "CONFIG_SPL_FIT_IMAGE_POST_PROCESS",
+     "CONFIG_SPL_FIT_SIGNATURE",
+     "CONFIG_SPL_FIT_SIGNATURE_MAX_SIZE",
+     "CONFIG_SPL_FS_LOAD_ARGS_NAME",
+     "CONFIG_SPL_HAS_LOAD_FIT_ADDRESS",
+     "CONFIG_SPL_LOAD_FIT_ADDRESS",
+     "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY",
+     "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY_BUF_SZ",
+     "CONFIG_SPL_LOAD_FIT_FULL",
+     "CONFIG_SPL_LOAD_FIT_OPENSBI_OS_BOOT",
+     "CONFIG_SPL_MULTI_DTB_FIT",
+     "CONFIG_SPL_OPENSBI",
+     "CONFIG_SPL_OPENSBI_SCRATCH_OPTIONS",
+     "CONFIG_SPL_OPTEE_IMAGE",
+     "CONFIG_SPL_OS_BOOT_ARGS",
+     "CONFIG_SPL_PAYLOAD_ARGS_ADDR",
+     "CONFIG_SPL_UBI_LOAD_ARGS_ID",
+     "CONFIG_SPL_UT_LOAD_OS",
+     "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTOR",
+     "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTORS",
+     "CONFIG_SYS_SPI_ARGS_OFFS",
+     "CONFIG_SYS_SPI_ARGS_SIZE"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "arch/arm/mach-rockchip/spl.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 185,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memmove",
+    "arguments": "[\"map_sysmem(addr, 0)\", \"header\", \"size\"]",
+    "id": "O:arch/arm/mach-rockchip/spl.c:185:memmove",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "tristate",
+     "depends_on": "SPL",
+     "dependent_count": 25,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 1,
+     "source_file": "configs/xilinx_zynqmp_virt_defconfig",
+     "selects": "[\"CONFIG_SPL_FIT\"]",
+     "help": "Normally with the SPL framework a legacy image is generated as part\nof the build. This contains U-Boot along with information as to\nwhere it should be loaded. This option instead enables generation\nof a FIT (Flat Image Tree) which provides more flexibility. In\nparticular it can handle selecting from multiple device tree\nand passing the correct one to U-Boot.",
+     "depends_on_all": [
+      "CONFIG_SPL"
+     ],
+     "name": "CONFIG_SPL_LOAD_FIT",
+     "menu_path": "[\"Boot options\", \"Boot images\"]",
+     "location": "boot/Kconfig:226",
+     "id": "CONFIG:CONFIG_SPL_LOAD_FIT",
+     "prompt": "Enable SPL loading U-Boot as a FIT (basic fitImage features)",
+     "value": "y",
+     "dependents_all": [
+      "CONFIG_SPL_ATF",
+      "CONFIG_SPL_ATF_LOAD_IMAGE_V2",
+      "CONFIG_SPL_ATF_NO_PLATFORM_PARAM",
+      "CONFIG_SPL_FIT_IMAGE_POST_PROCESS",
+      "CONFIG_SPL_FIT_SIGNATURE",
+      "CONFIG_SPL_FIT_SIGNATURE_MAX_SIZE",
+      "CONFIG_SPL_FS_LOAD_ARGS_NAME",
+      "CONFIG_SPL_HAS_LOAD_FIT_ADDRESS",
+      "CONFIG_SPL_LOAD_FIT_ADDRESS",
+      "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY",
+      "CONFIG_SPL_LOAD_FIT_APPLY_OVERLAY_BUF_SZ",
+      "CONFIG_SPL_LOAD_FIT_FULL",
+      "CONFIG_SPL_LOAD_FIT_OPENSBI_OS_BOOT",
+      "CONFIG_SPL_MULTI_DTB_FIT",
+      "CONFIG_SPL_OPENSBI",
+      "CONFIG_SPL_OPENSBI_SCRATCH_OPTIONS",
+      "CONFIG_SPL_OPTEE_IMAGE",
+      "CONFIG_SPL_OS_BOOT_ARGS",
+      "CONFIG_SPL_PAYLOAD_ARGS_ADDR",
+      "CONFIG_SPL_UBI_LOAD_ARGS_ID",
+      "CONFIG_SPL_UT_LOAD_OS",
+      "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTOR",
+      "CONFIG_SYS_MMCSD_RAW_MODE_ARGS_SECTORS",
+      "CONFIG_SYS_SPI_ARGS_OFFS",
+      "CONFIG_SYS_SPI_ARGS_SIZE"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "arch/arm/mach-rockchip/spl.c",
+     "graph_name": "uboot",
+     "variable_type": "ulong",
+     "line": 174,
+     "scope": "local",
+     "column": 7,
+     "name": "addr",
+     "initialization": "IF_ENABLED_INT(CONFIG_SPL_LOAD_FIT,\nCONFIG_SPL_LOAD_FIT_ADDRESS)",
+     "id": "V:arch/arm/mach-rockchip/spl.c:174:7:addr",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "arch/arm/mach-rockchip/spl.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 185,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memmove",
+     "arguments": "[\"map_sysmem(addr, 0)\", \"header\", \"size\"]",
+     "id": "O:arch/arm/mach-rockchip/spl.c:185:memmove",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SPL_LOAD_FIT",
+     "end_node_id": "V:arch/arm/mach-rockchip/spl.c:174:7:addr"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:arch/arm/mach-rockchip/spl.c:174:7:addr",
+     "end_node_id": "O:arch/arm/mach-rockchip/spl.c:185:memmove"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "tristate",
+    "dependent_count": 2,
+    "graph_name": "uboot",
+    "line": 10,
+    "dependency_depth": 0,
+    "source_file": "configs/stm32mp25_defconfig",
+    "selects": "[\"CONFIG_ARM64\", \"CONFIG_CLK_STM32MP25\", \"CONFIG_OF_BOARD\", \"CONFIG_PINCTRL_STM32\", \"CONFIG_STM32_RCC\", \"CONFIG_STM32_RESET\", \"CONFIG_STM32_SERIAL\", \"CONFIG_SYS_ARCH_TIMER\", \"CONFIG_TFABOOT\"]",
+    "help": "Support of STMicroelectronics SOC STM32MP25x family\nSTMicroelectronics MPU with 2 * A53 core and 1 M33 core",
+    "depends_on_all": [],
+    "name": "CONFIG_STM32MP25X",
+    "menu_path": "[]",
+    "location": "arch/arm/mach-stm32mp/Kconfig:139",
+    "id": "CONFIG:CONFIG_STM32MP25X",
+    "prompt": "Support STMicroelectronics STM32MP25x Soc",
+    "value": "y",
+    "dependents_all": [
+     "CONFIG_RESET_STM32MP25",
+     "CONFIG_STM32_OSPI"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "arch/arm/mach-stm32mp/stm32mp2/cpu.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 170,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"cmd\", \"\\\"serial@%x\\\"\", \"serial_addr[instance]\"]",
+    "id": "O:arch/arm/mach-stm32mp/stm32mp2/cpu.c:170:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "tristate",
+     "dependent_count": 2,
+     "graph_name": "uboot",
+     "line": 10,
+     "dependency_depth": 0,
+     "source_file": "configs/stm32mp25_defconfig",
+     "selects": "[\"CONFIG_ARM64\", \"CONFIG_CLK_STM32MP25\", \"CONFIG_OF_BOARD\", \"CONFIG_PINCTRL_STM32\", \"CONFIG_STM32_RCC\", \"CONFIG_STM32_RESET\", \"CONFIG_STM32_SERIAL\", \"CONFIG_SYS_ARCH_TIMER\", \"CONFIG_TFABOOT\"]",
+     "help": "Support of STMicroelectronics SOC STM32MP25x family\nSTMicroelectronics MPU with 2 * A53 core and 1 M33 core",
+     "depends_on_all": [],
+     "name": "CONFIG_STM32MP25X",
+     "menu_path": "[]",
+     "location": "arch/arm/mach-stm32mp/Kconfig:139",
+     "id": "CONFIG:CONFIG_STM32MP25X",
+     "prompt": "Support STMicroelectronics STM32MP25x Soc",
+     "value": "y",
+     "dependents_all": [
+      "CONFIG_RESET_STM32MP25",
+      "CONFIG_STM32_OSPI"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "arch/arm/mach-stm32mp/stm32mp2/cpu.c",
+     "graph_name": "uboot",
+     "line": 137,
+     "column": 1,
+     "variable": "serial_addr",
+     "id": "S:arch/arm/mach-stm32mp/stm32mp2/cpu.c:137:1",
+     "compressed_text": "const u32 serial_addr[] = {\nSTM32_USART1_BASE,\nSTM32_USART2_BASE,\nSTM32_USART3_BASE,\nSTM32_UART4_BASE,\nSTM32_UART5_BASE,\nSTM32_USART6_BASE,\nSTM32_UART7_BASE,\n#ifdef CONFIG_STM32MP25X\nSTM32_UART8_BASE,\nSTM32_UART9_BASE\n#endif\n};",
+     "initializer": "{\nSTM32_USART1_BASE,\nSTM32_USART2_BASE,\nSTM32_USART3_BASE,\nSTM32_UART4_BASE,\nSTM32_UART5_BASE,\nSTM32_USART6_BASE,\nSTM32_UART7_BASE,\n#ifdef CONFIG_STM32MP25X\nSTM32_UART8_BASE,\nSTM32_UART9_BASE\n#endif\n}",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "arch/arm/mach-stm32mp/stm32mp2/cpu.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 170,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"cmd\", \"\\\"serial@%x\\\"\", \"serial_addr[instance]\"]",
+     "id": "O:arch/arm/mach-stm32mp/stm32mp2/cpu.c:170:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_STM32MP25X",
+     "end_node_id": "S:arch/arm/mach-stm32mp/stm32mp2/cpu.c:137:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:arch/arm/mach-stm32mp/stm32mp2/cpu.c:137:1",
+     "end_node_id": "O:arch/arm/mach-stm32mp/stm32mp2/cpu.c:170:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "string",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 2,
+    "dependency_depth": 0,
+    "source_file": "configs/sei610_defconfig",
+    "selects": "[]",
+    "help": "This option should contain the name of the target board.\nIf it is set, either board/<CONFIG_SYS_VENDOR>/<CONFIG_SYS_BOARD>\nor board/<CONFIG_SYS_BOARD> directory is compiled depending on\nwhether CONFIG_SYS_VENDOR is set or not.",
+    "depends_on_all": [],
+    "name": "CONFIG_SYS_BOARD",
+    "menu_path": "[]",
+    "location": "arch/Kconfig:414",
+    "id": "CONFIG:CONFIG_SYS_BOARD",
+    "value": "sei610",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/samsung/common/misc.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 104,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"info\", \"\\\"%s%s\\\"\", \"bdname\", \"bdtype\"]",
+    "id": "O:board/samsung/common/misc.c:104:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "string",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 2,
+     "dependency_depth": 0,
+     "source_file": "configs/sei610_defconfig",
+     "selects": "[]",
+     "help": "This option should contain the name of the target board.\nIf it is set, either board/<CONFIG_SYS_VENDOR>/<CONFIG_SYS_BOARD>\nor board/<CONFIG_SYS_BOARD> directory is compiled depending on\nwhether CONFIG_SYS_VENDOR is set or not.",
+     "depends_on_all": [],
+     "name": "CONFIG_SYS_BOARD",
+     "menu_path": "[]",
+     "location": "arch/Kconfig:414",
+     "id": "CONFIG:CONFIG_SYS_BOARD",
+     "value": "sei610",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/samsung/common/misc.c",
+     "graph_name": "uboot",
+     "variable_type": "char*",
+     "line": 97,
+     "scope": "local",
+     "name": "bdname",
+     "column": 12,
+     "initialization": "CONFIG_SYS_BOARD",
+     "id": "V:board/samsung/common/misc.c:97:12:bdname",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "board/samsung/common/misc.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 104,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"info\", \"\\\"%s%s\\\"\", \"bdname\", \"bdtype\"]",
+     "id": "O:board/samsung/common/misc.c:104:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_BOARD",
+     "end_node_id": "V:board/samsung/common/misc.c:97:12:bdname"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:board/samsung/common/misc.c:97:12:bdname",
+     "end_node_id": "O:board/samsung/common/misc.c:104:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 14,
+    "dependency_depth": 0,
+    "source_file": ".config",
+    "selects": "[]",
+    "default": "32 if MIPS",
+    "depends_on_all": [],
+    "name": "CONFIG_SYS_CACHELINE_SIZE",
+    "menu_path": "[]",
+    "location": "arch/Kconfig:56",
+    "id": "CONFIG:CONFIG_SYS_CACHELINE_SIZE",
+    "value": "64",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/mtd/nand/raw/mxs_nand.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 1285,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memset",
+    "arguments": "[\"nand_info->cmd_buf\", \"0\", \"MXS_NAND_COMMAND_BUFFER_SIZE\"]",
+    "id": "O:drivers/mtd/nand/raw/mxs_nand.c:1285:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "MXS_NAND_COMMAND_BUFFER_SIZE",
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 14,
+     "dependency_depth": 0,
+     "source_file": ".config",
+     "selects": "[]",
+     "default": "32 if MIPS",
+     "depends_on_all": [],
+     "name": "CONFIG_SYS_CACHELINE_SIZE",
+     "menu_path": "[]",
+     "location": "arch/Kconfig:56",
+     "id": "CONFIG:CONFIG_SYS_CACHELINE_SIZE",
+     "value": "64",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/mxs_nand.c",
+     "graph_name": "uboot",
+     "variable_type": "macro",
+     "line": 49,
+     "scope": "macro",
+     "column": 0,
+     "name": "MXS_NAND_COMMAND_BUFFER_SIZE",
+     "initialization": "CONFIG_SYS_CACHELINE_SIZE",
+     "id": "V:M:drivers/mtd/nand/raw/mxs_nand.c:MXS_NAND_COMMAND_BUFFER_SIZE",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/mxs_nand.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 1285,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memset",
+     "arguments": "[\"nand_info->cmd_buf\", \"0\", \"MXS_NAND_COMMAND_BUFFER_SIZE\"]",
+     "id": "O:drivers/mtd/nand/raw/mxs_nand.c:1285:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CACHELINE_SIZE",
+     "end_node_id": "V:M:drivers/mtd/nand/raw/mxs_nand.c:MXS_NAND_COMMAND_BUFFER_SIZE"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:drivers/mtd/nand/raw/mxs_nand.c:MXS_NAND_COMMAND_BUFFER_SIZE",
+     "end_node_id": "O:drivers/mtd/nand/raw/mxs_nand.c:1285:memset"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/cli_hush.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 1052,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strcpy",
+    "arguments": "[\"the_command\", \"console_buffer\"]",
+    "id": "O:common/cli_hush.c:1052:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/cli_hush.c",
+     "graph_name": "uboot",
+     "line": 1018,
+     "column": 1,
+     "variable": "the_command",
+     "id": "S:common/cli_hush.c:1018:1",
+     "compressed_text": "static char the_command[CONFIG_SYS_CBSIZE + 1];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/cli_hush.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 1052,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strcpy",
+     "arguments": "[\"the_command\", \"console_buffer\"]",
+     "id": "O:common/cli_hush.c:1052:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/cli_hush.c:1018:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/cli_hush.c:1018:1",
+     "end_node_id": "O:common/cli_hush.c:1052:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/cli_hush.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 1048,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strcpy",
+    "arguments": "[\"the_command\", \"console_buffer\"]",
+    "id": "O:common/cli_hush.c:1048:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/cli_hush.c",
+     "graph_name": "uboot",
+     "line": 1018,
+     "column": 1,
+     "variable": "the_command",
+     "id": "S:common/cli_hush.c:1018:1",
+     "compressed_text": "static char the_command[CONFIG_SYS_CBSIZE + 1];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/cli_hush.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 1048,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strcpy",
+     "arguments": "[\"the_command\", \"console_buffer\"]",
+     "id": "O:common/cli_hush.c:1048:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/cli_hush.c:1018:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/cli_hush.c:1018:1",
+     "end_node_id": "O:common/cli_hush.c:1048:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/cli_hush.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 1067,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strcpy",
+    "arguments": "[\"&the_command[n]\", \"console_buffer\"]",
+    "id": "O:common/cli_hush.c:1067:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/cli_hush.c",
+     "graph_name": "uboot",
+     "line": 1018,
+     "column": 1,
+     "variable": "the_command",
+     "id": "S:common/cli_hush.c:1018:1",
+     "compressed_text": "static char the_command[CONFIG_SYS_CBSIZE + 1];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/cli_hush.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 1067,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strcpy",
+     "arguments": "[\"&the_command[n]\", \"console_buffer\"]",
+     "id": "O:common/cli_hush.c:1067:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/cli_hush.c:1018:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/cli_hush.c:1018:1",
+     "end_node_id": "O:common/cli_hush.c:1067:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/command.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 386,
+    "call_count": 1,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "strcpy",
+    "arguments": "[\"tmp_buf\", \"buf\"]",
+    "id": "O:common/command.c:386:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/command.c",
+     "graph_name": "uboot",
+     "line": 361,
+     "column": 1,
+     "variable": "tmp_buf",
+     "id": "S:common/command.c:361:1",
+     "compressed_text": "char tmp_buf[CONFIG_SYS_CBSIZE + 1];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/command.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 386,
+     "call_count": 1,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "strcpy",
+     "arguments": "[\"tmp_buf\", \"buf\"]",
+     "id": "O:common/command.c:386:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/command.c:361:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/command.c:361:1",
+     "end_node_id": "O:common/command.c:386:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/cli_simple.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 210,
+    "call_count": 1,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "strcpy",
+    "arguments": "[\"cmdbuf\", \"cmd\"]",
+    "id": "O:common/cli_simple.c:210:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/cli_simple.c",
+     "graph_name": "uboot",
+     "line": 184,
+     "column": 1,
+     "variable": "cmdbuf",
+     "id": "S:common/cli_simple.c:184:1",
+     "compressed_text": "char cmdbuf[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/cli_simple.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 210,
+     "call_count": 1,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "strcpy",
+     "arguments": "[\"cmdbuf\", \"cmd\"]",
+     "id": "O:common/cli_simple.c:210:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/cli_simple.c:184:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/cli_simple.c:184:1",
+     "end_node_id": "O:common/cli_simple.c:210:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 392,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 6,
+    "name": "sprintf",
+    "arguments": "[\"cmdline + n\", \"\\\"%s2\\\"\", \"CMDLINE_BDEV\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:392:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "CMDLINE_BDEV",
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 392,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 6,
+     "name": "sprintf",
+     "arguments": "[\"cmdline + n\", \"\\\"%s2\\\"\", \"CMDLINE_BDEV\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:392:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:392:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 368,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strcpy",
+    "arguments": "[\"cmdline + n\", \"name\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:368:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 368,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strcpy",
+     "arguments": "[\"cmdline + n\", \"name\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:368:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:368:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 361,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strncpy",
+    "arguments": "[\"cmdline\", \"bootargs\", \"n\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:361:strncpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 361,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strncpy",
+     "arguments": "[\"cmdline\", \"bootargs\", \"n\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:361:strncpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:361:strncpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 365,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strncpy",
+    "arguments": "[\"cmdline + n\", \"CMDLINE_LCD\", \"strlen(CMDLINE_LCD)\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:365:strncpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "CMDLINE_LCD",
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 365,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strncpy",
+     "arguments": "[\"cmdline + n\", \"CMDLINE_LCD\", \"strlen(CMDLINE_LCD)\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:365:strncpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:365:strncpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 384,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strcpy",
+    "arguments": "[\"cmdline + n\", \"p\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:384:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 384,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strcpy",
+     "arguments": "[\"cmdline + n\", \"p\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:384:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:384:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 372,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 6,
+    "name": "sprintf",
+    "arguments": "[\"cmdline + n\", \"\\\",%sdpi\\\"\", \"lcddpi\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:372:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 372,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 6,
+     "name": "sprintf",
+     "arguments": "[\"cmdline + n\", \"\\\",%sdpi\\\"\", \"lcddpi\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:372:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:372:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/friendlyarm/nanopi2/board.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 377,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 6,
+    "name": "sprintf",
+    "arguments": "[\"cmdline + n\", \"\\\",%ddpi\\\"\", \"dpi\"]",
+    "id": "O:board/friendlyarm/nanopi2/board.c:377:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "graph_name": "uboot",
+     "line": 329,
+     "column": 1,
+     "variable": "cmdline",
+     "id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "compressed_text": "char cmdline[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/friendlyarm/nanopi2/board.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 377,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 6,
+     "name": "sprintf",
+     "arguments": "[\"cmdline + n\", \"\\\",%ddpi\\\"\", \"dpi\"]",
+     "id": "O:board/friendlyarm/nanopi2/board.c:377:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/friendlyarm/nanopi2/board.c:329:1",
+     "end_node_id": "O:board/friendlyarm/nanopi2/board.c:377:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "cmd/nvedit.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "call_count": 1,
+    "line": 236,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Please enter '%s': \\\"\", \"argv[1]\"]",
+    "id": "O:cmd/nvedit.c:236:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "cmd/nvedit.c",
+     "graph_name": "uboot",
+     "line": 203,
+     "column": 1,
+     "variable": "message",
+     "id": "S:cmd/nvedit.c:203:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "cmd/nvedit.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "call_count": 1,
+     "line": 236,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Please enter '%s': \\\"\", \"argv[1]\"]",
+     "id": "O:cmd/nvedit.c:236:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:cmd/nvedit.c:203:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:cmd/nvedit.c:203:1",
+     "end_node_id": "O:cmd/nvedit.c:236:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 536,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Enter module serial number: \\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:536:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 496,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:496:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 536,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Enter module serial number: \\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:536:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:496:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:496:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:536:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 522,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Enter the module version (e.g. V1.1B or V1.1#26): V\\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:522:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 496,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:496:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 522,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Enter the module version (e.g. V1.1B or V1.1#26): V\\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:522:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:496:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:496:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:522:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 509,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Enter the module ID: \\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:509:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 496,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:496:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 509,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Enter the module ID: \\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:509:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:496:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:496:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:509:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 908,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"A valid Toradex config block is present, still recreate? [y/N] \\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:908:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 906,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:906:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 908,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"A valid Toradex config block is present, still recreate? [y/N] \\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:908:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:906:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:906:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:908:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/ddr/fsl/interactive.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 1927,
+    "call_count": 1,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "strcpy",
+    "arguments": "[\"buffer\", \"p\"]",
+    "id": "O:drivers/ddr/fsl/interactive.c:1927:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/ddr/fsl/interactive.c",
+     "graph_name": "uboot",
+     "line": 1890,
+     "column": 1,
+     "variable": "buffer",
+     "id": "S:drivers/ddr/fsl/interactive.c:1890:1",
+     "compressed_text": "char buffer[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "drivers/ddr/fsl/interactive.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 1927,
+     "call_count": 1,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "strcpy",
+     "arguments": "[\"buffer\", \"p\"]",
+     "id": "O:drivers/ddr/fsl/interactive.c:1927:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:drivers/ddr/fsl/interactive.c:1890:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:drivers/ddr/fsl/interactive.c:1890:1",
+     "end_node_id": "O:drivers/ddr/fsl/interactive.c:1927:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/ddr/fsl/interactive.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 1931,
+    "call_count": 1,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "strcpy",
+    "arguments": "[\"buffer\", \"p\"]",
+    "id": "O:drivers/ddr/fsl/interactive.c:1931:strcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/ddr/fsl/interactive.c",
+     "graph_name": "uboot",
+     "line": 1890,
+     "column": 1,
+     "variable": "buffer",
+     "id": "S:drivers/ddr/fsl/interactive.c:1890:1",
+     "compressed_text": "char buffer[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "drivers/ddr/fsl/interactive.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 1931,
+     "call_count": 1,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "strcpy",
+     "arguments": "[\"buffer\", \"p\"]",
+     "id": "O:drivers/ddr/fsl/interactive.c:1931:strcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:drivers/ddr/fsl/interactive.c:1890:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:drivers/ddr/fsl/interactive.c:1890:1",
+     "end_node_id": "O:drivers/ddr/fsl/interactive.c:1931:strcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 750,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Enter carrier board version (e.g. V1.1B or V1.1#26): V\\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:750:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 734,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:734:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 750,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Enter carrier board version (e.g. V1.1B or V1.1#26): V\\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:750:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:734:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:734:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:750:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 745,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Choose your carrier board (provide ID): \\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:745:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 734,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:734:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 745,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Choose your carrier board (provide ID): \\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:745:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:734:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:734:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:745:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 764,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"Enter carrier board serial number: \\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:764:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 734,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:734:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 764,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"Enter carrier board serial number: \\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:764:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:734:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:734:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:764:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/toradex/common/tdx-cfg-block.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 800,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"message\", \"\\\"A valid Toradex Carrier config block is present, still recreate? [y/N] \\\"\"]",
+    "id": "O:board/toradex/common/tdx-cfg-block.c:800:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "graph_name": "uboot",
+     "line": 798,
+     "column": 1,
+     "variable": "message",
+     "id": "S:board/toradex/common/tdx-cfg-block.c:798:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/toradex/common/tdx-cfg-block.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 800,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"message\", \"\\\"A valid Toradex Carrier config block is present, still recreate? [y/N] \\\"\"]",
+     "id": "O:board/toradex/common/tdx-cfg-block.c:800:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:board/toradex/common/tdx-cfg-block.c:798:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/toradex/common/tdx-cfg-block.c:798:1",
+     "end_node_id": "O:board/toradex/common/tdx-cfg-block.c:800:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "hex",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "dependency_depth": 0,
+    "source_file": "board/keymile/Kconfig:108",
+    "selects": "[]",
+    "help": "Page size of inventory in EEPROM.",
+    "default": "0x100",
+    "depends_on_all": [],
+    "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+    "menu_path": "[\"KM Board Setup\"]",
+    "location": "board/keymile/Kconfig:108",
+    "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+    "prompt": "IVM Page Size",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/keymile/common/ivm.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 254,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"(char *)valbuf\", \"\\\"%x\\\"\", \"((val / 100) % 10)\"]",
+    "id": "O:board/keymile/common/ivm.c:254:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "hex",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "dependency_depth": 0,
+     "source_file": "board/keymile/Kconfig:108",
+     "selects": "[]",
+     "help": "Page size of inventory in EEPROM.",
+     "default": "0x100",
+     "depends_on_all": [],
+     "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+     "menu_path": "[\"KM Board Setup\"]",
+     "location": "board/keymile/Kconfig:108",
+     "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+     "prompt": "IVM Page Size",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/keymile/common/ivm.c",
+     "graph_name": "uboot",
+     "line": 243,
+     "column": 1,
+     "variable": "valbuf",
+     "id": "S:board/keymile/common/ivm.c:243:1",
+     "compressed_text": "unsigned char\tvalbuf[CONFIG_SYS_IVM_EEPROM_PAGE_LEN];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/keymile/common/ivm.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 254,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"(char *)valbuf\", \"\\\"%x\\\"\", \"((val / 100) % 10)\"]",
+     "id": "O:board/keymile/common/ivm.c:254:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+     "end_node_id": "S:board/keymile/common/ivm.c:243:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/keymile/common/ivm.c:243:1",
+     "end_node_id": "O:board/keymile/common/ivm.c:254:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "hex",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "dependency_depth": 0,
+    "source_file": "board/keymile/Kconfig:108",
+    "selects": "[]",
+    "help": "Page size of inventory in EEPROM.",
+    "default": "0x100",
+    "depends_on_all": [],
+    "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+    "menu_path": "[\"KM Board Setup\"]",
+    "location": "board/keymile/Kconfig:108",
+    "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+    "prompt": "IVM Page Size",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/keymile/common/ivm.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 256,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"(char *)valbuf\", \"\\\"%x\\\"\", \"(val % 100)\"]",
+    "id": "O:board/keymile/common/ivm.c:256:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "hex",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "dependency_depth": 0,
+     "source_file": "board/keymile/Kconfig:108",
+     "selects": "[]",
+     "help": "Page size of inventory in EEPROM.",
+     "default": "0x100",
+     "depends_on_all": [],
+     "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+     "menu_path": "[\"KM Board Setup\"]",
+     "location": "board/keymile/Kconfig:108",
+     "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+     "prompt": "IVM Page Size",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "board/keymile/common/ivm.c",
+     "graph_name": "uboot",
+     "line": 243,
+     "column": 1,
+     "variable": "valbuf",
+     "id": "S:board/keymile/common/ivm.c:243:1",
+     "compressed_text": "unsigned char\tvalbuf[CONFIG_SYS_IVM_EEPROM_PAGE_LEN];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/keymile/common/ivm.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 256,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"(char *)valbuf\", \"\\\"%x\\\"\", \"(val % 100)\"]",
+     "id": "O:board/keymile/common/ivm.c:256:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+     "end_node_id": "S:board/keymile/common/ivm.c:243:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/keymile/common/ivm.c:243:1",
+     "end_node_id": "O:board/keymile/common/ivm.c:256:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "vuln",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 262,
+    "dependency_depth": 0,
+    "source_file": "generated_defconfig",
+    "selects": "[]",
+    "default": "1",
+    "depends_on_all": [],
+    "name": "CONFIG_SYS_MAX_NAND_DEVICE",
+    "menu_path": "[]",
+    "location": "drivers/mtd/nand/raw/Kconfig:31",
+    "id": "CONFIG:CONFIG_SYS_MAX_NAND_DEVICE",
+    "value": "8",
+    "prompt": "Maximum number of NAND devices to support",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/mtd/nand/raw/nand.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 63,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "sprintf",
+    "arguments": "[\"dev_name[devnum]\", \"\\\"nand%d\\\"\", \"devnum\"]",
+    "id": "O:drivers/mtd/nand/raw/nand.c:63:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 262,
+     "dependency_depth": 0,
+     "source_file": "generated_defconfig",
+     "selects": "[]",
+     "default": "1",
+     "depends_on_all": [],
+     "name": "CONFIG_SYS_MAX_NAND_DEVICE",
+     "menu_path": "[]",
+     "location": "drivers/mtd/nand/raw/Kconfig:31",
+     "id": "CONFIG:CONFIG_SYS_MAX_NAND_DEVICE",
+     "value": "8",
+     "prompt": "Maximum number of NAND devices to support",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/nand.c",
+     "graph_name": "uboot",
+     "line": 27,
+     "column": 1,
+     "variable": "dev_name",
+     "id": "S:drivers/mtd/nand/raw/nand.c:27:1",
+     "compressed_text": "static char dev_name[CONFIG_SYS_MAX_NAND_DEVICE][8];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/nand.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 63,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "sprintf",
+     "arguments": "[\"dev_name[devnum]\", \"\\\"nand%d\\\"\", \"devnum\"]",
+     "id": "O:drivers/mtd/nand/raw/nand.c:63:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_MAX_NAND_DEVICE",
+     "end_node_id": "S:drivers/mtd/nand/raw/nand.c:27:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:drivers/mtd/nand/raw/nand.c:27:1",
+     "end_node_id": "O:drivers/mtd/nand/raw/nand.c:63:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "string",
+    "depends_on": "ARCH_SUNXI || NAND_OMAP_GPMC || \\",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 266,
+    "dependency_depth": 4,
+    "source_file": "generated_defconfig",
+    "selects": "[]",
+    "help": "Number of data bytes in one page for the NAND chip on the\nboard, not including the OOB area.",
+    "depends_on_all": [
+     "CONFIG_ARCH_K3",
+     "CONFIG_ARCH_OMAP2PLUS",
+     "CONFIG_ARCH_SUNXI",
+     "CONFIG_NAND_OMAP_GPMC"
+    ],
+    "name": "CONFIG_SYS_NAND_PAGE_SIZE",
+    "menu_path": "[\"Generic NAND options\"]",
+    "location": "drivers/mtd/nand/raw/Kconfig:674",
+    "id": "CONFIG:CONFIG_SYS_NAND_PAGE_SIZE",
+    "prompt": "NAND chip page size",
+    "value": "0x200",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/mtd/nand/raw/nand_spl_loaders.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 123,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memcpy",
+    "arguments": "[\"dst\", \"scratch_buf + offset\", \"read\"]",
+    "id": "O:drivers/mtd/nand/raw/nand_spl_loaders.c:123:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "string",
+     "depends_on": "ARCH_SUNXI || NAND_OMAP_GPMC || \\",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 266,
+     "dependency_depth": 4,
+     "source_file": "generated_defconfig",
+     "selects": "[]",
+     "help": "Number of data bytes in one page for the NAND chip on the\nboard, not including the OOB area.",
+     "depends_on_all": [
+      "CONFIG_ARCH_K3",
+      "CONFIG_ARCH_OMAP2PLUS",
+      "CONFIG_ARCH_SUNXI",
+      "CONFIG_NAND_OMAP_GPMC"
+     ],
+     "name": "CONFIG_SYS_NAND_PAGE_SIZE",
+     "menu_path": "[\"Generic NAND options\"]",
+     "location": "drivers/mtd/nand/raw/Kconfig:674",
+     "id": "CONFIG:CONFIG_SYS_NAND_PAGE_SIZE",
+     "prompt": "NAND chip page size",
+     "value": "0x200",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/nand_spl_loaders.c",
+     "graph_name": "uboot",
+     "line": 82,
+     "column": 1,
+     "variable": "scratch_buf",
+     "id": "S:drivers/mtd/nand/raw/nand_spl_loaders.c:82:1",
+     "compressed_text": "static u8 scratch_buf[CONFIG_SYS_NAND_PAGE_SIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/nand_spl_loaders.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 123,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memcpy",
+     "arguments": "[\"dst\", \"scratch_buf + offset\", \"read\"]",
+     "id": "O:drivers/mtd/nand/raw/nand_spl_loaders.c:123:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_NAND_PAGE_SIZE",
+     "end_node_id": "S:drivers/mtd/nand/raw/nand_spl_loaders.c:82:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:drivers/mtd/nand/raw/nand_spl_loaders.c:82:1",
+     "end_node_id": "O:drivers/mtd/nand/raw/nand_spl_loaders.c:123:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 36,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console output buffer. This is used when we need\nto work with some form of a buffer while providing output in some\nform to the user.",
+    "default": "1044",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_PBSIZE",
+    "location": "common/Kconfig:69",
+    "id": "CONFIG:CONFIG_SYS_PBSIZE",
+    "prompt": "Console output buffer size",
+    "value": "1047",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "post/post.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "call_count": 1,
+    "line": 410,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "vsprintf",
+    "arguments": "[\"printbuffer\", \"format\", \"args\"]",
+    "id": "O:post/post.c:410:vsprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 36,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console output buffer. This is used when we need\nto work with some form of a buffer while providing output in some\nform to the user.",
+     "default": "1044",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_PBSIZE",
+     "location": "common/Kconfig:69",
+     "id": "CONFIG:CONFIG_SYS_PBSIZE",
+     "prompt": "Console output buffer size",
+     "value": "1047",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "post/post.c",
+     "graph_name": "uboot",
+     "line": 403,
+     "column": 1,
+     "variable": "printbuffer",
+     "id": "S:post/post.c:403:1",
+     "compressed_text": "char printbuffer[CONFIG_SYS_PBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "post/post.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "call_count": 1,
+     "line": 410,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "vsprintf",
+     "arguments": "[\"printbuffer\", \"format\", \"args\"]",
+     "id": "O:post/post.c:410:vsprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_PBSIZE",
+     "end_node_id": "S:post/post.c:403:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:post/post.c:403:1",
+     "end_node_id": "O:post/post.c:410:vsprintf"
+    }
+   ]
+  },
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 105,
+    "dependency_depth": 0,
+    "source_file": "configs/verdin-imx8mp_defconfig",
+    "selects": "[]",
+    "help": "Default TFTP block size.\nThe MTU is typically 1500 for ethernet, so a TFTP block of\n1468 (MTU minus eth.hdrs) provides a good throughput with\nalmost-MTU block sizes.\nYou can also activate CONFIG_IP_DEFRAG to set a larger block.",
+    "default": "1468",
+    "depends_on_all": [],
+    "name": "CONFIG_TFTP_BLOCKSIZE",
+    "menu_path": "[]",
+    "location": "net/Kconfig:237",
+    "id": "CONFIG:CONFIG_TFTP_BLOCKSIZE",
+    "prompt": "TFTP block size",
+    "value": "4096",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "net/tftp.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "call_count": 1,
+    "line": 359,
+    "column": 8,
+    "sink_type": "COPY_SINK",
+    "name": "sprintf",
+    "arguments": "[\"(char *)pkt\", \"\\\"blksize%c%d%c\\\"\", \"0\", \"tftp_block_size_option\", \"0\"]",
+    "id": "O:net/tftp.c:359:sprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 105,
+     "dependency_depth": 0,
+     "source_file": "configs/verdin-imx8mp_defconfig",
+     "selects": "[]",
+     "help": "Default TFTP block size.\nThe MTU is typically 1500 for ethernet, so a TFTP block of\n1468 (MTU minus eth.hdrs) provides a good throughput with\nalmost-MTU block sizes.\nYou can also activate CONFIG_IP_DEFRAG to set a larger block.",
+     "default": "1468",
+     "depends_on_all": [],
+     "name": "CONFIG_TFTP_BLOCKSIZE",
+     "menu_path": "[]",
+     "location": "net/Kconfig:237",
+     "id": "CONFIG:CONFIG_TFTP_BLOCKSIZE",
+     "prompt": "TFTP block size",
+     "value": "4096",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "net/tftp.c",
+     "graph_name": "uboot",
+     "line": 156,
+     "column": 1,
+     "variable": "tftp_block_size_option",
+     "id": "S:net/tftp.c:156:1",
+     "compressed_text": "static unsigned short tftp_block_size_option = CONFIG_TFTP_BLOCKSIZE;",
+     "initializer": "CONFIG_TFTP_BLOCKSIZE",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "net/tftp.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "call_count": 1,
+     "line": 359,
+     "column": 8,
+     "sink_type": "COPY_SINK",
+     "name": "sprintf",
+     "arguments": "[\"(char *)pkt\", \"\\\"blksize%c%d%c\\\"\", \"0\", \"tftp_block_size_option\", \"0\"]",
+     "id": "O:net/tftp.c:359:sprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_TFTP_BLOCKSIZE",
+     "end_node_id": "S:net/tftp.c:156:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:net/tftp.c:156:1",
+     "end_node_id": "O:net/tftp.c:359:sprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "MPC8XX_FEC",
+    "dependent_count": 2,
+    "graph_name": "uboot",
+    "dependency_depth": 1,
+    "source_file": "drivers/net/Kconfig:895",
+    "selects": "[]",
+    "default": "y",
+    "depends_on_all": [
+     "CONFIG_MPC8XX_FEC"
+    ],
+    "name": "CONFIG_ETHER_ON_FEC1",
+    "menu_path": "[]",
+    "location": "drivers/net/Kconfig:895",
+    "id": "CONFIG:CONFIG_ETHER_ON_FEC1",
+    "prompt": "FEC1",
+    "dependents_all": [
+     "CONFIG_FEC1_PHY",
+     "CONFIG_PHY_NORXERR"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/net/mpc8xx_fec.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 127,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memcpy",
+    "arguments": "[\"efis\", \"&ether_fcc_info[i]\", \"sizeof(*efis)\"]",
+    "id": "O:drivers/net/mpc8xx_fec.c:127:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "MPC8XX_FEC",
+     "dependent_count": 2,
+     "graph_name": "uboot",
+     "dependency_depth": 1,
+     "source_file": "drivers/net/Kconfig:895",
+     "selects": "[]",
+     "default": "y",
+     "depends_on_all": [
+      "CONFIG_MPC8XX_FEC"
+     ],
+     "name": "CONFIG_ETHER_ON_FEC1",
+     "menu_path": "[]",
+     "location": "drivers/net/Kconfig:895",
+     "id": "CONFIG:CONFIG_ETHER_ON_FEC1",
+     "prompt": "FEC1",
+     "dependents_all": [
+      "CONFIG_FEC1_PHY",
+      "CONFIG_PHY_NORXERR"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/net/mpc8xx_fec.c",
+     "graph_name": "uboot",
+     "variable_type": "struct ether_fcc_info_s\n{\nint ether_index;\nint fecp_offset;\nint phy_addr;\nint actual_phy_addr;\nint initialized;\n}*",
+     "line": 58,
+     "scope": "static",
+     "column": 1,
+     "name": "ether_fcc_info",
+     "initialization": "{\n#if defined(CONFIG_ETHER_ON_FEC1)\n{\n0,\noffsetof(immap_t, im_cpm.cp_fec1),\nCONFIG_FEC1_PHY,\n-1,\n0,\n\n},\n#endif\n#if defined(CONFIG_ETHER_ON_FEC2)\n{\n1,\noffsetof(immap_t, im_cpm.cp_fec2),\nCONFIG_FEC2_PHY,\n-1,\n0,\n},\n#endif\n}",
+     "id": "V:drivers/net/mpc8xx_fec.c:58:1:ether_fcc_info",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/net/mpc8xx_fec.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 127,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memcpy",
+     "arguments": "[\"efis\", \"&ether_fcc_info[i]\", \"sizeof(*efis)\"]",
+     "id": "O:drivers/net/mpc8xx_fec.c:127:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_ETHER_ON_FEC1",
+     "end_node_id": "V:drivers/net/mpc8xx_fec.c:58:1:ether_fcc_info"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:drivers/net/mpc8xx_fec.c:58:1:ether_fcc_info",
+     "end_node_id": "O:drivers/net/mpc8xx_fec.c:127:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "MMC",
+    "dependent_count": 11,
+    "graph_name": "uboot",
+    "dependency_depth": 1,
+    "source_file": "drivers/fastboot/Kconfig:115",
+    "selects": "[]",
+    "depends_on_all": [
+     "CONFIG_MMC"
+    ],
+    "name": "CONFIG_FASTBOOT_FLASH_MMC",
+    "menu_path": "[\"Fastboot support\"]",
+    "location": "drivers/fastboot/Kconfig:115",
+    "id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+    "prompt": "FASTBOOT on MMC",
+    "dependents_all": [
+     "CONFIG_FASTBOOT_CMD_OEM_BOOTBUS",
+     "CONFIG_FASTBOOT_CMD_OEM_FORMAT",
+     "CONFIG_FASTBOOT_CMD_OEM_PARTCONF",
+     "CONFIG_FASTBOOT_FLASH_MMC_DEV",
+     "CONFIG_FASTBOOT_GPT_NAME",
+     "CONFIG_FASTBOOT_MBR_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT1_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT2_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT_SUPPORT",
+     "CONFIG_FASTBOOT_MMC_USER_NAME",
+     "CONFIG_FASTBOOT_MMC_USER_SUPPORT"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/fastboot/fb_command.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 543,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "snprintf",
+    "arguments": "[\"cmdbuf\", \"sizeof(cmdbuf)\", \"\\\"mmc bootbus %x %s\\\"\", \"mmc_dev\", \"cmd_parameter\"]",
+    "id": "O:drivers/fastboot/fb_command.c:543:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "MMC",
+     "dependent_count": 11,
+     "graph_name": "uboot",
+     "dependency_depth": 1,
+     "source_file": "drivers/fastboot/Kconfig:115",
+     "selects": "[]",
+     "depends_on_all": [
+      "CONFIG_MMC"
+     ],
+     "name": "CONFIG_FASTBOOT_FLASH_MMC",
+     "menu_path": "[\"Fastboot support\"]",
+     "location": "drivers/fastboot/Kconfig:115",
+     "id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+     "prompt": "FASTBOOT on MMC",
+     "dependents_all": [
+      "CONFIG_FASTBOOT_CMD_OEM_BOOTBUS",
+      "CONFIG_FASTBOOT_CMD_OEM_FORMAT",
+      "CONFIG_FASTBOOT_CMD_OEM_PARTCONF",
+      "CONFIG_FASTBOOT_FLASH_MMC_DEV",
+      "CONFIG_FASTBOOT_GPT_NAME",
+      "CONFIG_FASTBOOT_MBR_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT1_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT2_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT_SUPPORT",
+      "CONFIG_FASTBOOT_MMC_USER_NAME",
+      "CONFIG_FASTBOOT_MMC_USER_SUPPORT"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/fastboot/fb_command.c",
+     "graph_name": "uboot",
+     "variable_type": "int",
+     "line": 534,
+     "scope": "local",
+     "column": 11,
+     "name": "mmc_dev",
+     "initialization": "config_opt_enabled(CONFIG_FASTBOOT_FLASH_MMC,\nCONFIG_FASTBOOT_FLASH_MMC_DEV, -1)",
+     "id": "V:drivers/fastboot/fb_command.c:534:11:mmc_dev",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/fastboot/fb_command.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 543,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "snprintf",
+     "arguments": "[\"cmdbuf\", \"sizeof(cmdbuf)\", \"\\\"mmc bootbus %x %s\\\"\", \"mmc_dev\", \"cmd_parameter\"]",
+     "id": "O:drivers/fastboot/fb_command.c:543:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+     "end_node_id": "V:drivers/fastboot/fb_command.c:534:11:mmc_dev"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:drivers/fastboot/fb_command.c:534:11:mmc_dev",
+     "end_node_id": "O:drivers/fastboot/fb_command.c:543:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "bool",
+    "depends_on": "MMC",
+    "dependent_count": 11,
+    "graph_name": "uboot",
+    "dependency_depth": 1,
+    "source_file": "drivers/fastboot/Kconfig:115",
+    "selects": "[]",
+    "depends_on_all": [
+     "CONFIG_MMC"
+    ],
+    "name": "CONFIG_FASTBOOT_FLASH_MMC",
+    "menu_path": "[\"Fastboot support\"]",
+    "location": "drivers/fastboot/Kconfig:115",
+    "id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+    "prompt": "FASTBOOT on MMC",
+    "dependents_all": [
+     "CONFIG_FASTBOOT_CMD_OEM_BOOTBUS",
+     "CONFIG_FASTBOOT_CMD_OEM_FORMAT",
+     "CONFIG_FASTBOOT_CMD_OEM_PARTCONF",
+     "CONFIG_FASTBOOT_FLASH_MMC_DEV",
+     "CONFIG_FASTBOOT_GPT_NAME",
+     "CONFIG_FASTBOOT_MBR_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT1_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT2_NAME",
+     "CONFIG_FASTBOOT_MMC_BOOT_SUPPORT",
+     "CONFIG_FASTBOOT_MMC_USER_NAME",
+     "CONFIG_FASTBOOT_MMC_USER_SUPPORT"
+    ],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/fastboot/fb_command.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 517,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "snprintf",
+    "arguments": "[\"cmdbuf\", \"sizeof(cmdbuf)\", \"\\\"mmc partconf %x %s 0\\\"\", \"mmc_dev\", \"cmd_parameter\"]",
+    "id": "O:drivers/fastboot/fb_command.c:517:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "bool",
+     "depends_on": "MMC",
+     "dependent_count": 11,
+     "graph_name": "uboot",
+     "dependency_depth": 1,
+     "source_file": "drivers/fastboot/Kconfig:115",
+     "selects": "[]",
+     "depends_on_all": [
+      "CONFIG_MMC"
+     ],
+     "name": "CONFIG_FASTBOOT_FLASH_MMC",
+     "menu_path": "[\"Fastboot support\"]",
+     "location": "drivers/fastboot/Kconfig:115",
+     "id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+     "prompt": "FASTBOOT on MMC",
+     "dependents_all": [
+      "CONFIG_FASTBOOT_CMD_OEM_BOOTBUS",
+      "CONFIG_FASTBOOT_CMD_OEM_FORMAT",
+      "CONFIG_FASTBOOT_CMD_OEM_PARTCONF",
+      "CONFIG_FASTBOOT_FLASH_MMC_DEV",
+      "CONFIG_FASTBOOT_GPT_NAME",
+      "CONFIG_FASTBOOT_MBR_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT1_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT2_NAME",
+      "CONFIG_FASTBOOT_MMC_BOOT_SUPPORT",
+      "CONFIG_FASTBOOT_MMC_USER_NAME",
+      "CONFIG_FASTBOOT_MMC_USER_SUPPORT"
+     ],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/fastboot/fb_command.c",
+     "graph_name": "uboot",
+     "line": 508,
+     "column": 1,
+     "variable": "mmc_dev",
+     "id": "S:drivers/fastboot/fb_command.c:508:1",
+     "compressed_text": "const int mmc_dev = config_opt_enabled(CONFIG_FASTBOOT_FLASH_MMC,\nCONFIG_FASTBOOT_FLASH_MMC_DEV, -1);",
+     "initializer": "config_opt_enabled(CONFIG_FASTBOOT_FLASH_MMC,\nCONFIG_FASTBOOT_FLASH_MMC_DEV, -1)",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "drivers/fastboot/fb_command.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 517,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "snprintf",
+     "arguments": "[\"cmdbuf\", \"sizeof(cmdbuf)\", \"\\\"mmc partconf %x %s 0\\\"\", \"mmc_dev\", \"cmd_parameter\"]",
+     "id": "O:drivers/fastboot/fb_command.c:517:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_FASTBOOT_FLASH_MMC",
+     "end_node_id": "S:drivers/fastboot/fb_command.c:508:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:drivers/fastboot/fb_command.c:508:1",
+     "end_node_id": "O:drivers/fastboot/fb_command.c:517:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "depends_on": "FPGA",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "dependency_depth": 1,
+    "source_file": "drivers/fpga/Kconfig:157",
+    "selects": "[]",
+    "default": "5",
+    "depends_on_all": [
+     "CONFIG_FPGA"
+    ],
+    "name": "CONFIG_MAX_FPGA_DEVICES",
+    "menu_path": "[\"FPGA support\"]",
+    "location": "drivers/fpga/Kconfig:157",
+    "id": "CONFIG:CONFIG_MAX_FPGA_DEVICES",
+    "prompt": "Maximum number of FPGA devices",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/fpga/fpga.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 101,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memset",
+    "arguments": "[\"desc_table\", \"0\", \"sizeof(desc_table)\"]",
+    "id": "O:drivers/fpga/fpga.c:101:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "depends_on": "FPGA",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "dependency_depth": 1,
+     "source_file": "drivers/fpga/Kconfig:157",
+     "selects": "[]",
+     "default": "5",
+     "depends_on_all": [
+      "CONFIG_FPGA"
+     ],
+     "name": "CONFIG_MAX_FPGA_DEVICES",
+     "menu_path": "[\"FPGA support\"]",
+     "location": "drivers/fpga/Kconfig:157",
+     "id": "CONFIG:CONFIG_MAX_FPGA_DEVICES",
+     "prompt": "Maximum number of FPGA devices",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/fpga/fpga.c",
+     "graph_name": "uboot",
+     "line": 16,
+     "column": 1,
+     "variable": "desc_table",
+     "id": "S:drivers/fpga/fpga.c:16:1",
+     "compressed_text": "static fpga_desc desc_table[CONFIG_MAX_FPGA_DEVICES];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "drivers/fpga/fpga.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 101,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memset",
+     "arguments": "[\"desc_table\", \"0\", \"sizeof(desc_table)\"]",
+     "id": "O:drivers/fpga/fpga.c:101:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_MAX_FPGA_DEVICES",
+     "end_node_id": "S:drivers/fpga/fpga.c:16:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:drivers/fpga/fpga.c:16:1",
+     "end_node_id": "O:drivers/fpga/fpga.c:101:memset"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "hex",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "dependency_depth": 0,
+    "source_file": "arch/x86/Kconfig:720",
+    "selects": "[]",
+    "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+    "default": "0xf0000",
+    "depends_on_all": [],
+    "name": "CONFIG_ROM_TABLE_ADDR",
+    "menu_path": "[\"x86 architecture\"]",
+    "location": "arch/x86/Kconfig:720",
+    "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "arch/x86/lib/tables.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 194,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memcpy",
+    "arguments": "[\"ptr\", \"smbios\", \"sizeof(struct smbios_entry)\"]",
+    "id": "O:arch/x86/lib/tables.c:194:memcpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "hex",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "dependency_depth": 0,
+     "source_file": "arch/x86/Kconfig:720",
+     "selects": "[]",
+     "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+     "default": "0xf0000",
+     "depends_on_all": [],
+     "name": "CONFIG_ROM_TABLE_ADDR",
+     "menu_path": "[\"x86 architecture\"]",
+     "location": "arch/x86/Kconfig:720",
+     "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "arch/x86/lib/tables.c",
+     "graph_name": "uboot",
+     "line": 179,
+     "column": 1,
+     "variable": "ptr",
+     "id": "S:arch/x86/lib/tables.c:179:1",
+     "compressed_text": "void *ptr = (void *)CONFIG_ROM_TABLE_ADDR;",
+     "initializer": "(void *)CONFIG_ROM_TABLE_ADDR",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "arch/x86/lib/tables.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 194,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memcpy",
+     "arguments": "[\"ptr\", \"smbios\", \"sizeof(struct smbios_entry)\"]",
+     "id": "O:arch/x86/lib/tables.c:194:memcpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+     "end_node_id": "S:arch/x86/lib/tables.c:179:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:arch/x86/lib/tables.c:179:1",
+     "end_node_id": "O:arch/x86/lib/tables.c:194:memcpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/log.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 287,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "vsnprintf",
+    "arguments": "[\"buf\", \"sizeof(buf)\", \"fmt\", \"args\"]",
+    "id": "O:common/log.c:287:vsnprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/log.c",
+     "graph_name": "uboot",
+     "line": 284,
+     "variable": "buf",
+     "column": 1,
+     "id": "S:common/log.c:284:1",
+     "compressed_text": "char buf[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/log.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 287,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "vsnprintf",
+     "arguments": "[\"buf\", \"sizeof(buf)\", \"fmt\", \"args\"]",
+     "id": "O:common/log.c:287:vsnprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/log.c:284:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/log.c:284:1",
+     "end_node_id": "O:common/log.c:287:vsnprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "lib/fw_loader.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 35,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "snprintf",
+    "arguments": "[\"env_size\", \"sizeof(env_size)\", \"\\\"%s_size\\\"\", \"script_name\"]",
+    "id": "O:lib/fw_loader.c:35:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "lib/fw_loader.c",
+     "graph_name": "uboot",
+     "line": 17,
+     "column": 1,
+     "variable": "env_size",
+     "id": "S:lib/fw_loader.c:17:1",
+     "compressed_text": "char env_size[CONFIG_SYS_CBSIZE] = { 0 };",
+     "initializer": "{ 0 }",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "lib/fw_loader.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 35,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "snprintf",
+     "arguments": "[\"env_size\", \"sizeof(env_size)\", \"\\\"%s_size\\\"\", \"script_name\"]",
+     "id": "O:lib/fw_loader.c:35:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:lib/fw_loader.c:17:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:lib/fw_loader.c:17:1",
+     "end_node_id": "O:lib/fw_loader.c:35:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "lib/fw_loader.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 34,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "snprintf",
+    "arguments": "[\"env_addr\", \"sizeof(env_addr)\", \"\\\"%s_addr\\\"\", \"script_name\"]",
+    "id": "O:lib/fw_loader.c:34:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "lib/fw_loader.c",
+     "graph_name": "uboot",
+     "line": 16,
+     "column": 1,
+     "variable": "env_addr",
+     "id": "S:lib/fw_loader.c:16:1",
+     "compressed_text": "char env_addr[CONFIG_SYS_CBSIZE] = { 0 };",
+     "initializer": "{ 0 }",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "lib/fw_loader.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 34,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "snprintf",
+     "arguments": "[\"env_addr\", \"sizeof(env_addr)\", \"\\\"%s_addr\\\"\", \"script_name\"]",
+     "id": "O:lib/fw_loader.c:34:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:lib/fw_loader.c:16:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:lib/fw_loader.c:16:1",
+     "end_node_id": "O:lib/fw_loader.c:34:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "common/log.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 240,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 7,
+    "name": "vsnprintf",
+    "arguments": "[\"buf\", \"sizeof(buf)\", \"fmt\", \"args\"]",
+    "id": "O:common/log.c:240:vsnprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "common/log.c",
+     "graph_name": "uboot",
+     "line": 222,
+     "variable": "buf",
+     "column": 1,
+     "id": "S:common/log.c:222:1",
+     "compressed_text": "char buf[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "common/log.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 240,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 7,
+     "name": "vsnprintf",
+     "arguments": "[\"buf\", \"sizeof(buf)\", \"fmt\", \"args\"]",
+     "id": "O:common/log.c:240:vsnprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:common/log.c:222:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:common/log.c:222:1",
+     "end_node_id": "O:common/log.c:240:vsnprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "cmd/nvedit.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "call_count": 1,
+    "line": 243,
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "name": "strncpy",
+    "arguments": "[\"message + pos\", \"argv[i]\", \"sizeof(message) - pos\"]",
+    "id": "O:cmd/nvedit.c:243:strncpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "cmd/nvedit.c",
+     "graph_name": "uboot",
+     "line": 203,
+     "column": 1,
+     "variable": "message",
+     "id": "S:cmd/nvedit.c:203:1",
+     "compressed_text": "char message[CONFIG_SYS_CBSIZE];",
+     "initializer": "",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "cmd/nvedit.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "call_count": 1,
+     "line": 243,
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "name": "strncpy",
+     "arguments": "[\"message + pos\", \"argv[i]\", \"sizeof(message) - pos\"]",
+     "id": "O:cmd/nvedit.c:243:strncpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:cmd/nvedit.c:203:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:cmd/nvedit.c:203:1",
+     "end_node_id": "O:cmd/nvedit.c:243:strncpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 35,
+    "dependency_depth": 0,
+    "source_file": "configs/zynq_cse_qspi_defconfig",
+    "selects": "[]",
+    "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+    "default": "1024",
+    "depends_on_all": [],
+    "menu_path": "[\"Console\"]",
+    "name": "CONFIG_SYS_CBSIZE",
+    "location": "common/Kconfig:55",
+    "id": "CONFIG:CONFIG_SYS_CBSIZE",
+    "prompt": "Console input buffer size",
+    "value": "1024",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "boot/pxe_utils.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 649,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "strncpy",
+    "arguments": "[\"bootargs\", \"label->append\", \"sizeof(bootargs)\"]",
+    "id": "O:boot/pxe_utils.c:649:strncpy",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 35,
+     "dependency_depth": 0,
+     "source_file": "configs/zynq_cse_qspi_defconfig",
+     "selects": "[]",
+     "help": "Set the size of the console input buffer. This is used both in the\ncase of reading input literally from the user in some manner as well\nas when we need to construct or modify that type of input, for\nexample when constructing \"bootargs\" for the OS.",
+     "default": "1024",
+     "depends_on_all": [],
+     "menu_path": "[\"Console\"]",
+     "name": "CONFIG_SYS_CBSIZE",
+     "location": "common/Kconfig:55",
+     "id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "prompt": "Console input buffer size",
+     "value": "1024",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "boot/pxe_utils.c",
+     "graph_name": "uboot",
+     "line": 636,
+     "column": 1,
+     "variable": "bootargs",
+     "id": "S:boot/pxe_utils.c:636:1",
+     "compressed_text": "char bootargs[CONFIG_SYS_CBSIZE] = \"\";",
+     "initializer": "\"\"",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "boot/pxe_utils.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 649,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "strncpy",
+     "arguments": "[\"bootargs\", \"label->append\", \"sizeof(bootargs)\"]",
+     "id": "O:boot/pxe_utils.c:649:strncpy",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CBSIZE",
+     "end_node_id": "S:boot/pxe_utils.c:636:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:boot/pxe_utils.c:636:1",
+     "end_node_id": "O:boot/pxe_utils.c:649:strncpy"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": true,
+   "sanitizer": "P4_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 104,
+    "dependency_depth": 0,
+    "source_file": "configs/toradex-smarc-imx95_defconfig",
+    "selects": "[]",
+    "default": "4",
+    "depends_on_all": [],
+    "name": "CONFIG_SYS_RX_ETH_BUFFER",
+    "menu_path": "[]",
+    "location": "net/Kconfig:249",
+    "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+    "prompt": "Number of receive packet buffers",
+    "value": "8",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/net/rtl8169.c",
+    "operation_type": "COPY_SINK",
+    "graph_name": "uboot",
+    "line": 780,
+    "call_count": 1,
+    "sink_type": "COPY_SINK",
+    "column": 1,
+    "name": "memset",
+    "arguments": "[\"tpc->RxDescArray\", \"0x0\", \"NUM_RX_DESC * sizeof(struct RxDesc)\"]",
+    "id": "O:drivers/net/rtl8169.c:780:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": null,
+   "len_def_node": null,
+   "len_source": "macro_expression",
+   "len_macro_name": "NUM_RX_DESC",
+   "path_node_count": 3,
+   "path_rel_count": 2,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 104,
+     "dependency_depth": 0,
+     "source_file": "configs/toradex-smarc-imx95_defconfig",
+     "selects": "[]",
+     "default": "4",
+     "depends_on_all": [],
+     "name": "CONFIG_SYS_RX_ETH_BUFFER",
+     "menu_path": "[]",
+     "location": "net/Kconfig:249",
+     "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+     "prompt": "Number of receive packet buffers",
+     "value": "8",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "file": "drivers/net/rtl8169.c",
+     "graph_name": "uboot",
+     "variable_type": "macro",
+     "line": 88,
+     "scope": "macro",
+     "name": "NUM_RX_DESC",
+     "column": 0,
+     "initialization": "CONFIG_SYS_RX_ETH_BUFFER",
+     "id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/net/rtl8169.c",
+     "operation_type": "COPY_SINK",
+     "graph_name": "uboot",
+     "line": 780,
+     "call_count": 1,
+     "sink_type": "COPY_SINK",
+     "column": 1,
+     "name": "memset",
+     "arguments": "[\"tpc->RxDescArray\", \"0x0\", \"NUM_RX_DESC * sizeof(struct RxDesc)\"]",
+     "id": "O:drivers/net/rtl8169.c:780:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "AFFECTS",
+     "start_node_id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+     "end_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+     "end_node_id": "O:drivers/net/rtl8169.c:780:memset"
+    }
+   ]
+  }
+ ]
+}

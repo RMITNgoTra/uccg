@@ -1,0 +1,10 @@
+sample:
+  name: UCCG CONTROLS gating suite
+tests:
+  sample.uccg.controls_gate:
+    tags: uccg
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "UCCG controls gate"

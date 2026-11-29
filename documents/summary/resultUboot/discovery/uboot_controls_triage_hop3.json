@@ -1,0 +1,829 @@
+{
+ "summary": {
+  "graph_name": "uboot",
+  "database": "neo4j",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "hop": 3,
+  "file_prefix": null,
+  "limit": null,
+  "ground_truth_filter_enabled": false,
+  "raw_candidate_count": 1274,
+  "sanitizer_candidate_count": 1274,
+  "post_sanitizer_count": 1274,
+  "post_dedup_count": 5,
+  "total_rows": 5,
+  "safe_rows": 4,
+  "ground_truth_safe_count": 5,
+  "unsafe_rows": 1,
+  "ground_truth_vuln_count": 0,
+  "ground_truth_pending_count": 0,
+  "distinct_config_count": 3,
+  "distinct_sink_count": 5,
+  "accuracy_labeled_count": 0,
+  "accuracy_correct": 0,
+  "accuracy": null,
+  "confusion_tp": 0,
+  "confusion_fp": 0,
+  "confusion_tn": 0,
+  "confusion_fn": 0,
+  "precision_vuln": null,
+  "recall_vuln": null,
+  "discovery_elapsed_seconds": 8.14,
+  "per_pattern_stats": [
+   {
+    "p_index": 1,
+    "pattern": "P1_sizeof",
+    "fire": 0,
+    "safe_match_count": 0,
+    "false_safe_count": 0,
+    "soundness": null
+   },
+   {
+    "p_index": 2,
+    "pattern": "P2_config_size_naming",
+    "fire": 0,
+    "safe_match_count": 0,
+    "false_safe_count": 0,
+    "soundness": null
+   },
+   {
+    "p_index": 3,
+    "pattern": "P3_bounded_format",
+    "fire": 0,
+    "safe_match_count": 0,
+    "false_safe_count": 0,
+    "soundness": null
+   }
+  ]
+ },
+ "rows": [
+  {
+   "triage": "vuln",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": null,
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "dependency_depth": 0,
+    "source_file": "arch/Kconfig:56",
+    "selects": "[]",
+    "default": "32 if MIPS",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_SYS_CACHELINE_SIZE",
+    "location": "arch/Kconfig:56",
+    "id": "CONFIG:CONFIG_SYS_CACHELINE_SIZE",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/mtd/nand/raw/mxs_nand.c",
+    "graph_name": "uboot",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 1285,
+    "name": "memset",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"nand_info->cmd_buf\", \"0\", \"MXS_NAND_COMMAND_BUFFER_SIZE\"]",
+    "id": "O:drivers/mtd/nand/raw/mxs_nand.c:1285:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "nand_get_controller_data(nand)",
+    "var_type": "",
+    "file": "drivers/mtd/nand/raw/mxs_nand.c",
+    "line": 1129,
+    "name": "",
+    "text": "struct mxs_nand_info *nand_info = nand_get_controller_data(nand);",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": "macro",
+   "len_macro_name": "MXS_NAND_COMMAND_BUFFER_SIZE",
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "dependency_depth": 0,
+     "source_file": "arch/Kconfig:56",
+     "selects": "[]",
+     "default": "32 if MIPS",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_SYS_CACHELINE_SIZE",
+     "location": "arch/Kconfig:56",
+     "id": "CONFIG:CONFIG_SYS_CACHELINE_SIZE",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_SYS_CACHELINE_SIZE",
+     "condition": "!defined(CONFIG_SYS_CACHELINE_SIZE) || CONFIG_SYS_CACHELINE_SIZE < 32",
+     "negated": true,
+     "file": "drivers/mtd/nand/raw/mxs_nand.c",
+     "config_parameters": [
+      "CONFIG_SYS_CACHELINE_SIZE"
+     ],
+     "graph_name": "uboot",
+     "line": 48,
+     "column": 1,
+     "block_start": 49,
+     "id": "C:drivers/mtd/nand/raw/mxs_nand.c:48",
+     "block_end": 49,
+     "branch": "if",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/mxs_nand.c",
+     "graph_name": "uboot",
+     "variable_type": "macro",
+     "line": 49,
+     "scope": "macro",
+     "name": "MXS_NAND_COMMAND_BUFFER_SIZE",
+     "column": 0,
+     "initialization": "CONFIG_SYS_CACHELINE_SIZE",
+     "id": "V:M:drivers/mtd/nand/raw/mxs_nand.c:MXS_NAND_COMMAND_BUFFER_SIZE",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/mtd/nand/raw/mxs_nand.c",
+     "graph_name": "uboot",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 1285,
+     "name": "memset",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"nand_info->cmd_buf\", \"0\", \"MXS_NAND_COMMAND_BUFFER_SIZE\"]",
+     "id": "O:drivers/mtd/nand/raw/mxs_nand.c:1285:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_SYS_CACHELINE_SIZE",
+     "end_node_id": "C:drivers/mtd/nand/raw/mxs_nand.c:48"
+    },
+    {
+     "type": "CONTROLS",
+     "start_node_id": "C:drivers/mtd/nand/raw/mxs_nand.c:48",
+     "end_node_id": "V:M:drivers/mtd/nand/raw/mxs_nand.c:MXS_NAND_COMMAND_BUFFER_SIZE"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:drivers/mtd/nand/raw/mxs_nand.c:MXS_NAND_COMMAND_BUFFER_SIZE",
+     "end_node_id": "O:drivers/mtd/nand/raw/mxs_nand.c:1285:memset"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P3_bounded_format",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "selects": "[\"CONFIG_IMX8M\"]",
+    "value_type": "bool",
+    "dependent_count": 9,
+    "graph_name": "uboot",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_IMX8MP",
+    "dependency_depth": 0,
+    "location": "arch/arm/mach-imx/imx8m/Kconfig:28",
+    "id": "CONFIG:CONFIG_IMX8MP",
+    "dependents_all": [
+     "CONFIG_IMX8MP_HSIOMIX_BLKCTRL",
+     "CONFIG_IMX8MP_MEDIAMIX_BLKCTRL",
+     "CONFIG_IMX8M_DRAM_INLINE_ECC",
+     "CONFIG_IMX8M_VDD_SOC_850MV",
+     "CONFIG_IMX8_ROMAPI",
+     "CONFIG_PHY_IMX8MQ_USB",
+     "CONFIG_PHY_IMX8M_PCIE",
+     "CONFIG_SPL_IMX_ROMAPI_LOADADDR",
+     "CONFIG_SPL_PHY_IMX8MQ_USB"
+    ],
+    "source_file": "arch/arm/mach-imx/imx8m/Kconfig:28",
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/gateworks/venice/eeprom.c",
+    "graph_name": "uboot",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 270,
+    "name": "snprintf",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"buf\", \"sz\", \"\\\"%s%2dxx-%dx\\\"\", \"pre\", \"base\", \"som\"]",
+    "id": "O:board/gateworks/venice/eeprom.c:270:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "board/gateworks/venice/eeprom.c",
+    "line": 111,
+    "name": "",
+    "text": "for (chksum = 0, i = 0; i < (int)sizeof(*info) - 2; i++)\nchksum += buf[i];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "selects": "[\"CONFIG_IMX8M\"]",
+     "value_type": "bool",
+     "dependent_count": 9,
+     "graph_name": "uboot",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_IMX8MP",
+     "dependency_depth": 0,
+     "location": "arch/arm/mach-imx/imx8m/Kconfig:28",
+     "id": "CONFIG:CONFIG_IMX8MP",
+     "dependents_all": [
+      "CONFIG_IMX8MP_HSIOMIX_BLKCTRL",
+      "CONFIG_IMX8MP_MEDIAMIX_BLKCTRL",
+      "CONFIG_IMX8M_DRAM_INLINE_ECC",
+      "CONFIG_IMX8M_VDD_SOC_850MV",
+      "CONFIG_IMX8_ROMAPI",
+      "CONFIG_PHY_IMX8MQ_USB",
+      "CONFIG_PHY_IMX8M_PCIE",
+      "CONFIG_SPL_IMX_ROMAPI_LOADADDR",
+      "CONFIG_SPL_PHY_IMX8MQ_USB"
+     ],
+     "source_file": "arch/arm/mach-imx/imx8m/Kconfig:28",
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_IMX8MP",
+     "condition": "CONFIG_IMX8MP",
+     "negated": false,
+     "file": "board/gateworks/venice/eeprom.c",
+     "config_parameters": [
+      "CONFIG_IMX8MP"
+     ],
+     "graph_name": "uboot",
+     "line": 249,
+     "column": 1,
+     "block_start": 250,
+     "id": "C:board/gateworks/venice/eeprom.c:249",
+     "block_end": 250,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "board/gateworks/venice/eeprom.c",
+     "graph_name": "uboot",
+     "line": 250,
+     "variable": "pre",
+     "column": 1,
+     "id": "S:board/gateworks/venice/eeprom.c:250:1",
+     "compressed_text": "const char *pre = \"imx8mp-venice-gw\";",
+     "initializer": "\"imx8mp-venice-gw\"",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/gateworks/venice/eeprom.c",
+     "graph_name": "uboot",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 270,
+     "name": "snprintf",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"buf\", \"sz\", \"\\\"%s%2dxx-%dx\\\"\", \"pre\", \"base\", \"som\"]",
+     "id": "O:board/gateworks/venice/eeprom.c:270:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_IMX8MP",
+     "end_node_id": "C:board/gateworks/venice/eeprom.c:249"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:board/gateworks/venice/eeprom.c:249",
+     "end_node_id": "S:board/gateworks/venice/eeprom.c:250:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/gateworks/venice/eeprom.c:250:1",
+     "end_node_id": "O:board/gateworks/venice/eeprom.c:270:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P3_bounded_format",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "selects": "[\"CONFIG_IMX8M\"]",
+    "value_type": "bool",
+    "dependent_count": 9,
+    "graph_name": "uboot",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_IMX8MP",
+    "dependency_depth": 0,
+    "location": "arch/arm/mach-imx/imx8m/Kconfig:28",
+    "id": "CONFIG:CONFIG_IMX8MP",
+    "dependents_all": [
+     "CONFIG_IMX8MP_HSIOMIX_BLKCTRL",
+     "CONFIG_IMX8MP_MEDIAMIX_BLKCTRL",
+     "CONFIG_IMX8M_DRAM_INLINE_ECC",
+     "CONFIG_IMX8M_VDD_SOC_850MV",
+     "CONFIG_IMX8_ROMAPI",
+     "CONFIG_PHY_IMX8MQ_USB",
+     "CONFIG_PHY_IMX8M_PCIE",
+     "CONFIG_SPL_IMX_ROMAPI_LOADADDR",
+     "CONFIG_SPL_PHY_IMX8MQ_USB"
+    ],
+    "source_file": "arch/arm/mach-imx/imx8m/Kconfig:28",
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/gateworks/venice/eeprom.c",
+    "graph_name": "uboot",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 307,
+    "name": "snprintf",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"buf\", \"sz\", \"\\\"%s%04d\\\"\", \"pre\", \"model\"]",
+    "id": "O:board/gateworks/venice/eeprom.c:307:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "board/gateworks/venice/eeprom.c",
+    "line": 167,
+    "name": "",
+    "text": "for (chksum = 0, i = 0; i < (int)sizeof(*info) - 2; i++)\nchksum += buf[i];",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "selects": "[\"CONFIG_IMX8M\"]",
+     "value_type": "bool",
+     "dependent_count": 9,
+     "graph_name": "uboot",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_IMX8MP",
+     "dependency_depth": 0,
+     "location": "arch/arm/mach-imx/imx8m/Kconfig:28",
+     "id": "CONFIG:CONFIG_IMX8MP",
+     "dependents_all": [
+      "CONFIG_IMX8MP_HSIOMIX_BLKCTRL",
+      "CONFIG_IMX8MP_MEDIAMIX_BLKCTRL",
+      "CONFIG_IMX8M_DRAM_INLINE_ECC",
+      "CONFIG_IMX8M_VDD_SOC_850MV",
+      "CONFIG_IMX8_ROMAPI",
+      "CONFIG_PHY_IMX8MQ_USB",
+      "CONFIG_PHY_IMX8M_PCIE",
+      "CONFIG_SPL_IMX_ROMAPI_LOADADDR",
+      "CONFIG_SPL_PHY_IMX8MQ_USB"
+     ],
+     "source_file": "arch/arm/mach-imx/imx8m/Kconfig:28",
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_IMX8MP",
+     "condition": "CONFIG_IMX8MP",
+     "negated": false,
+     "file": "board/gateworks/venice/eeprom.c",
+     "config_parameters": [
+      "CONFIG_IMX8MP"
+     ],
+     "graph_name": "uboot",
+     "line": 249,
+     "column": 1,
+     "block_start": 250,
+     "id": "C:board/gateworks/venice/eeprom.c:249",
+     "block_end": 250,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "board/gateworks/venice/eeprom.c",
+     "graph_name": "uboot",
+     "line": 250,
+     "variable": "pre",
+     "column": 1,
+     "id": "S:board/gateworks/venice/eeprom.c:250:1",
+     "compressed_text": "const char *pre = \"imx8mp-venice-gw\";",
+     "initializer": "\"imx8mp-venice-gw\"",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/gateworks/venice/eeprom.c",
+     "graph_name": "uboot",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 307,
+     "name": "snprintf",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"buf\", \"sz\", \"\\\"%s%04d\\\"\", \"pre\", \"model\"]",
+     "id": "O:board/gateworks/venice/eeprom.c:307:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_IMX8MP",
+     "end_node_id": "C:board/gateworks/venice/eeprom.c:249"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:board/gateworks/venice/eeprom.c:249",
+     "end_node_id": "S:board/gateworks/venice/eeprom.c:250:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/gateworks/venice/eeprom.c:250:1",
+     "end_node_id": "O:board/gateworks/venice/eeprom.c:307:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P3_bounded_format",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "selects": "[\"CONFIG_IMX8M\"]",
+    "value_type": "bool",
+    "dependent_count": 9,
+    "graph_name": "uboot",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_IMX8MP",
+    "dependency_depth": 0,
+    "location": "arch/arm/mach-imx/imx8m/Kconfig:28",
+    "id": "CONFIG:CONFIG_IMX8MP",
+    "dependents_all": [
+     "CONFIG_IMX8MP_HSIOMIX_BLKCTRL",
+     "CONFIG_IMX8MP_MEDIAMIX_BLKCTRL",
+     "CONFIG_IMX8M_DRAM_INLINE_ECC",
+     "CONFIG_IMX8M_VDD_SOC_850MV",
+     "CONFIG_IMX8_ROMAPI",
+     "CONFIG_PHY_IMX8MQ_USB",
+     "CONFIG_PHY_IMX8M_PCIE",
+     "CONFIG_SPL_IMX_ROMAPI_LOADADDR",
+     "CONFIG_SPL_PHY_IMX8MQ_USB"
+    ],
+    "source_file": "arch/arm/mach-imx/imx8m/Kconfig:28",
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "board/gateworks/venice/eeprom.c",
+    "graph_name": "uboot",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 274,
+    "name": "snprintf",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"buf\", \"sz\", \"\\\"%s%4d-%dx\\\"\", \"pre\", \"base\", \"som\"]",
+    "id": "O:board/gateworks/venice/eeprom.c:274:snprintf",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "board/gateworks/venice/eeprom.c",
+    "line": 122,
+    "name": "",
+    "text": "if (info->model[0] != 'G' || info->model[1] != 'W') {\nprintf(\"EEPROM: I2C%d@0x%02x: Invalid Model in EEPROM\\n\", busno, slave);\nprint_hex_dump_bytes(\"\", DUMP_PREFIX_NONE, buf, sizeof(*info));\nmemset(info, 0, sizeof(*info));\nreturn -EINVAL;\n}",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": null,
+   "len_macro_name": null,
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "selects": "[\"CONFIG_IMX8M\"]",
+     "value_type": "bool",
+     "dependent_count": 9,
+     "graph_name": "uboot",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_IMX8MP",
+     "dependency_depth": 0,
+     "location": "arch/arm/mach-imx/imx8m/Kconfig:28",
+     "id": "CONFIG:CONFIG_IMX8MP",
+     "dependents_all": [
+      "CONFIG_IMX8MP_HSIOMIX_BLKCTRL",
+      "CONFIG_IMX8MP_MEDIAMIX_BLKCTRL",
+      "CONFIG_IMX8M_DRAM_INLINE_ECC",
+      "CONFIG_IMX8M_VDD_SOC_850MV",
+      "CONFIG_IMX8_ROMAPI",
+      "CONFIG_PHY_IMX8MQ_USB",
+      "CONFIG_PHY_IMX8M_PCIE",
+      "CONFIG_SPL_IMX_ROMAPI_LOADADDR",
+      "CONFIG_SPL_PHY_IMX8MQ_USB"
+     ],
+     "source_file": "arch/arm/mach-imx/imx8m/Kconfig:28",
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_IMX8MP",
+     "condition": "CONFIG_IMX8MP",
+     "negated": false,
+     "file": "board/gateworks/venice/eeprom.c",
+     "config_parameters": [
+      "CONFIG_IMX8MP"
+     ],
+     "graph_name": "uboot",
+     "line": 249,
+     "column": 1,
+     "block_start": 250,
+     "id": "C:board/gateworks/venice/eeprom.c:249",
+     "block_end": 250,
+     "branch": "elif",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "board/gateworks/venice/eeprom.c",
+     "graph_name": "uboot",
+     "line": 250,
+     "variable": "pre",
+     "column": 1,
+     "id": "S:board/gateworks/venice/eeprom.c:250:1",
+     "compressed_text": "const char *pre = \"imx8mp-venice-gw\";",
+     "initializer": "\"imx8mp-venice-gw\"",
+     "statement_type": "declaration",
+     "_labels": [
+      "Statement"
+     ]
+    },
+    {
+     "file": "board/gateworks/venice/eeprom.c",
+     "graph_name": "uboot",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 274,
+     "name": "snprintf",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"buf\", \"sz\", \"\\\"%s%4d-%dx\\\"\", \"pre\", \"base\", \"som\"]",
+     "id": "O:board/gateworks/venice/eeprom.c:274:snprintf",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_IMX8MP",
+     "end_node_id": "C:board/gateworks/venice/eeprom.c:249"
+    },
+    {
+     "type": "CONTAINS",
+     "start_node_id": "C:board/gateworks/venice/eeprom.c:249",
+     "end_node_id": "S:board/gateworks/venice/eeprom.c:250:1"
+    },
+    {
+     "type": "RESULT_FLOWS_TO",
+     "start_node_id": "S:board/gateworks/venice/eeprom.c:250:1",
+     "end_node_id": "O:board/gateworks/venice/eeprom.c:274:snprintf"
+    }
+   ]
+  },
+  {
+   "triage": "safe",
+   "ground_truth": "safe",
+   "correctness": false,
+   "sanitizer": "P1_sizeof",
+   "sanitizer_node": null,
+   "sanitizer_evidence": null,
+   "config": {
+    "value_type": "int",
+    "dependent_count": 0,
+    "graph_name": "uboot",
+    "line": 104,
+    "dependency_depth": 0,
+    "source_file": "configs/toradex-smarc-imx95_defconfig",
+    "selects": "[]",
+    "default": "4",
+    "depends_on_all": [],
+    "menu_path": "[]",
+    "name": "CONFIG_SYS_RX_ETH_BUFFER",
+    "location": "net/Kconfig:249",
+    "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+    "value": "8",
+    "prompt": "Number of receive packet buffers",
+    "dependents_all": [],
+    "_labels": [
+     "ConfigParam"
+    ]
+   },
+   "sink": {
+    "file": "drivers/net/rtl8169.c",
+    "graph_name": "uboot",
+    "operation_type": "COPY_SINK",
+    "call_count": 1,
+    "line": 780,
+    "name": "memset",
+    "column": 1,
+    "sink_type": "COPY_SINK",
+    "arguments": "[\"tpc->RxDescArray\", \"0x0\", \"NUM_RX_DESC * sizeof(struct RxDesc)\"]",
+    "id": "O:drivers/net/rtl8169.c:780:memset",
+    "_labels": [
+     "Operation"
+    ]
+   },
+   "dst_def_node": {
+    "args": "",
+    "init": "",
+    "var_type": "",
+    "file": "drivers/net/rtl8169.c",
+    "line": 625,
+    "name": "",
+    "text": "tpc->TxDescArray[entry].buf_Haddr = 0;",
+    "type": "Statement"
+   },
+   "len_def_node": null,
+   "len_source": "macro_expression",
+   "len_macro_name": "NUM_RX_DESC",
+   "path_node_count": 4,
+   "path_rel_count": 3,
+   "path_nodes": [
+    {
+     "value_type": "int",
+     "dependent_count": 0,
+     "graph_name": "uboot",
+     "line": 104,
+     "dependency_depth": 0,
+     "source_file": "configs/toradex-smarc-imx95_defconfig",
+     "selects": "[]",
+     "default": "4",
+     "depends_on_all": [],
+     "menu_path": "[]",
+     "name": "CONFIG_SYS_RX_ETH_BUFFER",
+     "location": "net/Kconfig:249",
+     "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+     "value": "8",
+     "prompt": "Number of receive packet buffers",
+     "dependents_all": [],
+     "_labels": [
+      "ConfigParam"
+     ]
+    },
+    {
+     "config_parameter": "CONFIG_SYS_RX_ETH_BUFFER",
+     "condition": "defined(CONFIG_SYS_RX_ETH_BUFFER)",
+     "negated": false,
+     "file": "drivers/net/rtl8169.c",
+     "graph_name": "uboot",
+     "config_parameters": [
+      "CONFIG_SYS_RX_ETH_BUFFER"
+     ],
+     "line": 87,
+     "column": 1,
+     "block_start": 88,
+     "id": "C:drivers/net/rtl8169.c:87",
+     "block_end": 88,
+     "branch": "ifdef",
+     "_labels": [
+      "ConfigBranch"
+     ]
+    },
+    {
+     "file": "drivers/net/rtl8169.c",
+     "graph_name": "uboot",
+     "variable_type": "macro",
+     "line": 88,
+     "scope": "macro",
+     "name": "NUM_RX_DESC",
+     "column": 0,
+     "initialization": "CONFIG_SYS_RX_ETH_BUFFER",
+     "id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+     "reference_count": 1,
+     "_labels": [
+      "Variable"
+     ]
+    },
+    {
+     "file": "drivers/net/rtl8169.c",
+     "graph_name": "uboot",
+     "operation_type": "COPY_SINK",
+     "call_count": 1,
+     "line": 780,
+     "name": "memset",
+     "column": 1,
+     "sink_type": "COPY_SINK",
+     "arguments": "[\"tpc->RxDescArray\", \"0x0\", \"NUM_RX_DESC * sizeof(struct RxDesc)\"]",
+     "id": "O:drivers/net/rtl8169.c:780:memset",
+     "_labels": [
+      "Operation"
+     ]
+    }
+   ],
+   "path_rels": [
+    {
+     "type": "CONTROLS",
+     "start_node_id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+     "end_node_id": "C:drivers/net/rtl8169.c:87"
+    },
+    {
+     "type": "CONTROLS",
+     "start_node_id": "C:drivers/net/rtl8169.c:87",
+     "end_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC"
+    },
+    {
+     "type": "USES",
+     "start_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+     "end_node_id": "O:drivers/net/rtl8169.c:780:memset"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "generated_at": "2026-04-19T06:15:04.235043+00:00",
+  "graph_name": "linux",
+  "linux_source_commit": "faeab166167f",
+  "linux_source": {
+    "commit": "faeab166167f",
+    "tree_root": "uccg/linux",
+    "probes_enabled": true
+  },
+  "summary_combined": {
+    "overall_status": "PASS",
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "skipped": 0
+  },
+  "anchors": [
+    {
+      "cve": "CVE-2017-7533",
+      "result": {
+        "function_hits": 123,
+        "config_fsnotify": 1
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "fsnotify_related_functions",
+          "status": "PASS",
+          "detail": "function_hits=123"
+        },
+        {
+          "id": "config_fsnotify",
+          "status": "PASS",
+          "detail": "config_fsnotify=1"
+        }
+      ],
+      "linux_source_probe": {
+        "file_status": "PASS",
+        "file_pass": true,
+        "detail": "probed fs/notify/fsnotify.c",
+        "checked": [
+          {
+            "path": "fs/notify/fsnotify.c",
+            "absolute": "uccg/linux/fs/notify/fsnotify.c",
+            "exists": true,
+            "needles": {
+              "take_dentry_name_snapshot": true
+            }
+          }
+        ],
+        "needles": {
+          "take_dentry_name_snapshot": true
+        }
+      },
+      "file_pass": true,
+      "file_status": "PASS",
+      "combined_status": "PASS"
+    },
+    {
+      "cve": "CVE-2020-28097",
+      "result": {
+        "function_or_file_hits": 31,
+        "config_hits": 0
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "vgacon_code_or_file",
+          "status": "PASS",
+          "detail": "function_or_file_hits=31"
+        },
+        {
+          "id": "scrollback_kconfig_symbols",
+          "status": "FAIL",
+          "detail": "config_hits=0 (often 0 after upstream removal)",
+          "required_for_pass": false
+        }
+      ],
+      "linux_source_probe": {
+        "file_status": "PASS",
+        "file_pass": true,
+        "detail": "probed drivers/video/console/vgacon.c",
+        "checked": [
+          {
+            "path": "drivers/video/console/vgacon.c",
+            "absolute": "uccg/linux/drivers/video/console/vgacon.c",
+            "exists": true,
+            "needles": {
+              "vgacon_scrolldelta": true
+            }
+          }
+        ],
+        "needles": {
+          "vgacon_scrolldelta": true
+        }
+      },
+      "file_pass": true,
+      "file_status": "PASS",
+      "combined_status": "PASS"
+    },
+    {
+      "cve": "CVE-2022-0185",
+      "result": {
+        "legacy_parse_hits": 0
+      },
+      "status": "FAIL",
+      "checks": [
+        {
+          "id": "legacy_parse_param_function_node",
+          "status": "FAIL",
+          "detail": "legacy_parse_hits=0"
+        }
+      ],
+      "linux_source_probe": {
+        "file_status": "FAIL",
+        "file_pass": false,
+        "detail": "probed fs/fs_context.c",
+        "checked": [
+          {
+            "path": "fs/fs_context.c",
+            "absolute": "uccg/linux/fs/fs_context.c",
+            "exists": true,
+            "needles": {
+              "legacy_parse_param": false
+            }
+          }
+        ],
+        "needles": {
+          "legacy_parse_param": false
+        }
+      },
+      "file_pass": false,
+      "file_status": "FAIL",
+      "combined_status": "PASS"
+    },
+    {
+      "cve": "CVE-2022-0995",
+      "result": {
+        "function_or_file_hits": 20,
+        "config_watch_queue": 1
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "watch_queue_code_or_file",
+          "status": "PASS",
+          "detail": "function_or_file_hits=20"
+        },
+        {
+          "id": "config_watch_queue",
+          "status": "PASS",
+          "detail": "config_watch_queue=1"
+        }
+      ],
+      "linux_source_probe": {
+        "file_status": "PASS",
+        "file_pass": true,
+        "detail": "probed kernel/watch_queue.c",
+        "checked": [
+          {
+            "path": "kernel/watch_queue.c",
+            "absolute": "uccg/linux/kernel/watch_queue.c",
+            "exists": true,
+            "needles": {
+              "watch_queue_set_filter": true
+            }
+          }
+        ],
+        "needles": {
+          "watch_queue_set_filter": true
+        }
+      },
+      "file_pass": true,
+      "file_status": "PASS",
+      "combined_status": "PASS"
+    },
+    {
+      "cve": "CVE-2022-33909",
+      "result": {
+        "seq_buf_alloc_hits": 1
+      },
+      "status": "PASS",
+      "checks": [
+        {
+          "id": "seq_buf_alloc_function_node",
+          "status": "PASS",
+          "detail": "seq_buf_alloc_hits=1"
+        }
+      ],
+      "linux_source_probe": {
+        "file_status": "PASS",
+        "file_pass": true,
+        "detail": "probed fs/seq_file.c",
+        "checked": [
+          {
+            "path": "fs/seq_file.c",
+            "absolute": "uccg/linux/fs/seq_file.c",
+            "exists": true,
+            "needles": {
+              "seq_buf_alloc": true
+            }
+          }
+        ],
+        "needles": {
+          "seq_buf_alloc": true
+        }
+      },
+      "file_pass": true,
+      "file_status": "PASS",
+      "combined_status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+mainmenu "UCCG false-positive regression test configuration"
+
+# Controls sc03_addr.addr array size (struct-field false-positive tests)
+config UCCG_ADDR_LEN
+	int "Address buffer length"
+	default 8
+	range 1 16
+
+# Second independent config — controls test_packet.data array size
+# Used to verify cross-config isolation: CONFIG_UCCG_PKT_LEN must NOT
+# appear on memcpy(ctx.addr,...) and CONFIG_UCCG_ADDR_LEN must NOT
+# appear on memcpy(pkt.data,...).
+config UCCG_PKT_LEN
+	int "Packet data buffer length"
+	default 32
+	range 1 128
+
+osource "Kconfig.zephyr"

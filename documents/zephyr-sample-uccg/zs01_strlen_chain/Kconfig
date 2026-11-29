@@ -1,0 +1,7 @@
+mainmenu "UCCG ZS-01 strlen-chain benchmark configuration"
+
+config ZS01_SSID
+	string "Static SSID string (strlen-chain test)"
+	default "TestNetwork"
+
+osource "Kconfig.zephyr"

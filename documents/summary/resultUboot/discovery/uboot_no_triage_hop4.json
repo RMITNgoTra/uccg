@@ -1,0 +1,5402 @@
+{
+  "summary": {
+    "graph_name": "uboot",
+    "database": "neo4j",
+    "sink_type": "COPY_SINK",
+    "max_hop_allow": 5,
+    "hop": 4,
+    "file_prefix": null,
+    "limit": null,
+    "raw_candidate_count": 522,
+    "post_sanitizer_count": 522,
+    "post_dedup_count": 35,
+    "total_rows": 35,
+    "safe_rows": 12,
+    "ground_truth_safe_count": 0,
+    "unsafe_rows": 23,
+    "ground_truth_vuln_count": 0,
+    "ground_truth_pending_count": 35,
+    "distinct_config_count": 14,
+    "distinct_sink_count": 35,
+    "accuracy_labeled_count": 0,
+    "accuracy_correct": 0,
+    "accuracy": null,
+    "discovery_elapsed_seconds": 8686.87
+  },
+  "rows": [
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "string",
+        "depends_on": "BOOTSTAGE_STASH",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 34,
+        "dependency_depth": 2,
+        "source_file": "generated_defconfig",
+        "selects": "[]",
+        "help": "This should be large enough to hold the bootstage stash. A value of\n4096 (4KiB) is normally plenty.",
+        "default": "0x1000",
+        "depends_on_all": [
+          "CONFIG_BOOTSTAGE",
+          "CONFIG_BOOTSTAGE_STASH"
+        ],
+        "name": "CONFIG_BOOTSTAGE_STASH_SIZE",
+        "menu_path": "[\"Boot options\", \"Boot timing\"]",
+        "location": "boot/Kconfig:1313",
+        "id": "CONFIG:CONFIG_BOOTSTAGE_STASH_SIZE",
+        "prompt": "Size of boot timing stash region",
+        "value": "0x4096",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "common/bootstage.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 477,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"data->record + data->rec_count\", \"ptr\", \"rec_size\"]",
+        "id": "O:common/bootstage.c:477:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "string",
+          "depends_on": "BOOTSTAGE_STASH",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 34,
+          "dependency_depth": 2,
+          "source_file": "generated_defconfig",
+          "selects": "[]",
+          "help": "This should be large enough to hold the bootstage stash. A value of\n4096 (4KiB) is normally plenty.",
+          "default": "0x1000",
+          "depends_on_all": [
+            "CONFIG_BOOTSTAGE",
+            "CONFIG_BOOTSTAGE_STASH"
+          ],
+          "name": "CONFIG_BOOTSTAGE_STASH_SIZE",
+          "menu_path": "[\"Boot options\", \"Boot timing\"]",
+          "location": "boot/Kconfig:1313",
+          "id": "CONFIG:CONFIG_BOOTSTAGE_STASH_SIZE",
+          "prompt": "Size of boot timing stash region",
+          "value": "0x4096",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "common/bootstage.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 511,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 8,
+          "name": "bootstage_unstash",
+          "arguments": "[\"stash\", \"CONFIG_BOOTSTAGE_STASH_SIZE\"]",
+          "id": "O:common/bootstage.c:511:bootstage_unstash",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "common/bootstage.c",
+          "graph_name": "uboot",
+          "variable_type": "const void*",
+          "line": 426,
+          "scope": "parameter",
+          "column": 0,
+          "name": "base",
+          "initialization": "",
+          "id": "V:F:common/bootstage.c:426:bootstage_unstash:param:base",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "common/bootstage.c",
+          "graph_name": "uboot",
+          "line": 430,
+          "variable": "ptr",
+          "column": 1,
+          "id": "S:common/bootstage.c:430:1",
+          "compressed_text": "const char *ptr = base, *end = ptr + size;",
+          "initializer": "base",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "common/bootstage.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 477,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"data->record + data->rec_count\", \"ptr\", \"rec_size\"]",
+          "id": "O:common/bootstage.c:477:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_BOOTSTAGE_STASH_SIZE",
+          "end_node_id": "O:common/bootstage.c:511:bootstage_unstash"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:common/bootstage.c:511:bootstage_unstash",
+          "end_node_id": "V:F:common/bootstage.c:426:bootstage_unstash:param:base"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:common/bootstage.c:426:bootstage_unstash:param:base",
+          "end_node_id": "S:common/bootstage.c:430:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:common/bootstage.c:430:1",
+          "end_node_id": "O:common/bootstage.c:477:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "drivers/video/Kconfig:228",
+        "selects": "[]",
+        "help": "This sets the number of font / size combinations which can be used by\nthe console. For simple console use a single font is enough. When\nboot menus are in use, this may need to be increased.",
+        "default": "1",
+        "depends_on_all": [],
+        "name": "CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+        "menu_path": "[\"Graphics support\"]",
+        "location": "drivers/video/Kconfig:228",
+        "id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+        "prompt": "TrueType maximum number of font / size combinations",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/video/console_truetype.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 899,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"abuf_data(buf)\", \"&store\", \"size\"]",
+        "id": "O:drivers/video/console_truetype.c:899:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "drivers/video/Kconfig:228",
+          "selects": "[]",
+          "help": "This sets the number of font / size combinations which can be used by\nthe console. For simple console use a single font is enough. When\nboot menus are in use, this may need to be increased.",
+          "default": "1",
+          "depends_on_all": [],
+          "name": "CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "menu_path": "[\"Graphics support\"]",
+          "location": "drivers/video/Kconfig:228",
+          "id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "prompt": "TrueType maximum number of font / size combinations",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "line": 173,
+          "kind": "struct",
+          "column": 0,
+          "name": "console_tt_priv",
+          "id": "T:drivers/video/console_truetype.c:console_tt_priv",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "line": 187,
+          "kind": "struct",
+          "column": 0,
+          "name": "console_tt_store",
+          "id": "T:drivers/video/console_truetype.c:console_tt_store",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "variable_type": "struct console_tt_store",
+          "line": 883,
+          "scope": "local",
+          "column": 25,
+          "name": "store",
+          "initialization": "",
+          "id": "V:drivers/video/console_truetype.c:883:25:store",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 899,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"abuf_data(buf)\", \"&store\", \"size\"]",
+          "id": "O:drivers/video/console_truetype.c:899:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "end_node_id": "T:drivers/video/console_truetype.c:console_tt_priv"
+        },
+        {
+          "type": "TYPE_CONTAINS",
+          "start_node_id": "T:drivers/video/console_truetype.c:console_tt_priv",
+          "end_node_id": "T:drivers/video/console_truetype.c:console_tt_store"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/video/console_truetype.c:console_tt_store",
+          "end_node_id": "V:drivers/video/console_truetype.c:883:25:store"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:drivers/video/console_truetype.c:883:25:store",
+          "end_node_id": "O:drivers/video/console_truetype.c:899:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "drivers/video/Kconfig:228",
+        "selects": "[]",
+        "help": "This sets the number of font / size combinations which can be used by\nthe console. For simple console use a single font is enough. When\nboot menus are in use, this may need to be increased.",
+        "default": "1",
+        "depends_on_all": [],
+        "name": "CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+        "menu_path": "[\"Graphics support\"]",
+        "location": "drivers/video/Kconfig:228",
+        "id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+        "prompt": "TrueType maximum number of font / size combinations",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/video/console_truetype.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 257,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memmove",
+        "arguments": "[\"dst\", \"src\", \"met->font_size * vid_priv->line_length * count\"]",
+        "id": "O:drivers/video/console_truetype.c:257:memmove",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "drivers/video/Kconfig:228",
+          "selects": "[]",
+          "help": "This sets the number of font / size combinations which can be used by\nthe console. For simple console use a single font is enough. When\nboot menus are in use, this may need to be increased.",
+          "default": "1",
+          "depends_on_all": [],
+          "name": "CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "menu_path": "[\"Graphics support\"]",
+          "location": "drivers/video/Kconfig:228",
+          "id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "prompt": "TrueType maximum number of font / size combinations",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "line": 173,
+          "kind": "struct",
+          "column": 0,
+          "name": "console_tt_priv",
+          "id": "T:drivers/video/console_truetype.c:console_tt_priv",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "variable_type": "struct console_tt_priv*",
+          "line": 249,
+          "scope": "local",
+          "column": 24,
+          "name": "priv",
+          "initialization": "dev_get_priv(dev)",
+          "id": "V:drivers/video/console_truetype.c:249:24:priv",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "line": 250,
+          "column": 1,
+          "variable": "met",
+          "id": "S:drivers/video/console_truetype.c:250:1",
+          "compressed_text": "struct console_tt_metrics *met = priv->cur_met;",
+          "initializer": "priv->cur_met",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 257,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memmove",
+          "arguments": "[\"dst\", \"src\", \"met->font_size * vid_priv->line_length * count\"]",
+          "id": "O:drivers/video/console_truetype.c:257:memmove",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "end_node_id": "T:drivers/video/console_truetype.c:console_tt_priv"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/video/console_truetype.c:console_tt_priv",
+          "end_node_id": "V:drivers/video/console_truetype.c:249:24:priv"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:drivers/video/console_truetype.c:249:24:priv",
+          "end_node_id": "S:drivers/video/console_truetype.c:250:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/video/console_truetype.c:250:1",
+          "end_node_id": "O:drivers/video/console_truetype.c:257:memmove"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "DFU",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 1214,
+        "dependency_depth": 1,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+        "default": "32",
+        "depends_on_all": [
+          "CONFIG_DFU"
+        ],
+        "name": "CONFIG_DFU_NAME_MAX_SIZE",
+        "menu_path": "[\"DFU support\"]",
+        "location": "drivers/dfu/Kconfig:126",
+        "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+        "value": "32",
+        "prompt": "Size of the name to be added in dfu entity",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/dfu/dfu_ram.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 31,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"map_sysmem(dfu->data.ram.start + offset, 0)\", \"buf\", \"*len\"]",
+        "id": "O:drivers/dfu/dfu_ram.c:31:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "DFU",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 1214,
+          "dependency_depth": 1,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+          "default": "32",
+          "depends_on_all": [
+            "CONFIG_DFU"
+          ],
+          "name": "CONFIG_DFU_NAME_MAX_SIZE",
+          "menu_path": "[\"DFU support\"]",
+          "location": "drivers/dfu/Kconfig:126",
+          "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "value": "32",
+          "prompt": "Size of the name to be added in dfu entity",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 117,
+          "scope": "macro",
+          "column": 0,
+          "name": "DFU_NAME_SIZE",
+          "initialization": "CONFIG_DFU_NAME_MAX_SIZE",
+          "id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 128,
+          "column": 0,
+          "name": "dfu_entity",
+          "id": "T:include/dfu.h:dfu_entity",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_ram.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dfu_entity*",
+          "line": 17,
+          "scope": "parameter",
+          "name": "dfu",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/dfu/dfu_ram.c:17:dfu_transfer_medium_ram:param:dfu",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_ram.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 31,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"map_sysmem(dfu->data.ram.start + offset, 0)\", \"buf\", \"*len\"]",
+          "id": "O:drivers/dfu/dfu_ram.c:31:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "end_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "end_node_id": "T:include/dfu.h:dfu_entity"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/dfu.h:dfu_entity",
+          "end_node_id": "V:F:drivers/dfu/dfu_ram.c:17:dfu_transfer_medium_ram:param:dfu"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/dfu/dfu_ram.c:17:dfu_transfer_medium_ram:param:dfu",
+          "end_node_id": "O:drivers/dfu/dfu_ram.c:31:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "DFU",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 1214,
+        "dependency_depth": 1,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+        "default": "32",
+        "depends_on_all": [
+          "CONFIG_DFU"
+        ],
+        "name": "CONFIG_DFU_NAME_MAX_SIZE",
+        "menu_path": "[\"DFU support\"]",
+        "location": "drivers/dfu/Kconfig:126",
+        "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+        "value": "32",
+        "prompt": "Size of the name to be added in dfu entity",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/dfu/dfu_ram.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 33,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"buf\", \"map_sysmem(dfu->data.ram.start + offset, 0)\", \"*len\"]",
+        "id": "O:drivers/dfu/dfu_ram.c:33:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "DFU",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 1214,
+          "dependency_depth": 1,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+          "default": "32",
+          "depends_on_all": [
+            "CONFIG_DFU"
+          ],
+          "name": "CONFIG_DFU_NAME_MAX_SIZE",
+          "menu_path": "[\"DFU support\"]",
+          "location": "drivers/dfu/Kconfig:126",
+          "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "value": "32",
+          "prompt": "Size of the name to be added in dfu entity",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 117,
+          "scope": "macro",
+          "column": 0,
+          "name": "DFU_NAME_SIZE",
+          "initialization": "CONFIG_DFU_NAME_MAX_SIZE",
+          "id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 128,
+          "column": 0,
+          "name": "dfu_entity",
+          "id": "T:include/dfu.h:dfu_entity",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_ram.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dfu_entity*",
+          "line": 17,
+          "scope": "parameter",
+          "name": "dfu",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/dfu/dfu_ram.c:17:dfu_transfer_medium_ram:param:dfu",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_ram.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 33,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"buf\", \"map_sysmem(dfu->data.ram.start + offset, 0)\", \"*len\"]",
+          "id": "O:drivers/dfu/dfu_ram.c:33:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "end_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "end_node_id": "T:include/dfu.h:dfu_entity"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/dfu.h:dfu_entity",
+          "end_node_id": "V:F:drivers/dfu/dfu_ram.c:17:dfu_transfer_medium_ram:param:dfu"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/dfu/dfu_ram.c:17:dfu_transfer_medium_ram:param:dfu",
+          "end_node_id": "O:drivers/dfu/dfu_ram.c:33:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "DFU",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 1214,
+        "dependency_depth": 1,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+        "default": "32",
+        "depends_on_all": [
+          "CONFIG_DFU"
+        ],
+        "name": "CONFIG_DFU_NAME_MAX_SIZE",
+        "menu_path": "[\"DFU support\"]",
+        "location": "drivers/dfu/Kconfig:126",
+        "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+        "value": "32",
+        "prompt": "Size of the name to be added in dfu entity",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/dfu/dfu.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 437,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"buf\", \"dfu->i_buf\", \"chunk\"]",
+        "id": "O:drivers/dfu/dfu.c:437:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "DFU",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 1214,
+          "dependency_depth": 1,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+          "default": "32",
+          "depends_on_all": [
+            "CONFIG_DFU"
+          ],
+          "name": "CONFIG_DFU_NAME_MAX_SIZE",
+          "menu_path": "[\"DFU support\"]",
+          "location": "drivers/dfu/Kconfig:126",
+          "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "value": "32",
+          "prompt": "Size of the name to be added in dfu entity",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 117,
+          "scope": "macro",
+          "column": 0,
+          "name": "DFU_NAME_SIZE",
+          "initialization": "CONFIG_DFU_NAME_MAX_SIZE",
+          "id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 128,
+          "column": 0,
+          "name": "dfu_entity",
+          "id": "T:include/dfu.h:dfu_entity",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dfu_entity*",
+          "line": 426,
+          "scope": "parameter",
+          "name": "dfu",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/dfu/dfu.c:426:dfu_read_buffer_fill:param:dfu",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 437,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"buf\", \"dfu->i_buf\", \"chunk\"]",
+          "id": "O:drivers/dfu/dfu.c:437:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "end_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "end_node_id": "T:include/dfu.h:dfu_entity"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/dfu.h:dfu_entity",
+          "end_node_id": "V:F:drivers/dfu/dfu.c:426:dfu_read_buffer_fill:param:dfu"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/dfu/dfu.c:426:dfu_read_buffer_fill:param:dfu",
+          "end_node_id": "O:drivers/dfu/dfu.c:437:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "DFU",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 1214,
+        "dependency_depth": 1,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+        "default": "32",
+        "depends_on_all": [
+          "CONFIG_DFU"
+        ],
+        "name": "CONFIG_DFU_NAME_MAX_SIZE",
+        "menu_path": "[\"DFU support\"]",
+        "location": "drivers/dfu/Kconfig:126",
+        "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+        "value": "32",
+        "prompt": "Size of the name to be added in dfu entity",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/dfu/dfu.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 410,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"dfu->i_buf\", \"buf\", \"size\"]",
+        "id": "O:drivers/dfu/dfu.c:410:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "DFU",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 1214,
+          "dependency_depth": 1,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+          "default": "32",
+          "depends_on_all": [
+            "CONFIG_DFU"
+          ],
+          "name": "CONFIG_DFU_NAME_MAX_SIZE",
+          "menu_path": "[\"DFU support\"]",
+          "location": "drivers/dfu/Kconfig:126",
+          "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "value": "32",
+          "prompt": "Size of the name to be added in dfu entity",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 117,
+          "scope": "macro",
+          "column": 0,
+          "name": "DFU_NAME_SIZE",
+          "initialization": "CONFIG_DFU_NAME_MAX_SIZE",
+          "id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 128,
+          "column": 0,
+          "name": "dfu_entity",
+          "id": "T:include/dfu.h:dfu_entity",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dfu_entity*",
+          "line": 355,
+          "scope": "parameter",
+          "name": "dfu",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/dfu/dfu.c:355:dfu_write:param:dfu",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 410,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"dfu->i_buf\", \"buf\", \"size\"]",
+          "id": "O:drivers/dfu/dfu.c:410:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "end_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "end_node_id": "T:include/dfu.h:dfu_entity"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/dfu.h:dfu_entity",
+          "end_node_id": "V:F:drivers/dfu/dfu.c:355:dfu_write:param:dfu"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/dfu/dfu.c:355:dfu_write:param:dfu",
+          "end_node_id": "O:drivers/dfu/dfu.c:410:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "string",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 353,
+        "dependency_depth": 0,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to initialize the PlatformLangCodes variable. Its\nvalue is a semicolon (;) separated list of language codes in native\nRFC 4646 format, e.g. \"en-US;de-DE\". The first language code is used\nto initialize the PlatformLang variable.",
+        "default": "\"en-US\"",
+        "depends_on_all": [],
+        "name": "CONFIG_EFI_PLATFORM_LANG_CODES",
+        "menu_path": "[\"UEFI Support\", \"UEFI Variables\"]",
+        "location": "lib/efi_loader/Kconfig:273",
+        "id": "CONFIG:CONFIG_EFI_PLATFORM_LANG_CODES",
+        "prompt": "Language codes supported by firmware",
+        "value": "en-US",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/efi_loader/efi_variable_tee.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 843,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"(u8 *)var_acc->name + name_size\", \"data\", \"data_size\"]",
+        "id": "O:lib/efi_loader/efi_variable_tee.c:843:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "string",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 353,
+          "dependency_depth": 0,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to initialize the PlatformLangCodes variable. Its\nvalue is a semicolon (;) separated list of language codes in native\nRFC 4646 format, e.g. \"en-US;de-DE\". The first language code is used\nto initialize the PlatformLang variable.",
+          "default": "\"en-US\"",
+          "depends_on_all": [],
+          "name": "CONFIG_EFI_PLATFORM_LANG_CODES",
+          "menu_path": "[\"UEFI Support\", \"UEFI Variables\"]",
+          "location": "lib/efi_loader/Kconfig:273",
+          "id": "CONFIG:CONFIG_EFI_PLATFORM_LANG_CODES",
+          "prompt": "Language codes supported by firmware",
+          "value": "en-US",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "lib/efi_loader/efi_setup.c",
+          "graph_name": "uboot",
+          "line": 44,
+          "column": 1,
+          "variable": "lang",
+          "id": "S:lib/efi_loader/efi_setup.c:44:1",
+          "compressed_text": "char *lang = CONFIG_EFI_PLATFORM_LANG_CODES;",
+          "initializer": "CONFIG_EFI_PLATFORM_LANG_CODES",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "lib/efi_loader/efi_setup.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 82,
+          "call_count": 1,
+          "column": 7,
+          "sink_type": "UNKNOWN_SINK",
+          "name": "efi_set_variable_int",
+          "arguments": "[\"u\\\"PlatformLang\\\"\", \"&efi_global_variable_guid\", \"EFI_VARIABLE_NON_VOLATILE |\\nEFI_VARIABLE_BOOTSERVICE_ACCESS |\\nEFI_VARIABLE_RUNTIME_ACCESS\", \"1 + strlen(lang)\", \"lang\", \"false\"]",
+          "id": "O:lib/efi_loader/efi_setup.c:82:efi_set_variable_int",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "lib/efi_loader/efi_variable_tee.c",
+          "graph_name": "uboot",
+          "variable_type": "const void*",
+          "line": 773,
+          "scope": "parameter",
+          "column": 0,
+          "name": "data",
+          "initialization": "",
+          "id": "V:F:lib/efi_loader/efi_variable_tee.c:773:efi_set_variable_int:param:data",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/efi_loader/efi_variable_tee.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 843,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"(u8 *)var_acc->name + name_size\", \"data\", \"data_size\"]",
+          "id": "O:lib/efi_loader/efi_variable_tee.c:843:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_EFI_PLATFORM_LANG_CODES",
+          "end_node_id": "S:lib/efi_loader/efi_setup.c:44:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:lib/efi_loader/efi_setup.c:44:1",
+          "end_node_id": "O:lib/efi_loader/efi_setup.c:82:efi_set_variable_int"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:lib/efi_loader/efi_setup.c:82:efi_set_variable_int",
+          "end_node_id": "V:F:lib/efi_loader/efi_variable_tee.c:773:efi_set_variable_int:param:data"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:lib/efi_loader/efi_variable_tee.c:773:efi_set_variable_int:param:data",
+          "end_node_id": "O:lib/efi_loader/efi_variable_tee.c:843:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 275,
+        "dependency_depth": 0,
+        "source_file": ".config",
+        "selects": "[]",
+        "default": "2",
+        "depends_on_all": [],
+        "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "menu_path": "[]",
+        "location": "arch/sandbox/Kconfig:96",
+        "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "value": "2",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/fwu_updates/fwu_v1.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 96,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+        "id": "O:lib/fwu_updates/fwu_v1.c:96:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 275,
+          "dependency_depth": 0,
+          "source_file": ".config",
+          "selects": "[]",
+          "default": "2",
+          "depends_on_all": [],
+          "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "menu_path": "[]",
+          "location": "arch/sandbox/Kconfig:96",
+          "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "value": "2",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/fwu_mdata.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 111,
+          "column": 0,
+          "name": "fwu_mdata",
+          "id": "T:include/fwu_mdata.h:fwu_mdata",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v1.c",
+          "graph_name": "uboot",
+          "variable_type": "struct fwu_mdata*",
+          "line": 90,
+          "scope": "local",
+          "column": 18,
+          "name": "mdata",
+          "initialization": "data->fwu_mdata",
+          "id": "V:lib/fwu_updates/fwu_v1.c:90:18:mdata",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v1.c",
+          "graph_name": "uboot",
+          "variable_type": "void*",
+          "line": 89,
+          "scope": "local",
+          "column": 6,
+          "name": "dst_img_info",
+          "initialization": "",
+          "id": "V:lib/fwu_updates/fwu_v1.c:89:6:dst_img_info",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v1.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 96,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+          "id": "O:lib/fwu_updates/fwu_v1.c:96:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "end_node_id": "T:include/fwu_mdata.h:fwu_mdata"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/fwu_mdata.h:fwu_mdata",
+          "end_node_id": "V:lib/fwu_updates/fwu_v1.c:90:18:mdata"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "V:lib/fwu_updates/fwu_v1.c:90:18:mdata",
+          "end_node_id": "V:lib/fwu_updates/fwu_v1.c:89:6:dst_img_info"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:lib/fwu_updates/fwu_v1.c:89:6:dst_img_info",
+          "end_node_id": "O:lib/fwu_updates/fwu_v1.c:96:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 275,
+        "dependency_depth": 0,
+        "source_file": ".config",
+        "selects": "[]",
+        "default": "2",
+        "depends_on_all": [],
+        "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "menu_path": "[]",
+        "location": "arch/sandbox/Kconfig:96",
+        "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "value": "2",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/fwu_updates/fwu_v1.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 53,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+        "id": "O:lib/fwu_updates/fwu_v1.c:53:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 275,
+          "dependency_depth": 0,
+          "source_file": ".config",
+          "selects": "[]",
+          "default": "2",
+          "depends_on_all": [],
+          "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "menu_path": "[]",
+          "location": "arch/sandbox/Kconfig:96",
+          "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "value": "2",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/fwu_mdata.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 111,
+          "column": 0,
+          "name": "fwu_mdata",
+          "id": "T:include/fwu_mdata.h:fwu_mdata",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v1.c",
+          "graph_name": "uboot",
+          "variable_type": "struct fwu_mdata*",
+          "line": 36,
+          "scope": "local",
+          "column": 18,
+          "name": "mdata",
+          "initialization": "data->fwu_mdata",
+          "id": "V:lib/fwu_updates/fwu_v1.c:36:18:mdata",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v1.c",
+          "graph_name": "uboot",
+          "variable_type": "void*",
+          "line": 34,
+          "scope": "local",
+          "column": 21,
+          "name": "src_img_info",
+          "initialization": "",
+          "id": "V:lib/fwu_updates/fwu_v1.c:34:21:src_img_info",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v1.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 53,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+          "id": "O:lib/fwu_updates/fwu_v1.c:53:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "end_node_id": "T:include/fwu_mdata.h:fwu_mdata"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/fwu_mdata.h:fwu_mdata",
+          "end_node_id": "V:lib/fwu_updates/fwu_v1.c:36:18:mdata"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "V:lib/fwu_updates/fwu_v1.c:36:18:mdata",
+          "end_node_id": "V:lib/fwu_updates/fwu_v1.c:34:21:src_img_info"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:lib/fwu_updates/fwu_v1.c:34:21:src_img_info",
+          "end_node_id": "O:lib/fwu_updates/fwu_v1.c:53:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 275,
+        "dependency_depth": 0,
+        "source_file": ".config",
+        "selects": "[]",
+        "default": "2",
+        "depends_on_all": [],
+        "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "menu_path": "[]",
+        "location": "arch/sandbox/Kconfig:96",
+        "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "value": "2",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "board/xilinx/common/board.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 775,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"&fw_images[0].image_type_id\", \"&img_entry->image_type_guid\", \"16\"]",
+        "id": "O:board/xilinx/common/board.c:775:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 275,
+          "dependency_depth": 0,
+          "source_file": ".config",
+          "selects": "[]",
+          "default": "2",
+          "depends_on_all": [],
+          "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "menu_path": "[]",
+          "location": "arch/sandbox/Kconfig:96",
+          "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "value": "2",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/fwu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 38,
+          "column": 0,
+          "name": "fwu_data",
+          "id": "T:include/fwu.h:fwu_data",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "board/xilinx/common/board.c",
+          "graph_name": "uboot",
+          "variable_type": "struct fwu_data*",
+          "line": 757,
+          "scope": "parameter",
+          "name": "data",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:board/xilinx/common/board.c:757:fwu_platform_hook:param:data",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "board/xilinx/common/board.c",
+          "graph_name": "uboot",
+          "line": 772,
+          "column": 1,
+          "variable": "img_entry",
+          "id": "S:board/xilinx/common/board.c:772:1",
+          "compressed_text": "struct fwu_image_entry *img_entry = &data->fwu_images[0];",
+          "initializer": "&data->fwu_images[0]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "board/xilinx/common/board.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 775,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"&fw_images[0].image_type_id\", \"&img_entry->image_type_guid\", \"16\"]",
+          "id": "O:board/xilinx/common/board.c:775:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "end_node_id": "T:include/fwu.h:fwu_data"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/fwu.h:fwu_data",
+          "end_node_id": "V:F:board/xilinx/common/board.c:757:fwu_platform_hook:param:data"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:board/xilinx/common/board.c:757:fwu_platform_hook:param:data",
+          "end_node_id": "S:board/xilinx/common/board.c:772:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:board/xilinx/common/board.c:772:1",
+          "end_node_id": "O:board/xilinx/common/board.c:775:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 275,
+        "dependency_depth": 0,
+        "source_file": ".config",
+        "selects": "[]",
+        "default": "2",
+        "depends_on_all": [],
+        "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "menu_path": "[]",
+        "location": "arch/sandbox/Kconfig:96",
+        "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "value": "2",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/fwu_updates/fwu_v2.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 154,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+        "id": "O:lib/fwu_updates/fwu_v2.c:154:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 275,
+          "dependency_depth": 0,
+          "source_file": ".config",
+          "selects": "[]",
+          "default": "2",
+          "depends_on_all": [],
+          "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "menu_path": "[]",
+          "location": "arch/sandbox/Kconfig:96",
+          "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "value": "2",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/fwu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 38,
+          "column": 0,
+          "name": "fwu_data",
+          "id": "T:include/fwu.h:fwu_data",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v2.c",
+          "graph_name": "uboot",
+          "variable_type": "struct fwu_data*",
+          "line": 144,
+          "scope": "parameter",
+          "name": "data",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:lib/fwu_updates/fwu_v2.c:144:fwu_populate_mdata_image_info:param:data",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v2.c",
+          "graph_name": "uboot",
+          "variable_type": "void*",
+          "line": 148,
+          "scope": "local",
+          "column": 21,
+          "name": "src_img_info",
+          "initialization": "",
+          "id": "V:lib/fwu_updates/fwu_v2.c:148:21:src_img_info",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v2.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 154,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+          "id": "O:lib/fwu_updates/fwu_v2.c:154:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "end_node_id": "T:include/fwu.h:fwu_data"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/fwu.h:fwu_data",
+          "end_node_id": "V:F:lib/fwu_updates/fwu_v2.c:144:fwu_populate_mdata_image_info:param:data"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "V:F:lib/fwu_updates/fwu_v2.c:144:fwu_populate_mdata_image_info:param:data",
+          "end_node_id": "V:lib/fwu_updates/fwu_v2.c:148:21:src_img_info"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:lib/fwu_updates/fwu_v2.c:148:21:src_img_info",
+          "end_node_id": "O:lib/fwu_updates/fwu_v2.c:154:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 275,
+        "dependency_depth": 0,
+        "source_file": ".config",
+        "selects": "[]",
+        "default": "2",
+        "depends_on_all": [],
+        "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "menu_path": "[]",
+        "location": "arch/sandbox/Kconfig:96",
+        "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+        "value": "2",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/fwu_updates/fwu_v2.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 55,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+        "id": "O:lib/fwu_updates/fwu_v2.c:55:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 275,
+          "dependency_depth": 0,
+          "source_file": ".config",
+          "selects": "[]",
+          "default": "2",
+          "depends_on_all": [],
+          "name": "CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "menu_path": "[]",
+          "location": "arch/sandbox/Kconfig:96",
+          "id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "value": "2",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/fwu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 38,
+          "column": 0,
+          "name": "fwu_data",
+          "id": "T:include/fwu.h:fwu_data",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v2.c",
+          "graph_name": "uboot",
+          "variable_type": "struct fwu_data*",
+          "line": 33,
+          "scope": "local",
+          "name": "data",
+          "column": 17,
+          "initialization": "fwu_get_data()",
+          "id": "V:lib/fwu_updates/fwu_v2.c:33:17:data",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v2.c",
+          "graph_name": "uboot",
+          "variable_type": "void*",
+          "line": 32,
+          "scope": "local",
+          "column": 6,
+          "name": "dst_img_info",
+          "initialization": "",
+          "id": "V:lib/fwu_updates/fwu_v2.c:32:6:dst_img_info",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/fwu_updates/fwu_v2.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 55,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"dst_img_info\", \"src_img_info\", \"image_info_size\"]",
+          "id": "O:lib/fwu_updates/fwu_v2.c:55:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_FWU_NUM_IMAGES_PER_BANK",
+          "end_node_id": "T:include/fwu.h:fwu_data"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/fwu.h:fwu_data",
+          "end_node_id": "V:lib/fwu_updates/fwu_v2.c:33:17:data"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "V:lib/fwu_updates/fwu_v2.c:33:17:data",
+          "end_node_id": "V:lib/fwu_updates/fwu_v2.c:32:6:dst_img_info"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:lib/fwu_updates/fwu_v2.c:32:6:dst_img_info",
+          "end_node_id": "O:lib/fwu_updates/fwu_v2.c:55:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "hex",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "arch/x86/Kconfig:720",
+        "selects": "[]",
+        "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+        "default": "0xf0000",
+        "depends_on_all": [],
+        "name": "CONFIG_ROM_TABLE_ADDR",
+        "menu_path": "[\"x86 architecture\"]",
+        "location": "arch/x86/Kconfig:720",
+        "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/acpi/base.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "call_count": 1,
+        "line": 24,
+        "column": 1,
+        "sink_type": "COPY_SINK",
+        "name": "memcpy",
+        "arguments": "[\"rsdp->oem_id\", \"OEM_ID\", \"6\"]",
+        "id": "O:lib/acpi/base.c:24:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "hex",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "arch/x86/Kconfig:720",
+          "selects": "[]",
+          "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+          "default": "0xf0000",
+          "depends_on_all": [],
+          "name": "CONFIG_ROM_TABLE_ADDR",
+          "menu_path": "[\"x86 architecture\"]",
+          "location": "arch/x86/Kconfig:720",
+          "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "arch/x86/lib/tables.c",
+          "graph_name": "uboot",
+          "line": 179,
+          "column": 1,
+          "variable": "ptr",
+          "id": "S:arch/x86/lib/tables.c:179:1",
+          "compressed_text": "void *ptr = (void *)CONFIG_ROM_TABLE_ADDR;",
+          "initializer": "(void *)CONFIG_ROM_TABLE_ADDR",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "arch/x86/lib/tables.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 185,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 1,
+          "name": "acpi_write_rsdp",
+          "arguments": "[\"ptr\", \"ctx->rsdt\", \"ctx->xsdt\"]",
+          "id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "lib/acpi/base.c",
+          "graph_name": "uboot",
+          "variable_type": "struct acpi_rsdp*",
+          "line": 18,
+          "scope": "parameter",
+          "name": "rsdp",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/acpi/base.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "call_count": 1,
+          "line": 24,
+          "column": 1,
+          "sink_type": "COPY_SINK",
+          "name": "memcpy",
+          "arguments": "[\"rsdp->oem_id\", \"OEM_ID\", \"6\"]",
+          "id": "O:lib/acpi/base.c:24:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+          "end_node_id": "S:arch/x86/lib/tables.c:179:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:arch/x86/lib/tables.c:179:1",
+          "end_node_id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp",
+          "end_node_id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp",
+          "end_node_id": "O:lib/acpi/base.c:24:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "hex",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "arch/x86/Kconfig:720",
+        "selects": "[]",
+        "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+        "default": "0xf0000",
+        "depends_on_all": [],
+        "name": "CONFIG_ROM_TABLE_ADDR",
+        "menu_path": "[\"x86 architecture\"]",
+        "location": "arch/x86/Kconfig:720",
+        "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/acpi/base.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "call_count": 1,
+        "line": 23,
+        "column": 1,
+        "sink_type": "COPY_SINK",
+        "name": "memcpy",
+        "arguments": "[\"rsdp->signature\", \"RSDP_SIG\", \"8\"]",
+        "id": "O:lib/acpi/base.c:23:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "hex",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "arch/x86/Kconfig:720",
+          "selects": "[]",
+          "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+          "default": "0xf0000",
+          "depends_on_all": [],
+          "name": "CONFIG_ROM_TABLE_ADDR",
+          "menu_path": "[\"x86 architecture\"]",
+          "location": "arch/x86/Kconfig:720",
+          "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "arch/x86/lib/tables.c",
+          "graph_name": "uboot",
+          "line": 179,
+          "column": 1,
+          "variable": "ptr",
+          "id": "S:arch/x86/lib/tables.c:179:1",
+          "compressed_text": "void *ptr = (void *)CONFIG_ROM_TABLE_ADDR;",
+          "initializer": "(void *)CONFIG_ROM_TABLE_ADDR",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "arch/x86/lib/tables.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 185,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 1,
+          "name": "acpi_write_rsdp",
+          "arguments": "[\"ptr\", \"ctx->rsdt\", \"ctx->xsdt\"]",
+          "id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "lib/acpi/base.c",
+          "graph_name": "uboot",
+          "variable_type": "struct acpi_rsdp*",
+          "line": 18,
+          "scope": "parameter",
+          "name": "rsdp",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/acpi/base.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "call_count": 1,
+          "line": 23,
+          "column": 1,
+          "sink_type": "COPY_SINK",
+          "name": "memcpy",
+          "arguments": "[\"rsdp->signature\", \"RSDP_SIG\", \"8\"]",
+          "id": "O:lib/acpi/base.c:23:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+          "end_node_id": "S:arch/x86/lib/tables.c:179:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:arch/x86/lib/tables.c:179:1",
+          "end_node_id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp",
+          "end_node_id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp",
+          "end_node_id": "O:lib/acpi/base.c:23:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "SANDBOX",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/spi/Kconfig:512",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_SANDBOX"
+        ],
+        "name": "CONFIG_SANDBOX_SPI_MAX_BUS",
+        "menu_path": "[]",
+        "location": "drivers/spi/Kconfig:512",
+        "id": "CONFIG:CONFIG_SANDBOX_SPI_MAX_BUS",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "arch/sandbox/cpu/os.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 961,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "strcpy",
+        "arguments": "[\"fname\", \"progname\"]",
+        "id": "O:arch/sandbox/cpu/os.c:961:strcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "SANDBOX",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/spi/Kconfig:512",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_SANDBOX"
+          ],
+          "name": "CONFIG_SANDBOX_SPI_MAX_BUS",
+          "menu_path": "[]",
+          "location": "drivers/spi/Kconfig:512",
+          "id": "CONFIG:CONFIG_SANDBOX_SPI_MAX_BUS",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "arch/sandbox/include/asm/state.h",
+          "graph_name": "uboot",
+          "line": 68,
+          "kind": "struct",
+          "column": 0,
+          "name": "sandbox_state",
+          "id": "T:arch/sandbox/include/asm/state.h:sandbox_state",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "arch/sandbox/cpu/os.c",
+          "graph_name": "uboot",
+          "variable_type": "struct sandbox_state*",
+          "line": 950,
+          "scope": "local",
+          "column": 22,
+          "name": "state",
+          "initialization": "state_get_current()",
+          "id": "V:arch/sandbox/cpu/os.c:950:22:state",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "arch/sandbox/cpu/os.c",
+          "graph_name": "uboot",
+          "line": 951,
+          "column": 1,
+          "variable": "progname",
+          "id": "S:arch/sandbox/cpu/os.c:951:1",
+          "compressed_text": "const char *progname = state->argv[0];",
+          "initializer": "state->argv[0]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "arch/sandbox/cpu/os.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 961,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "strcpy",
+          "arguments": "[\"fname\", \"progname\"]",
+          "id": "O:arch/sandbox/cpu/os.c:961:strcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SANDBOX_SPI_MAX_BUS",
+          "end_node_id": "T:arch/sandbox/include/asm/state.h:sandbox_state"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:arch/sandbox/include/asm/state.h:sandbox_state",
+          "end_node_id": "V:arch/sandbox/cpu/os.c:950:22:state"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:arch/sandbox/cpu/os.c:950:22:state",
+          "end_node_id": "S:arch/sandbox/cpu/os.c:951:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:arch/sandbox/cpu/os.c:951:1",
+          "end_node_id": "O:arch/sandbox/cpu/os.c:961:strcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "SANDBOX",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/spi/Kconfig:512",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_SANDBOX"
+        ],
+        "name": "CONFIG_SANDBOX_SPI_MAX_BUS",
+        "menu_path": "[]",
+        "location": "drivers/spi/Kconfig:512",
+        "id": "CONFIG:CONFIG_SANDBOX_SPI_MAX_BUS",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "arch/sandbox/cpu/state.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 419,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "strcpy",
+        "arguments": "[\"buf + prog_len + 1\", \"rel_path\"]",
+        "id": "O:arch/sandbox/cpu/state.c:419:strcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "SANDBOX",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/spi/Kconfig:512",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_SANDBOX"
+          ],
+          "name": "CONFIG_SANDBOX_SPI_MAX_BUS",
+          "menu_path": "[]",
+          "location": "drivers/spi/Kconfig:512",
+          "id": "CONFIG:CONFIG_SANDBOX_SPI_MAX_BUS",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "arch/sandbox/include/asm/state.h",
+          "graph_name": "uboot",
+          "line": 68,
+          "kind": "struct",
+          "column": 0,
+          "name": "sandbox_state",
+          "id": "T:arch/sandbox/include/asm/state.h:sandbox_state",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "arch/sandbox/cpu/state.c",
+          "graph_name": "uboot",
+          "variable_type": "struct sandbox_state*",
+          "line": 404,
+          "scope": "local",
+          "column": 22,
+          "name": "state",
+          "initialization": "state_get_current()",
+          "id": "V:arch/sandbox/cpu/state.c:404:22:state",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "arch/sandbox/cpu/state.c",
+          "graph_name": "uboot",
+          "variable_type": "int",
+          "line": 405,
+          "scope": "local",
+          "column": 14,
+          "name": "prog_len",
+          "initialization": "",
+          "id": "V:arch/sandbox/cpu/state.c:405:14:prog_len",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "arch/sandbox/cpu/state.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 419,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "strcpy",
+          "arguments": "[\"buf + prog_len + 1\", \"rel_path\"]",
+          "id": "O:arch/sandbox/cpu/state.c:419:strcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SANDBOX_SPI_MAX_BUS",
+          "end_node_id": "T:arch/sandbox/include/asm/state.h:sandbox_state"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:arch/sandbox/include/asm/state.h:sandbox_state",
+          "end_node_id": "V:arch/sandbox/cpu/state.c:404:22:state"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "V:arch/sandbox/cpu/state.c:404:22:state",
+          "end_node_id": "V:arch/sandbox/cpu/state.c:405:14:prog_len"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:arch/sandbox/cpu/state.c:405:14:prog_len",
+          "end_node_id": "O:arch/sandbox/cpu/state.c:419:strcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "string",
+        "depends_on": "BOOTCOUNT_GENERIC || BOOTCOUNT_FS || \\",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 84,
+        "dependency_depth": 2,
+        "source_file": "configs/m53menlo_defconfig",
+        "selects": "[]",
+        "help": "Set the magic value used for the boot counter.",
+        "default": "0xB0 if BOOTCOUNT_AM33XX_NVMEM",
+        "depends_on_all": [
+          "CONFIG_BOOTCOUNT_FS",
+          "CONFIG_BOOTCOUNT_GENERIC"
+        ],
+        "name": "CONFIG_SYS_BOOTCOUNT_MAGIC",
+        "menu_path": "[]",
+        "location": "drivers/bootcount/Kconfig:228",
+        "id": "CONFIG:CONFIG_SYS_BOOTCOUNT_MAGIC",
+        "prompt": "Magic value for the boot counter",
+        "value": "0x0B01C041",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/i2c/i2c-uclass.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 205,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"buf + chip->offset_len\", \"buffer\", \"len\"]",
+        "id": "O:drivers/i2c/i2c-uclass.c:205:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "string",
+          "depends_on": "BOOTCOUNT_GENERIC || BOOTCOUNT_FS || \\",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 84,
+          "dependency_depth": 2,
+          "source_file": "configs/m53menlo_defconfig",
+          "selects": "[]",
+          "help": "Set the magic value used for the boot counter.",
+          "default": "0xB0 if BOOTCOUNT_AM33XX_NVMEM",
+          "depends_on_all": [
+            "CONFIG_BOOTCOUNT_FS",
+            "CONFIG_BOOTCOUNT_GENERIC"
+          ],
+          "name": "CONFIG_SYS_BOOTCOUNT_MAGIC",
+          "menu_path": "[]",
+          "location": "drivers/bootcount/Kconfig:228",
+          "id": "CONFIG:CONFIG_SYS_BOOTCOUNT_MAGIC",
+          "prompt": "Magic value for the boot counter",
+          "value": "0x0B01C041",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/bootcount/bootcount_dm_i2c.c",
+          "graph_name": "uboot",
+          "line": 27,
+          "column": 1,
+          "variable": "bc",
+          "id": "S:drivers/bootcount/bootcount_dm_i2c.c:27:1",
+          "compressed_text": "u32 bc = (CONFIG_SYS_BOOTCOUNT_MAGIC & BOOTCOUNT_MAGIC_MASK)\n| (val & BOOTCOUNT_COUNT_MASK);",
+          "initializer": "(CONFIG_SYS_BOOTCOUNT_MAGIC & BOOTCOUNT_MAGIC_MASK)\n| (val & BOOTCOUNT_COUNT_MASK)",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/bootcount/bootcount_dm_i2c.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 30,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 7,
+          "name": "dm_i2c_write",
+          "arguments": "[\"priv->bcdev\", \"priv->offset\", \"(uint8_t *)&bc\", \"sizeof(bc)\"]",
+          "id": "O:drivers/bootcount/bootcount_dm_i2c.c:30:dm_i2c_write",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "drivers/i2c/i2c-uclass.c",
+          "graph_name": "uboot",
+          "variable_type": "int",
+          "line": 163,
+          "scope": "parameter",
+          "column": 0,
+          "name": "len",
+          "initialization": "",
+          "id": "V:F:drivers/i2c/i2c-uclass.c:163:dm_i2c_write:param:len",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/i2c/i2c-uclass.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 205,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"buf + chip->offset_len\", \"buffer\", \"len\"]",
+          "id": "O:drivers/i2c/i2c-uclass.c:205:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_BOOTCOUNT_MAGIC",
+          "end_node_id": "S:drivers/bootcount/bootcount_dm_i2c.c:27:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/bootcount/bootcount_dm_i2c.c:27:1",
+          "end_node_id": "O:drivers/bootcount/bootcount_dm_i2c.c:30:dm_i2c_write"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:drivers/bootcount/bootcount_dm_i2c.c:30:dm_i2c_write",
+          "end_node_id": "V:F:drivers/i2c/i2c-uclass.c:163:dm_i2c_write:param:len"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/i2c/i2c-uclass.c:163:dm_i2c_write:param:len",
+          "end_node_id": "O:drivers/i2c/i2c-uclass.c:205:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "FSL_CAAM",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/crypto/fsl/Kconfig:15",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_FSL_CAAM"
+        ],
+        "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "menu_path": "[]",
+        "location": "drivers/crypto/fsl/Kconfig:15",
+        "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "prompt": "Number of job rings in the CAAM",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/crypto/fsl/jr.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 142,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"jr->output_ring\", \"0\", \"jr->op_size\"]",
+        "id": "O:drivers/crypto/fsl/jr.c:142:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "FSL_CAAM",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/crypto/fsl/Kconfig:15",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_FSL_CAAM"
+          ],
+          "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "menu_path": "[]",
+          "location": "drivers/crypto/fsl/Kconfig:15",
+          "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "prompt": "Number of job rings in the CAAM",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 124,
+          "column": 0,
+          "name": "caam_regs",
+          "id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "variable_type": "struct caam_regs*",
+          "line": 114,
+          "scope": "parameter",
+          "name": "caam",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "line": 116,
+          "column": 1,
+          "variable": "jr",
+          "id": "S:drivers/crypto/fsl/jr.c:116:1",
+          "compressed_text": "struct jobring *jr = &caam->jr[sec_idx];",
+          "initializer": "&caam->jr[sec_idx]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 142,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"jr->output_ring\", \"0\", \"jr->op_size\"]",
+          "id": "O:drivers/crypto/fsl/jr.c:142:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "end_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "end_node_id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam",
+          "end_node_id": "S:drivers/crypto/fsl/jr.c:116:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/crypto/fsl/jr.c:116:1",
+          "end_node_id": "O:drivers/crypto/fsl/jr.c:142:memset"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "hex",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "board/keymile/Kconfig:108",
+        "selects": "[]",
+        "help": "Page size of inventory in EEPROM.",
+        "default": "0x100",
+        "depends_on_all": [],
+        "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+        "menu_path": "[\"KM Board Setup\"]",
+        "location": "board/keymile/Kconfig:108",
+        "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+        "prompt": "IVM Page Size",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "board/keymile/common/ivm.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 51,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "sprintf",
+        "arguments": "[\"tempbuf\", \"\\\"%s=%s\\\"\", \"name\", \"value\"]",
+        "id": "O:board/keymile/common/ivm.c:51:sprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "hex",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "board/keymile/Kconfig:108",
+          "selects": "[]",
+          "help": "Page size of inventory in EEPROM.",
+          "default": "0x100",
+          "depends_on_all": [],
+          "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+          "menu_path": "[\"KM Board Setup\"]",
+          "location": "board/keymile/Kconfig:108",
+          "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+          "prompt": "IVM Page Size",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "graph_name": "uboot",
+          "line": 243,
+          "column": 1,
+          "variable": "valbuf",
+          "id": "S:board/keymile/common/ivm.c:243:1",
+          "compressed_text": "unsigned char\tvalbuf[CONFIG_SYS_IVM_EEPROM_PAGE_LEN];",
+          "initializer": "",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 257,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 1,
+          "name": "ivm_set_value",
+          "arguments": "[\"\\\"IVM_HWVersion\\\"\", \"(char *)valbuf\"]",
+          "id": "O:board/keymile/common/ivm.c:257:ivm_set_value",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "graph_name": "uboot",
+          "variable_type": "char*",
+          "line": 46,
+          "scope": "parameter",
+          "column": 0,
+          "name": "value",
+          "initialization": "",
+          "id": "V:F:board/keymile/common/ivm.c:46:ivm_set_value:param:value",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 51,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "sprintf",
+          "arguments": "[\"tempbuf\", \"\\\"%s=%s\\\"\", \"name\", \"value\"]",
+          "id": "O:board/keymile/common/ivm.c:51:sprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+          "end_node_id": "S:board/keymile/common/ivm.c:243:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:board/keymile/common/ivm.c:243:1",
+          "end_node_id": "O:board/keymile/common/ivm.c:257:ivm_set_value"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:board/keymile/common/ivm.c:257:ivm_set_value",
+          "end_node_id": "V:F:board/keymile/common/ivm.c:46:ivm_set_value:param:value"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:board/keymile/common/ivm.c:46:ivm_set_value:param:value",
+          "end_node_id": "O:board/keymile/common/ivm.c:51:sprintf"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "hex",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "board/keymile/Kconfig:108",
+        "selects": "[]",
+        "help": "Page size of inventory in EEPROM.",
+        "default": "0x100",
+        "depends_on_all": [],
+        "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+        "menu_path": "[\"KM Board Setup\"]",
+        "location": "board/keymile/Kconfig:108",
+        "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+        "prompt": "IVM Page Size",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "board/keymile/common/ivm.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 235,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "sprintf",
+        "arguments": "[\"(char *)valbuf\", \"\\\"%lx\\\"\", \"count\"]",
+        "id": "O:board/keymile/common/ivm.c:235:sprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "hex",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "board/keymile/Kconfig:108",
+          "selects": "[]",
+          "help": "Page size of inventory in EEPROM.",
+          "default": "0x100",
+          "depends_on_all": [],
+          "name": "CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+          "menu_path": "[\"KM Board Setup\"]",
+          "location": "board/keymile/Kconfig:108",
+          "id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+          "prompt": "IVM Page Size",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 294,
+          "call_count": 1,
+          "column": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "name": "ivm_analyze_block2",
+          "arguments": "[\"&buf[CONFIG_SYS_IVM_EEPROM_PAGE_LEN * 2]\", \"CONFIG_SYS_IVM_EEPROM_PAGE_LEN\"]",
+          "id": "O:board/keymile/common/ivm.c:294:ivm_analyze_block2",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "graph_name": "uboot",
+          "variable_type": "unsigned char*",
+          "line": 220,
+          "scope": "parameter",
+          "column": 0,
+          "name": "buf",
+          "initialization": "",
+          "id": "V:F:board/keymile/common/ivm.c:220:ivm_analyze_block2:param:buf",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "graph_name": "uboot",
+          "variable_type": "unsigned long",
+          "line": 223,
+          "scope": "local",
+          "column": 15,
+          "name": "count",
+          "initialization": "",
+          "id": "V:board/keymile/common/ivm.c:223:15:count",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "board/keymile/common/ivm.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 235,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "sprintf",
+          "arguments": "[\"(char *)valbuf\", \"\\\"%lx\\\"\", \"count\"]",
+          "id": "O:board/keymile/common/ivm.c:235:sprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_IVM_EEPROM_PAGE_LEN",
+          "end_node_id": "O:board/keymile/common/ivm.c:294:ivm_analyze_block2"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:board/keymile/common/ivm.c:294:ivm_analyze_block2",
+          "end_node_id": "V:F:board/keymile/common/ivm.c:220:ivm_analyze_block2:param:buf"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "V:F:board/keymile/common/ivm.c:220:ivm_analyze_block2:param:buf",
+          "end_node_id": "V:board/keymile/common/ivm.c:223:15:count"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:board/keymile/common/ivm.c:223:15:count",
+          "end_node_id": "O:board/keymile/common/ivm.c:235:sprintf"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 36,
+        "dependency_depth": 0,
+        "source_file": "configs/zynq_cse_qspi_defconfig",
+        "selects": "[]",
+        "help": "Set the size of the console output buffer. This is used when we need\nto work with some form of a buffer while providing output in some\nform to the user.",
+        "default": "1044",
+        "depends_on_all": [],
+        "menu_path": "[\"Console\"]",
+        "name": "CONFIG_SYS_PBSIZE",
+        "location": "common/Kconfig:69",
+        "id": "CONFIG:CONFIG_SYS_PBSIZE",
+        "prompt": "Console output buffer size",
+        "value": "1047",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/vsprintf.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 753,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 5,
+        "name": "vsnprintf",
+        "arguments": "[\"buf\", \"size\", \"fmt\", \"args\"]",
+        "id": "O:lib/vsprintf.c:753:vsnprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 36,
+          "dependency_depth": 0,
+          "source_file": "configs/zynq_cse_qspi_defconfig",
+          "selects": "[]",
+          "help": "Set the size of the console output buffer. This is used when we need\nto work with some form of a buffer while providing output in some\nform to the user.",
+          "default": "1044",
+          "depends_on_all": [],
+          "menu_path": "[\"Console\"]",
+          "name": "CONFIG_SYS_PBSIZE",
+          "location": "common/Kconfig:69",
+          "id": "CONFIG:CONFIG_SYS_PBSIZE",
+          "prompt": "Console output buffer size",
+          "value": "1047",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "common/console.c",
+          "graph_name": "uboot",
+          "line": 507,
+          "column": 1,
+          "variable": "printbuffer",
+          "id": "S:common/console.c:507:1",
+          "compressed_text": "char printbuffer[CONFIG_SYS_PBSIZE];",
+          "initializer": "",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "common/console.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 514,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 5,
+          "name": "vscnprintf",
+          "arguments": "[\"printbuffer\", \"sizeof(printbuffer)\", \"fmt\", \"args\"]",
+          "id": "O:common/console.c:514:vscnprintf",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "lib/vsprintf.c",
+          "graph_name": "uboot",
+          "variable_type": "va_list",
+          "line": 749,
+          "scope": "parameter",
+          "column": 0,
+          "name": "args",
+          "initialization": "",
+          "id": "V:F:lib/vsprintf.c:749:vscnprintf:param:args",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/vsprintf.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 753,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 5,
+          "name": "vsnprintf",
+          "arguments": "[\"buf\", \"size\", \"fmt\", \"args\"]",
+          "id": "O:lib/vsprintf.c:753:vsnprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_PBSIZE",
+          "end_node_id": "S:common/console.c:507:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:common/console.c:507:1",
+          "end_node_id": "O:common/console.c:514:vscnprintf"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:common/console.c:514:vscnprintf",
+          "end_node_id": "V:F:lib/vsprintf.c:749:vscnprintf:param:args"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:lib/vsprintf.c:749:vscnprintf:param:args",
+          "end_node_id": "O:lib/vsprintf.c:753:vsnprintf"
+        }
+      ]
+    },
+    {
+      "triage": "vuln",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": null,
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 104,
+        "dependency_depth": 0,
+        "source_file": "configs/toradex-smarc-imx95_defconfig",
+        "selects": "[]",
+        "default": "4",
+        "depends_on_all": [],
+        "name": "CONFIG_SYS_RX_ETH_BUFFER",
+        "menu_path": "[]",
+        "location": "net/Kconfig:249",
+        "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+        "prompt": "Number of receive packet buffers",
+        "value": "8",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/net/rtl8169.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 550,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"rxdata\", \"tpc->RxBufferRing[cur_rx]\", \"length\"]",
+        "id": "O:drivers/net/rtl8169.c:550:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 104,
+          "dependency_depth": 0,
+          "source_file": "configs/toradex-smarc-imx95_defconfig",
+          "selects": "[]",
+          "default": "4",
+          "depends_on_all": [],
+          "name": "CONFIG_SYS_RX_ETH_BUFFER",
+          "menu_path": "[]",
+          "location": "net/Kconfig:249",
+          "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+          "prompt": "Number of receive packet buffers",
+          "value": "8",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 88,
+          "scope": "macro",
+          "name": "NUM_RX_DESC",
+          "column": 0,
+          "initialization": "CONFIG_SYS_RX_ETH_BUFFER",
+          "id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "graph_name": "uboot",
+          "line": 336,
+          "kind": "struct",
+          "column": 0,
+          "name": "rtl8169_private",
+          "id": "T:drivers/net/rtl8169.c:rtl8169_private",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "graph_name": "uboot",
+          "variable_type": "struct rtl8169_private*",
+          "line": 350,
+          "scope": "static",
+          "name": "tpc",
+          "column": 31,
+          "initialization": "",
+          "id": "V:drivers/net/rtl8169.c:350:31:tpc",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 550,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"rxdata\", \"tpc->RxBufferRing[cur_rx]\", \"length\"]",
+          "id": "O:drivers/net/rtl8169.c:550:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+          "end_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+          "end_node_id": "T:drivers/net/rtl8169.c:rtl8169_private"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/net/rtl8169.c:rtl8169_private",
+          "end_node_id": "V:drivers/net/rtl8169.c:350:31:tpc"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:drivers/net/rtl8169.c:350:31:tpc",
+          "end_node_id": "O:drivers/net/rtl8169.c:550:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "drivers/video/Kconfig:228",
+        "selects": "[]",
+        "help": "This sets the number of font / size combinations which can be used by\nthe console. For simple console use a single font is enough. When\nboot menus are in use, this may need to be increased.",
+        "default": "1",
+        "depends_on_all": [],
+        "name": "CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+        "menu_path": "[\"Graphics support\"]",
+        "location": "drivers/video/Kconfig:228",
+        "id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+        "prompt": "TrueType maximum number of font / size combinations",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/video/console_truetype.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 913,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memcpy",
+        "arguments": "[\"&store\", \"abuf_data(buf)\", \"sizeof(store)\"]",
+        "id": "O:drivers/video/console_truetype.c:913:memcpy",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "drivers/video/Kconfig:228",
+          "selects": "[]",
+          "help": "This sets the number of font / size combinations which can be used by\nthe console. For simple console use a single font is enough. When\nboot menus are in use, this may need to be increased.",
+          "default": "1",
+          "depends_on_all": [],
+          "name": "CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "menu_path": "[\"Graphics support\"]",
+          "location": "drivers/video/Kconfig:228",
+          "id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "prompt": "TrueType maximum number of font / size combinations",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "line": 173,
+          "kind": "struct",
+          "column": 0,
+          "name": "console_tt_priv",
+          "id": "T:drivers/video/console_truetype.c:console_tt_priv",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "line": 187,
+          "kind": "struct",
+          "column": 0,
+          "name": "console_tt_store",
+          "id": "T:drivers/video/console_truetype.c:console_tt_store",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "graph_name": "uboot",
+          "variable_type": "struct console_tt_store",
+          "line": 908,
+          "scope": "local",
+          "column": 25,
+          "name": "store",
+          "initialization": "",
+          "id": "V:drivers/video/console_truetype.c:908:25:store",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/video/console_truetype.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 913,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memcpy",
+          "arguments": "[\"&store\", \"abuf_data(buf)\", \"sizeof(store)\"]",
+          "id": "O:drivers/video/console_truetype.c:913:memcpy",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_CONSOLE_TRUETYPE_MAX_METRICS",
+          "end_node_id": "T:drivers/video/console_truetype.c:console_tt_priv"
+        },
+        {
+          "type": "TYPE_CONTAINS",
+          "start_node_id": "T:drivers/video/console_truetype.c:console_tt_priv",
+          "end_node_id": "T:drivers/video/console_truetype.c:console_tt_store"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/video/console_truetype.c:console_tt_store",
+          "end_node_id": "V:drivers/video/console_truetype.c:908:25:store"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:drivers/video/console_truetype.c:908:25:store",
+          "end_node_id": "O:drivers/video/console_truetype.c:913:memcpy"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "DFU",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 1214,
+        "dependency_depth": 1,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+        "default": "32",
+        "depends_on_all": [
+          "CONFIG_DFU"
+        ],
+        "name": "CONFIG_DFU_NAME_MAX_SIZE",
+        "menu_path": "[\"DFU support\"]",
+        "location": "drivers/dfu/Kconfig:126",
+        "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+        "value": "32",
+        "prompt": "Size of the name to be added in dfu entity",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/dfu/dfu_mmc.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 120,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "snprintf",
+        "arguments": "[\"dev_part_str\", \"sizeof(dev_part_str)\", \"\\\"%d:%x\\\"\", \"dfu->data.mmc.dev\", \"dfu->data.mmc.part\"]",
+        "id": "O:drivers/dfu/dfu_mmc.c:120:snprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "DFU",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 1214,
+          "dependency_depth": 1,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+          "default": "32",
+          "depends_on_all": [
+            "CONFIG_DFU"
+          ],
+          "name": "CONFIG_DFU_NAME_MAX_SIZE",
+          "menu_path": "[\"DFU support\"]",
+          "location": "drivers/dfu/Kconfig:126",
+          "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "value": "32",
+          "prompt": "Size of the name to be added in dfu entity",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 117,
+          "scope": "macro",
+          "column": 0,
+          "name": "DFU_NAME_SIZE",
+          "initialization": "CONFIG_DFU_NAME_MAX_SIZE",
+          "id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 128,
+          "column": 0,
+          "name": "dfu_entity",
+          "id": "T:include/dfu.h:dfu_entity",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_mmc.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dfu_entity*",
+          "line": 97,
+          "scope": "parameter",
+          "name": "dfu",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/dfu/dfu_mmc.c:97:mmc_file_op:param:dfu",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_mmc.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 120,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "snprintf",
+          "arguments": "[\"dev_part_str\", \"sizeof(dev_part_str)\", \"\\\"%d:%x\\\"\", \"dfu->data.mmc.dev\", \"dfu->data.mmc.part\"]",
+          "id": "O:drivers/dfu/dfu_mmc.c:120:snprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "end_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "end_node_id": "T:include/dfu.h:dfu_entity"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/dfu.h:dfu_entity",
+          "end_node_id": "V:F:drivers/dfu/dfu_mmc.c:97:mmc_file_op:param:dfu"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/dfu/dfu_mmc.c:97:mmc_file_op:param:dfu",
+          "end_node_id": "O:drivers/dfu/dfu_mmc.c:120:snprintf"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "DFU",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 1214,
+        "dependency_depth": 1,
+        "source_file": ".config",
+        "selects": "[]",
+        "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+        "default": "32",
+        "depends_on_all": [
+          "CONFIG_DFU"
+        ],
+        "name": "CONFIG_DFU_NAME_MAX_SIZE",
+        "menu_path": "[\"DFU support\"]",
+        "location": "drivers/dfu/Kconfig:126",
+        "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+        "value": "32",
+        "prompt": "Size of the name to be added in dfu entity",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/dfu/dfu_scsi.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 99,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "snprintf",
+        "arguments": "[\"dev_part_str\", \"sizeof(dev_part_str)\", \"\\\"%d:%x\\\"\", \"dfu->data.scsi.dev\", \"dfu->data.scsi.part\"]",
+        "id": "O:drivers/dfu/dfu_scsi.c:99:snprintf",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "DFU",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 1214,
+          "dependency_depth": 1,
+          "source_file": ".config",
+          "selects": "[]",
+          "help": "This value is used to maximum size. If name is longer than default size,\nwe need to change the proper maximum size.",
+          "default": "32",
+          "depends_on_all": [
+            "CONFIG_DFU"
+          ],
+          "name": "CONFIG_DFU_NAME_MAX_SIZE",
+          "menu_path": "[\"DFU support\"]",
+          "location": "drivers/dfu/Kconfig:126",
+          "id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "value": "32",
+          "prompt": "Size of the name to be added in dfu entity",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 117,
+          "scope": "macro",
+          "column": 0,
+          "name": "DFU_NAME_SIZE",
+          "initialization": "CONFIG_DFU_NAME_MAX_SIZE",
+          "id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "include/dfu.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 128,
+          "column": 0,
+          "name": "dfu_entity",
+          "id": "T:include/dfu.h:dfu_entity",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_scsi.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dfu_entity*",
+          "line": 77,
+          "scope": "parameter",
+          "name": "dfu",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/dfu/dfu_scsi.c:77:scsi_file_op:param:dfu",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/dfu/dfu_scsi.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 99,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "snprintf",
+          "arguments": "[\"dev_part_str\", \"sizeof(dev_part_str)\", \"\\\"%d:%x\\\"\", \"dfu->data.scsi.dev\", \"dfu->data.scsi.part\"]",
+          "id": "O:drivers/dfu/dfu_scsi.c:99:snprintf",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_DFU_NAME_MAX_SIZE",
+          "end_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:include/dfu.h:DFU_NAME_SIZE",
+          "end_node_id": "T:include/dfu.h:dfu_entity"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:include/dfu.h:dfu_entity",
+          "end_node_id": "V:F:drivers/dfu/dfu_scsi.c:77:scsi_file_op:param:dfu"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/dfu/dfu_scsi.c:77:scsi_file_op:param:dfu",
+          "end_node_id": "O:drivers/dfu/dfu_scsi.c:99:snprintf"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "hex",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "arch/x86/Kconfig:720",
+        "selects": "[]",
+        "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+        "default": "0xf0000",
+        "depends_on_all": [],
+        "name": "CONFIG_ROM_TABLE_ADDR",
+        "menu_path": "[\"x86 architecture\"]",
+        "location": "arch/x86/Kconfig:720",
+        "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "lib/acpi/base.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "call_count": 1,
+        "line": 21,
+        "column": 1,
+        "sink_type": "COPY_SINK",
+        "name": "memset",
+        "arguments": "[\"rsdp\", \"0\", \"sizeof(struct acpi_rsdp)\"]",
+        "id": "O:lib/acpi/base.c:21:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "hex",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "arch/x86/Kconfig:720",
+          "selects": "[]",
+          "help": "All x86 tables happen to like the address range from 0x0f0000\nto 0x100000. We use 0xf0000 as the starting address to store\nthose tables, including PIRQ routing table, Multi-Processor\ntable and ACPI table.",
+          "default": "0xf0000",
+          "depends_on_all": [],
+          "name": "CONFIG_ROM_TABLE_ADDR",
+          "menu_path": "[\"x86 architecture\"]",
+          "location": "arch/x86/Kconfig:720",
+          "id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "arch/x86/lib/tables.c",
+          "graph_name": "uboot",
+          "line": 179,
+          "column": 1,
+          "variable": "ptr",
+          "id": "S:arch/x86/lib/tables.c:179:1",
+          "compressed_text": "void *ptr = (void *)CONFIG_ROM_TABLE_ADDR;",
+          "initializer": "(void *)CONFIG_ROM_TABLE_ADDR",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "arch/x86/lib/tables.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 185,
+          "call_count": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "column": 1,
+          "name": "acpi_write_rsdp",
+          "arguments": "[\"ptr\", \"ctx->rsdt\", \"ctx->xsdt\"]",
+          "id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "lib/acpi/base.c",
+          "graph_name": "uboot",
+          "variable_type": "struct acpi_rsdp*",
+          "line": 18,
+          "scope": "parameter",
+          "name": "rsdp",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "lib/acpi/base.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "call_count": 1,
+          "line": 21,
+          "column": 1,
+          "sink_type": "COPY_SINK",
+          "name": "memset",
+          "arguments": "[\"rsdp\", \"0\", \"sizeof(struct acpi_rsdp)\"]",
+          "id": "O:lib/acpi/base.c:21:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_ROM_TABLE_ADDR",
+          "end_node_id": "S:arch/x86/lib/tables.c:179:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:arch/x86/lib/tables.c:179:1",
+          "end_node_id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:arch/x86/lib/tables.c:185:acpi_write_rsdp",
+          "end_node_id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:lib/acpi/base.c:18:acpi_write_rsdp:param:rsdp",
+          "end_node_id": "O:lib/acpi/base.c:21:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "FSL_CAAM",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/crypto/fsl/Kconfig:15",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_FSL_CAAM"
+        ],
+        "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "menu_path": "[]",
+        "location": "drivers/crypto/fsl/Kconfig:15",
+        "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "prompt": "Number of job rings in the CAAM",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/crypto/fsl/jr.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 384,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"jr->input_ring\", \"0\", \"jr->size * sizeof(caam_dma_addr_t)\"]",
+        "id": "O:drivers/crypto/fsl/jr.c:384:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "FSL_CAAM",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/crypto/fsl/Kconfig:15",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_FSL_CAAM"
+          ],
+          "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "menu_path": "[]",
+          "location": "drivers/crypto/fsl/Kconfig:15",
+          "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "prompt": "Number of job rings in the CAAM",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 124,
+          "column": 0,
+          "name": "caam_regs",
+          "id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "variable_type": "struct caam_regs*",
+          "line": 375,
+          "scope": "parameter",
+          "name": "caam",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "line": 377,
+          "column": 1,
+          "variable": "jr",
+          "id": "S:drivers/crypto/fsl/jr.c:377:1",
+          "compressed_text": "struct jobring *jr = &caam->jr[sec_idx];",
+          "initializer": "&caam->jr[sec_idx]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 384,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"jr->input_ring\", \"0\", \"jr->size * sizeof(caam_dma_addr_t)\"]",
+          "id": "O:drivers/crypto/fsl/jr.c:384:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "end_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "end_node_id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam",
+          "end_node_id": "S:drivers/crypto/fsl/jr.c:377:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/crypto/fsl/jr.c:377:1",
+          "end_node_id": "O:drivers/crypto/fsl/jr.c:384:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "FSL_CAAM",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/crypto/fsl/Kconfig:15",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_FSL_CAAM"
+        ],
+        "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "menu_path": "[]",
+        "location": "drivers/crypto/fsl/Kconfig:15",
+        "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "prompt": "Number of job rings in the CAAM",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/crypto/fsl/jr.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 385,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"jr->output_ring\", \"0\", \"jr->size * sizeof(struct op_ring)\"]",
+        "id": "O:drivers/crypto/fsl/jr.c:385:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "FSL_CAAM",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/crypto/fsl/Kconfig:15",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_FSL_CAAM"
+          ],
+          "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "menu_path": "[]",
+          "location": "drivers/crypto/fsl/Kconfig:15",
+          "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "prompt": "Number of job rings in the CAAM",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 124,
+          "column": 0,
+          "name": "caam_regs",
+          "id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "variable_type": "struct caam_regs*",
+          "line": 375,
+          "scope": "parameter",
+          "name": "caam",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "line": 377,
+          "column": 1,
+          "variable": "jr",
+          "id": "S:drivers/crypto/fsl/jr.c:377:1",
+          "compressed_text": "struct jobring *jr = &caam->jr[sec_idx];",
+          "initializer": "&caam->jr[sec_idx]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 385,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"jr->output_ring\", \"0\", \"jr->size * sizeof(struct op_ring)\"]",
+          "id": "O:drivers/crypto/fsl/jr.c:385:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "end_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "end_node_id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam",
+          "end_node_id": "S:drivers/crypto/fsl/jr.c:377:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/crypto/fsl/jr.c:377:1",
+          "end_node_id": "O:drivers/crypto/fsl/jr.c:385:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "FSL_CAAM",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/crypto/fsl/Kconfig:15",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_FSL_CAAM"
+        ],
+        "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "menu_path": "[]",
+        "location": "drivers/crypto/fsl/Kconfig:15",
+        "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "prompt": "Number of job rings in the CAAM",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/crypto/fsl/jr.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 383,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"jr->info\", \"0\", \"sizeof(jr->info)\"]",
+        "id": "O:drivers/crypto/fsl/jr.c:383:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "FSL_CAAM",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/crypto/fsl/Kconfig:15",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_FSL_CAAM"
+          ],
+          "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "menu_path": "[]",
+          "location": "drivers/crypto/fsl/Kconfig:15",
+          "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "prompt": "Number of job rings in the CAAM",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 124,
+          "column": 0,
+          "name": "caam_regs",
+          "id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "variable_type": "struct caam_regs*",
+          "line": 375,
+          "scope": "parameter",
+          "name": "caam",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "line": 377,
+          "column": 1,
+          "variable": "jr",
+          "id": "S:drivers/crypto/fsl/jr.c:377:1",
+          "compressed_text": "struct jobring *jr = &caam->jr[sec_idx];",
+          "initializer": "&caam->jr[sec_idx]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 383,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"jr->info\", \"0\", \"sizeof(jr->info)\"]",
+          "id": "O:drivers/crypto/fsl/jr.c:383:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "end_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "end_node_id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/crypto/fsl/jr.c:375:jr_sw_cleanup:param:caam",
+          "end_node_id": "S:drivers/crypto/fsl/jr.c:377:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/crypto/fsl/jr.c:377:1",
+          "end_node_id": "O:drivers/crypto/fsl/jr.c:383:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "FSL_CAAM",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/crypto/fsl/Kconfig:15",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_FSL_CAAM"
+        ],
+        "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "menu_path": "[]",
+        "location": "drivers/crypto/fsl/Kconfig:15",
+        "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "prompt": "Number of job rings in the CAAM",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/crypto/fsl/jr.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 141,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"jr->input_ring\", \"0\", \"JR_SIZE * sizeof(caam_dma_addr_t)\"]",
+        "id": "O:drivers/crypto/fsl/jr.c:141:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": "macro_expression",
+      "len_macro_name": "JR_SIZE",
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "FSL_CAAM",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/crypto/fsl/Kconfig:15",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_FSL_CAAM"
+          ],
+          "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "menu_path": "[]",
+          "location": "drivers/crypto/fsl/Kconfig:15",
+          "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "prompt": "Number of job rings in the CAAM",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 124,
+          "column": 0,
+          "name": "caam_regs",
+          "id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "variable_type": "struct caam_regs*",
+          "line": 114,
+          "scope": "parameter",
+          "name": "caam",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "line": 116,
+          "column": 1,
+          "variable": "jr",
+          "id": "S:drivers/crypto/fsl/jr.c:116:1",
+          "compressed_text": "struct jobring *jr = &caam->jr[sec_idx];",
+          "initializer": "&caam->jr[sec_idx]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 141,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"jr->input_ring\", \"0\", \"JR_SIZE * sizeof(caam_dma_addr_t)\"]",
+          "id": "O:drivers/crypto/fsl/jr.c:141:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "end_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "end_node_id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam",
+          "end_node_id": "S:drivers/crypto/fsl/jr.c:116:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/crypto/fsl/jr.c:116:1",
+          "end_node_id": "O:drivers/crypto/fsl/jr.c:141:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "depends_on": "FSL_CAAM",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 1,
+        "source_file": "drivers/crypto/fsl/Kconfig:15",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [
+          "CONFIG_FSL_CAAM"
+        ],
+        "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "menu_path": "[]",
+        "location": "drivers/crypto/fsl/Kconfig:15",
+        "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+        "prompt": "Number of job rings in the CAAM",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/crypto/fsl/jr.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 120,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"jr\", \"0\", \"sizeof(struct jobring)\"]",
+        "id": "O:drivers/crypto/fsl/jr.c:120:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "depends_on": "FSL_CAAM",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 1,
+          "source_file": "drivers/crypto/fsl/Kconfig:15",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [
+            "CONFIG_FSL_CAAM"
+          ],
+          "name": "CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "menu_path": "[]",
+          "location": "drivers/crypto/fsl/Kconfig:15",
+          "id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "prompt": "Number of job rings in the CAAM",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.h",
+          "graph_name": "uboot",
+          "kind": "struct",
+          "line": 124,
+          "column": 0,
+          "name": "caam_regs",
+          "id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "variable_type": "struct caam_regs*",
+          "line": 114,
+          "scope": "parameter",
+          "name": "caam",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "graph_name": "uboot",
+          "line": 116,
+          "column": 1,
+          "variable": "jr",
+          "id": "S:drivers/crypto/fsl/jr.c:116:1",
+          "compressed_text": "struct jobring *jr = &caam->jr[sec_idx];",
+          "initializer": "&caam->jr[sec_idx]",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/crypto/fsl/jr.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 120,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"jr\", \"0\", \"sizeof(struct jobring)\"]",
+          "id": "O:drivers/crypto/fsl/jr.c:120:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_FSL_MAX_NUM_OF_SEC",
+          "end_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/crypto/fsl/jr.h:caam_regs",
+          "end_node_id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/crypto/fsl/jr.c:114:jr_init:param:caam",
+          "end_node_id": "S:drivers/crypto/fsl/jr.c:116:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/crypto/fsl/jr.c:116:1",
+          "end_node_id": "O:drivers/crypto/fsl/jr.c:120:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "dependency_depth": 0,
+        "source_file": "drivers/ddr/fsl/Kconfig:49",
+        "selects": "[]",
+        "default": "1",
+        "depends_on_all": [],
+        "name": "CONFIG_SYS_NUM_DDR_CTLRS",
+        "menu_path": "[\"Freescale DDR controllers\"]",
+        "location": "drivers/ddr/fsl/Kconfig:49",
+        "id": "CONFIG:CONFIG_SYS_NUM_DDR_CTLRS",
+        "prompt": "Maximum DDR controllers",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/ddr/fsl/ctrl_regs.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 2343,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"ddr\", \"0\", \"sizeof(fsl_ddr_cfg_regs_t)\"]",
+        "id": "O:drivers/ddr/fsl/ctrl_regs.c:2343:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "dependency_depth": 0,
+          "source_file": "drivers/ddr/fsl/Kconfig:49",
+          "selects": "[]",
+          "default": "1",
+          "depends_on_all": [],
+          "name": "CONFIG_SYS_NUM_DDR_CTLRS",
+          "menu_path": "[\"Freescale DDR controllers\"]",
+          "location": "drivers/ddr/fsl/Kconfig:49",
+          "id": "CONFIG:CONFIG_SYS_NUM_DDR_CTLRS",
+          "prompt": "Maximum DDR controllers",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/ddr/fsl/main.c",
+          "graph_name": "uboot",
+          "line": 511,
+          "column": 1,
+          "variable": "dbw_capacity_adjust",
+          "id": "S:drivers/ddr/fsl/main.c:511:1",
+          "compressed_text": "unsigned int dbw_capacity_adjust[CONFIG_SYS_NUM_DDR_CTLRS];",
+          "initializer": "",
+          "statement_type": "declaration",
+          "_labels": [
+            "Statement"
+          ]
+        },
+        {
+          "file": "drivers/ddr/fsl/main.c",
+          "operation_type": "UNKNOWN_SINK",
+          "graph_name": "uboot",
+          "line": 651,
+          "call_count": 1,
+          "column": 1,
+          "sink_type": "UNKNOWN_SINK",
+          "name": "compute_fsl_memctl_config_regs",
+          "arguments": "[\"i\", \"&pinfo->memctl_opts[i]\", \"&ddr_reg[i]\", \"&timing_params[i]\", \"pinfo->dimm_params[i]\", \"dbw_capacity_adjust[i]\", \"size_only\"]",
+          "id": "O:drivers/ddr/fsl/main.c:651:compute_fsl_memctl_config_regs",
+          "_labels": [
+            "Operation"
+          ]
+        },
+        {
+          "file": "drivers/ddr/fsl/ctrl_regs.c",
+          "graph_name": "uboot",
+          "variable_type": "fsl_ddr_cfg_regs_t*",
+          "line": 2324,
+          "scope": "parameter",
+          "name": "ddr",
+          "column": 0,
+          "initialization": "",
+          "id": "V:F:drivers/ddr/fsl/ctrl_regs.c:2324:compute_fsl_memctl_config_regs:param:ddr",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/ddr/fsl/ctrl_regs.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 2343,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"ddr\", \"0\", \"sizeof(fsl_ddr_cfg_regs_t)\"]",
+          "id": "O:drivers/ddr/fsl/ctrl_regs.c:2343:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_NUM_DDR_CTLRS",
+          "end_node_id": "S:drivers/ddr/fsl/main.c:511:1"
+        },
+        {
+          "type": "RESULT_FLOWS_TO",
+          "start_node_id": "S:drivers/ddr/fsl/main.c:511:1",
+          "end_node_id": "O:drivers/ddr/fsl/main.c:651:compute_fsl_memctl_config_regs"
+        },
+        {
+          "type": "DATA_FLOW",
+          "start_node_id": "O:drivers/ddr/fsl/main.c:651:compute_fsl_memctl_config_regs",
+          "end_node_id": "V:F:drivers/ddr/fsl/ctrl_regs.c:2324:compute_fsl_memctl_config_regs:param:ddr"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:F:drivers/ddr/fsl/ctrl_regs.c:2324:compute_fsl_memctl_config_regs:param:ddr",
+          "end_node_id": "O:drivers/ddr/fsl/ctrl_regs.c:2343:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 104,
+        "dependency_depth": 0,
+        "source_file": "configs/toradex-smarc-imx95_defconfig",
+        "selects": "[]",
+        "default": "4",
+        "depends_on_all": [],
+        "name": "CONFIG_SYS_RX_ETH_BUFFER",
+        "menu_path": "[]",
+        "location": "net/Kconfig:249",
+        "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+        "prompt": "Number of receive packet buffers",
+        "value": "8",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/net/rtl8169.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 779,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"tpc->TxDescArray\", \"0x0\", \"NUM_TX_DESC * sizeof(struct TxDesc)\"]",
+        "id": "O:drivers/net/rtl8169.c:779:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": "macro_expression",
+      "len_macro_name": "NUM_TX_DESC",
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 104,
+          "dependency_depth": 0,
+          "source_file": "configs/toradex-smarc-imx95_defconfig",
+          "selects": "[]",
+          "default": "4",
+          "depends_on_all": [],
+          "name": "CONFIG_SYS_RX_ETH_BUFFER",
+          "menu_path": "[]",
+          "location": "net/Kconfig:249",
+          "id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+          "prompt": "Number of receive packet buffers",
+          "value": "8",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 88,
+          "scope": "macro",
+          "name": "NUM_RX_DESC",
+          "column": 0,
+          "initialization": "CONFIG_SYS_RX_ETH_BUFFER",
+          "id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "graph_name": "uboot",
+          "line": 336,
+          "kind": "struct",
+          "column": 0,
+          "name": "rtl8169_private",
+          "id": "T:drivers/net/rtl8169.c:rtl8169_private",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "graph_name": "uboot",
+          "variable_type": "struct rtl8169_private*",
+          "line": 350,
+          "scope": "static",
+          "name": "tpc",
+          "column": 31,
+          "initialization": "",
+          "id": "V:drivers/net/rtl8169.c:350:31:tpc",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/net/rtl8169.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 779,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"tpc->TxDescArray\", \"0x0\", \"NUM_TX_DESC * sizeof(struct TxDesc)\"]",
+          "id": "O:drivers/net/rtl8169.c:779:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_SYS_RX_ETH_BUFFER",
+          "end_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:drivers/net/rtl8169.c:NUM_RX_DESC",
+          "end_node_id": "T:drivers/net/rtl8169.c:rtl8169_private"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/net/rtl8169.c:rtl8169_private",
+          "end_node_id": "V:drivers/net/rtl8169.c:350:31:tpc"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:drivers/net/rtl8169.c:350:31:tpc",
+          "end_node_id": "O:drivers/net/rtl8169.c:779:memset"
+        }
+      ]
+    },
+    {
+      "triage": "safe",
+      "ground_truth": "pending",
+      "correctness": false,
+      "sanitizer": "P4_sizeof",
+      "sanitizer_node": null,
+      "sanitizer_evidence": null,
+      "config": {
+        "value_type": "int",
+        "dependent_count": 0,
+        "graph_name": "uboot",
+        "line": 45,
+        "dependency_depth": 0,
+        "source_file": "configs/iot_devkit_defconfig",
+        "selects": "[]",
+        "default": "64",
+        "depends_on_all": [],
+        "name": "CONFIG_USB_DWC2_BUFFER_SIZE",
+        "menu_path": "[\"USB Host Controller Drivers\"]",
+        "location": "drivers/usb/host/Kconfig:421",
+        "id": "CONFIG:CONFIG_USB_DWC2_BUFFER_SIZE",
+        "prompt": "Data buffer size in kB",
+        "value": "16",
+        "dependents_all": [],
+        "_labels": [
+          "ConfigParam"
+        ]
+      },
+      "sink": {
+        "file": "drivers/usb/host/dwc2.c",
+        "operation_type": "COPY_SINK",
+        "graph_name": "uboot",
+        "line": 1175,
+        "call_count": 1,
+        "sink_type": "COPY_SINK",
+        "column": 1,
+        "name": "memset",
+        "arguments": "[\"priv\", \"'\\\\0'\", \"sizeof(*priv)\"]",
+        "id": "O:drivers/usb/host/dwc2.c:1175:memset",
+        "_labels": [
+          "Operation"
+        ]
+      },
+      "dst_def_node": null,
+      "len_def_node": null,
+      "len_source": null,
+      "len_macro_name": null,
+      "path_node_count": 5,
+      "path_rel_count": 4,
+      "path_nodes": [
+        {
+          "value_type": "int",
+          "dependent_count": 0,
+          "graph_name": "uboot",
+          "line": 45,
+          "dependency_depth": 0,
+          "source_file": "configs/iot_devkit_defconfig",
+          "selects": "[]",
+          "default": "64",
+          "depends_on_all": [],
+          "name": "CONFIG_USB_DWC2_BUFFER_SIZE",
+          "menu_path": "[\"USB Host Controller Drivers\"]",
+          "location": "drivers/usb/host/Kconfig:421",
+          "id": "CONFIG:CONFIG_USB_DWC2_BUFFER_SIZE",
+          "prompt": "Data buffer size in kB",
+          "value": "16",
+          "dependents_all": [],
+          "_labels": [
+            "ConfigParam"
+          ]
+        },
+        {
+          "file": "drivers/usb/host/dwc2.c",
+          "graph_name": "uboot",
+          "variable_type": "macro",
+          "line": 35,
+          "scope": "macro",
+          "column": 0,
+          "name": "DWC2_DATA_BUF_SIZE",
+          "initialization": "CONFIG_USB_DWC2_BUFFER_SIZE",
+          "id": "V:M:drivers/usb/host/dwc2.c:DWC2_DATA_BUF_SIZE",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/usb/host/dwc2.c",
+          "graph_name": "uboot",
+          "line": 40,
+          "kind": "struct",
+          "column": 0,
+          "name": "dwc2_priv",
+          "id": "T:drivers/usb/host/dwc2.c:dwc2_priv",
+          "_labels": [
+            "Type"
+          ]
+        },
+        {
+          "file": "drivers/usb/host/dwc2.c",
+          "graph_name": "uboot",
+          "variable_type": "struct dwc2_priv*",
+          "line": 1173,
+          "scope": "local",
+          "name": "priv",
+          "column": 18,
+          "initialization": "&local",
+          "id": "V:drivers/usb/host/dwc2.c:1173:18:priv",
+          "reference_count": 1,
+          "_labels": [
+            "Variable"
+          ]
+        },
+        {
+          "file": "drivers/usb/host/dwc2.c",
+          "operation_type": "COPY_SINK",
+          "graph_name": "uboot",
+          "line": 1175,
+          "call_count": 1,
+          "sink_type": "COPY_SINK",
+          "column": 1,
+          "name": "memset",
+          "arguments": "[\"priv\", \"'\\\\0'\", \"sizeof(*priv)\"]",
+          "id": "O:drivers/usb/host/dwc2.c:1175:memset",
+          "_labels": [
+            "Operation"
+          ]
+        }
+      ],
+      "path_rels": [
+        {
+          "type": "AFFECTS",
+          "start_node_id": "CONFIG:CONFIG_USB_DWC2_BUFFER_SIZE",
+          "end_node_id": "V:M:drivers/usb/host/dwc2.c:DWC2_DATA_BUF_SIZE"
+        },
+        {
+          "type": "AFFECTS",
+          "start_node_id": "V:M:drivers/usb/host/dwc2.c:DWC2_DATA_BUF_SIZE",
+          "end_node_id": "T:drivers/usb/host/dwc2.c:dwc2_priv"
+        },
+        {
+          "type": "INSTANCE_OF",
+          "start_node_id": "T:drivers/usb/host/dwc2.c:dwc2_priv",
+          "end_node_id": "V:drivers/usb/host/dwc2.c:1173:18:priv"
+        },
+        {
+          "type": "USES",
+          "start_node_id": "V:drivers/usb/host/dwc2.c:1173:18:priv",
+          "end_node_id": "O:drivers/usb/host/dwc2.c:1175:memset"
+        }
+      ]
+    }
+  ]
+}

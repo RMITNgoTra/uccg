@@ -1,0 +1,41 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_table_total",
+  "generated_at": "2026-04-19T10:22:11.975650",
+  "graph_name": "zephyr",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "zephyr",
+      "scenario": "all",
+      "safe_rows": 396,
+      "unsafe_rows": 233,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.629571
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "P1_only",
+      "safe_rows": 363,
+      "unsafe_rows": 266,
+      "recall_vuln": 0.75,
+      "triage_reduction": 0.577107
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "P2_only",
+      "safe_rows": 26,
+      "unsafe_rows": 603,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.041335
+    },
+    {
+      "graph_name": "zephyr",
+      "scenario": "P3_only",
+      "safe_rows": 21,
+      "unsafe_rows": 608,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.033386
+    }
+  ]
+}

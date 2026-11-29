@@ -1,0 +1,244 @@
+{
+  "generated_at": "2026-04-15T15:49:54",
+  "graph_name": "zephyr37",
+  "cve_coverage": {
+    "CVE-2020-10059": "PASS",
+    "CVE-2020-10072": "PASS",
+    "CVE-2020-13598": "PASS",
+    "CVE-2021-3861": "PASS",
+    "CVE-2023-4265": "PASS",
+    "CVE-2023-5563": "FAIL",
+    "CVE-2024-3332": "PASS",
+    "CVE-2024-5931": "PASS",
+    "CVE-2025-12899": "PASS"
+  },
+  "cve_coverage_count": "8/9",
+  "total_checks_passed": "8/9",
+  "all_passed": false,
+  "path_hops": {
+    "CVE-2020-10059": 2,
+    "CVE-2020-10072": 2,
+    "CVE-2020-13598": 2,
+    "CVE-2021-3861": 2,
+    "CVE-2023-4265": 2,
+    "CVE-2023-5563": null,
+    "CVE-2024-3332": 2,
+    "CVE-2024-5931": 2,
+    "CVE-2025-12899": 2
+  },
+  "single_hop_cves": [],
+  "multi_hop_cves": [
+    "CVE-2020-10059",
+    "CVE-2020-10072",
+    "CVE-2020-13598",
+    "CVE-2021-3861",
+    "CVE-2023-4265",
+    "CVE-2024-3332",
+    "CVE-2024-5931",
+    "CVE-2025-12899"
+  ],
+  "results": [
+    {
+      "name": "CVE-2020-10059: path exists",
+      "status": "PASS",
+      "detail": "Path exists (3 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE n1.compressed_text CONTAINS $contains_1 RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_UPDATEHUB_DTLS",
+        "contains_1": "verify = TLS_PEER_VERIFY"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_UPDATEHUB_DTLS'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE n1.compressed_text CONTAINS 'verify = TLS_PEER_VERIFY' RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2020-10072: path exists",
+      "status": "PASS",
+      "detail": "Path exists (6 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_NET_SOCKETS",
+        "file_1": "sockets"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_NET_SOCKETS'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'sockets' OR n1.id CONTAINS 'sockets') RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2020-13598: path exists",
+      "status": "PASS",
+      "detail": "Path exists (2 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_FS_FATFS_LFN",
+        "file_1": "fat"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_FS_FATFS_LFN'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'fat' OR n1.id CONTAINS 'fat') RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2021-3861: path exists",
+      "status": "PASS",
+      "detail": "Path exists (2 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_USB_REQUEST_BUFFER_SIZE",
+        "file_1": "function_rndis"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_USB_REQUEST_BUFFER_SIZE'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'function_rndis' OR n1.id CONTAINS 'function_rndis') RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2023-4265: path exists",
+      "status": "PASS",
+      "detail": "Path exists (2 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_USB_REQUEST_BUFFER_SIZE",
+        "file_1": "function_rndis"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_USB_REQUEST_BUFFER_SIZE'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'function_rndis' OR n1.id CONTAINS 'function_rndis') RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2023-5563: path exists",
+      "status": "FAIL",
+      "detail": "Path not found",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE n1.compressed_text CONTAINS $contains_1 RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_CAN_AUTO_BUS_OFF_RECOVERY",
+        "contains_1": "can_sja1000_leave_reset_mode_nowait"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr36', name: 'CONFIG_CAN_AUTO_BUS_OFF_RECOVERY'})-[*1..10]->(n1 {graph_name: 'zephyr36'}) WHERE n1.compressed_text CONTAINS 'can_sja1000_leave_reset_mode_nowait' RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2024-3332: path exists",
+      "status": "PASS",
+      "detail": "Path exists (2 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_BT_SMP",
+        "file_1": "bluetooth/host"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_BT_SMP'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'bluetooth/host' OR n1.id CONTAINS 'bluetooth/host') RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2024-5931: path exists",
+      "status": "PASS",
+      "detail": "Path exists (8 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_BT_BAP_BASS_MAX_SUBGROUPS",
+        "file_1": "bap_broadcast_assistant"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_BT_BAP_BASS_MAX_SUBGROUPS'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'bap_broadcast_assistant' OR n1.id CONTAINS 'bap_broadcast_assistant') RETURN path LIMIT 1"
+    },
+    {
+      "name": "CVE-2025-12899: path exists",
+      "status": "PASS",
+      "detail": "Path exists (4 nodes)",
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_NET_IPV4",
+        "file_1": "icmp"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_NET_IPV4'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'icmp' OR n1.id CONTAINS 'icmp') RETURN path LIMIT 1"
+    }
+  ],
+  "cypher_path_config_to_vuln": {
+    "CVE-2020-10059": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE n1.compressed_text CONTAINS $contains_1 RETURN path LIMIT 1",
+    "CVE-2020-10072": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2020-13598": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2021-3861": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2023-4265": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2023-5563": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2024-3332": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2024-5931": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+    "CVE-2025-12899": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1"
+  },
+  "cypher_for_manual_check": {
+    "CVE-2020-10059": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE n1.compressed_text CONTAINS $contains_1 RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_UPDATEHUB_DTLS",
+        "contains_1": "verify = TLS_PEER_VERIFY"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_UPDATEHUB_DTLS'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE n1.compressed_text CONTAINS 'verify = TLS_PEER_VERIFY' RETURN path LIMIT 1"
+    },
+    "CVE-2020-10072": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_NET_SOCKETS",
+        "file_1": "sockets"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_NET_SOCKETS'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'sockets' OR n1.id CONTAINS 'sockets') RETURN path LIMIT 1"
+    },
+    "CVE-2020-13598": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_FS_FATFS_LFN",
+        "file_1": "fat"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_FS_FATFS_LFN'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'fat' OR n1.id CONTAINS 'fat') RETURN path LIMIT 1"
+    },
+    "CVE-2021-3861": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_USB_REQUEST_BUFFER_SIZE",
+        "file_1": "function_rndis"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_USB_REQUEST_BUFFER_SIZE'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'function_rndis' OR n1.id CONTAINS 'function_rndis') RETURN path LIMIT 1"
+    },
+    "CVE-2023-4265": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_USB_REQUEST_BUFFER_SIZE",
+        "file_1": "function_rndis"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_USB_REQUEST_BUFFER_SIZE'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'function_rndis' OR n1.id CONTAINS 'function_rndis') RETURN path LIMIT 1"
+    },
+    "CVE-2023-5563": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_CAN_SJA1000",
+        "file_1": "sja1000"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_CAN_SJA1000'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'sja1000' OR n1.id CONTAINS 'sja1000') RETURN path LIMIT 1"
+    },
+    "CVE-2024-3332": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_BT_SMP",
+        "file_1": "bluetooth/host"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_BT_SMP'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'bluetooth/host' OR n1.id CONTAINS 'bluetooth/host') RETURN path LIMIT 1"
+    },
+    "CVE-2024-5931": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_BT_BAP_BASS_MAX_SUBGROUPS",
+        "file_1": "bap_broadcast_assistant"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_BT_BAP_BASS_MAX_SUBGROUPS'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'bap_broadcast_assistant' OR n1.id CONTAINS 'bap_broadcast_assistant') RETURN path LIMIT 1"
+    },
+    "CVE-2025-12899": {
+      "cypher": "MATCH path = (n0:ConfigParam {graph_name: $g, name: $name0})-[*1..10]->(n1 {graph_name: $g}) WHERE (n1.file CONTAINS $file_1 OR n1.id CONTAINS $file_1) RETURN path LIMIT 1",
+      "params": {
+        "g": "zephyr",
+        "name0": "CONFIG_NET_IPV4",
+        "file_1": "icmp"
+      },
+      "cypher_runnable": "MATCH path = (n0:ConfigParam {graph_name: 'zephyr', name: 'CONFIG_NET_IPV4'})-[*1..10]->(n1 {graph_name: 'zephyr'}) WHERE (n1.file CONTAINS 'icmp' OR n1.id CONTAINS 'icmp') RETURN path LIMIT 1"
+    }
+  }
+}

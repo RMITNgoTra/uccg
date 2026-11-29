@@ -1,0 +1,10 @@
+sample:
+  name: UCCG ZS-02 buf-size-through-const
+tests:
+  sample.uccg.zs02_buf_size:
+    tags: uccg
+    harness: console
+    harness_config:
+      type: one_line
+      regex:
+        - "UCCG ZS-02"

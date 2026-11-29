@@ -1,0 +1,9 @@
+# Dependencies for UCCG artifact — CCS 2026 anonymous submission
+chardet===5.2.0
+neo4j===5.28.3
+PyYAML===6.0.3
+tree-sitter===0.25.2
+tree-sitter-c===0.24.1
+numpy===1.26.4
+pandas===2.3.3
+pyarrow===15.0.2

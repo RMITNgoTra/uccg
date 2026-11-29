@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-04-15T21:30:34",
+  "graph_name": "uboot",
+  "timing_seconds": {
+    "phase1_stage1_config_steps_1_to_3": 2.16,
+    "phase1_stage2_code_steps_1_to_5": 730.31,
+    "phase1_total": 732.47,
+    "neo4j_stage1_config_step4": 6.55,
+    "neo4j_stage2_code_step6": 299.52,
+    "neo4j_total": 306.07,
+    "pipeline_total": 1038.54
+  },
+  "kconfig_parse": {
+    "parameters": 8498,
+    "choices": 370,
+    "menus": 202
+  },
+  "config_lookup_parameter_count": 8498,
+  "nodes": {
+    "in_memory_before_neo4j": {
+      "code_by_label": {
+        "Function": 60367,
+        "Variable": 546256,
+        "Operation": 514547,
+        "Statement": 426921,
+        "ConfigBranch": 25551
+      },
+      "config_by_label": {
+        "ConfigParam": 8498,
+        "ConfigChoice": 370,
+        "ConfigMenu": 202
+      },
+      "total": 1582712
+    }
+  },
+  "edges": {
+    "in_memory_before_neo4j": {
+      "code_by_type": {
+        "total_edges": 2559925,
+        "CALLS": 373496,
+        "DEFINES": 143160,
+        "USES": 1105933,
+        "DATA_FLOW": 348354,
+        "RESULT_FLOWS_TO": 247715,
+        "CONTAINED_IN": 9249,
+        "CONTAINS": 260797,
+        "AFFECTS": 6623,
+        "CONTROLS": 43299
+      },
+      "config_by_type": {
+        "DEPENDS_ON": 5388,
+        "SELECTS": 6618,
+        "IN_CHOICE": 1864,
+        "IN_MENU": 4632,
+        "total": 18502
+      }
+    }
+  }
+}

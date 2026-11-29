@@ -1,0 +1,20 @@
+mainmenu "UCCG correctness benchmark configuration"
+
+# Used by SC-01, SC-02, SC-05, SC-06
+config UCCG_X
+	int "Buffer size (value-flow test cases)"
+	default 16
+	range 1 64
+
+# Used by SC-03, SC-04 (struct-field-size test cases)
+config UCCG_ADDR_LEN
+	int "Address buffer length (struct-field test cases)"
+	default 8
+	range 1 16
+
+# Used by SC-07 (control-gate test case)
+config UCCG_BOOL_Y
+	bool "Enable control-gated copy (SC-07)"
+	default y
+
+osource "Kconfig.zephyr"

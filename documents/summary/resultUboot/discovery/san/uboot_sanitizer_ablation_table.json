@@ -1,0 +1,151 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_table",
+  "generated_at": "2026-04-19T09:46:35.830747",
+  "graph_name": "uboot",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "uboot",
+      "hop": 1,
+      "scenario": "all",
+      "safe_rows": 32,
+      "unsafe_rows": 21,
+      "recall_vuln": 0.0,
+      "triage_reduction": 0.603774
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 1,
+      "scenario": "P1_only",
+      "safe_rows": 14,
+      "unsafe_rows": 39,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.264151
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 1,
+      "scenario": "P2_only",
+      "safe_rows": 10,
+      "unsafe_rows": 43,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.188679
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 1,
+      "scenario": "P3_only",
+      "safe_rows": 14,
+      "unsafe_rows": 39,
+      "recall_vuln": 0.0,
+      "triage_reduction": 0.264151
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 2,
+      "scenario": "all",
+      "safe_rows": 13,
+      "unsafe_rows": 37,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.26
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 2,
+      "scenario": "P1_only",
+      "safe_rows": 12,
+      "unsafe_rows": 38,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.24
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 2,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 50,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 2,
+      "scenario": "P3_only",
+      "safe_rows": 7,
+      "unsafe_rows": 43,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.14
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 3,
+      "scenario": "all",
+      "safe_rows": 24,
+      "unsafe_rows": 31,
+      "recall_vuln": null,
+      "triage_reduction": 0.436364
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 3,
+      "scenario": "P1_only",
+      "safe_rows": 23,
+      "unsafe_rows": 32,
+      "recall_vuln": null,
+      "triage_reduction": 0.418182
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 3,
+      "scenario": "P2_only",
+      "safe_rows": 0,
+      "unsafe_rows": 55,
+      "recall_vuln": null,
+      "triage_reduction": 0.0
+    },
+    {
+      "graph_name": "uboot",
+      "hop": 3,
+      "scenario": "P3_only",
+      "safe_rows": 1,
+      "unsafe_rows": 54,
+      "recall_vuln": null,
+      "triage_reduction": 0.018182
+    }
+  ],
+  "total_table": [
+    {
+      "graph_name": "uboot",
+      "scenario": "all",
+      "safe_rows": 69,
+      "unsafe_rows": 89,
+      "recall_vuln": 0.9412,
+      "triage_reduction": 0.436709
+    },
+    {
+      "graph_name": "uboot",
+      "scenario": "P1_only",
+      "safe_rows": 49,
+      "unsafe_rows": 109,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.310127
+    },
+    {
+      "graph_name": "uboot",
+      "scenario": "P2_only",
+      "safe_rows": 10,
+      "unsafe_rows": 148,
+      "recall_vuln": 1.0,
+      "triage_reduction": 0.063291
+    },
+    {
+      "graph_name": "uboot",
+      "scenario": "P3_only",
+      "safe_rows": 22,
+      "unsafe_rows": 136,
+      "recall_vuln": 0.9412,
+      "triage_reduction": 0.139241
+    }
+  ]
+}

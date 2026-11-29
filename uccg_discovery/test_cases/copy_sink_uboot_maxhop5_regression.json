@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "graph_name": "uboot",
+    "sink_type": "COPY_SINK",
+    "max_hops": 5,
+    "source_run": "uboot-0day-UCCG-UBOOT-01-04"
+  },
+  "expected": {
+    "count": 14,
+    "required_file_lines": [
+      "board/friendlyarm/nanopi2/board.c:368",
+      "board/friendlyarm/nanopi2/board.c:372",
+      "board/friendlyarm/nanopi2/board.c:384",
+      "board/friendlyarm/nanopi2/board.c:392",
+      "board/toradex/common/tdx-cfg-block.c:509",
+      "board/toradex/common/tdx-cfg-block.c:522",
+      "board/toradex/common/tdx-cfg-block.c:536",
+      "board/toradex/common/tdx-cfg-block.c:745",
+      "board/toradex/common/tdx-cfg-block.c:750",
+      "board/toradex/common/tdx-cfg-block.c:764",
+      "board/toradex/common/tdx-cfg-block.c:800",
+      "board/toradex/common/tdx-cfg-block.c:908",
+      "board/samsung/common/misc.c:107"
+    ],
+    "safe_file_lines": [
+      "common/cli_hush.c:1030"
+    ],
+    "forbidden_file_lines": []
+  }
+}

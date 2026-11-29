@@ -1,0 +1,4 @@
+chardet>=5.0.0
+neo4j>=5.0.0
+tree-sitter>=0.22.0
+tree-sitter-c>=0.23.0

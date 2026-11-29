@@ -1,0 +1,64 @@
+{
+  "kind": "copy_sink_sanitizer_ablation_disabled_table_total",
+  "generated_at": "2026-04-19T15:25:08.248430",
+  "graph_name": "linux",
+  "sink_type": "COPY_SINK",
+  "max_hop_allow": 3,
+  "rows": [
+    {
+      "graph_name": "linux",
+      "scenario": "all",
+      "disabled_p_index": null,
+      "disabled_pattern": null,
+      "safe_rows": 63,
+      "unsafe_rows": 32,
+      "recall_vuln": null,
+      "triage_reduction": 0.663158,
+      "safe_rows_delta_vs_all": 0
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "all-P1",
+      "disabled_p_index": 1,
+      "disabled_pattern": "P1_sizeof",
+      "safe_rows": 9,
+      "unsafe_rows": 86,
+      "recall_vuln": null,
+      "triage_reduction": 0.094737,
+      "safe_rows_delta_vs_all": 54
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "all-P2",
+      "disabled_p_index": 2,
+      "disabled_pattern": "P2_config_size_naming",
+      "safe_rows": 63,
+      "unsafe_rows": 32,
+      "recall_vuln": null,
+      "triage_reduction": 0.663158,
+      "safe_rows_delta_vs_all": 0
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "all-P3",
+      "disabled_p_index": 3,
+      "disabled_pattern": "P3_bounded_format",
+      "safe_rows": 54,
+      "unsafe_rows": 41,
+      "recall_vuln": null,
+      "triage_reduction": 0.568421,
+      "safe_rows_delta_vs_all": 9
+    },
+    {
+      "graph_name": "linux",
+      "scenario": "none",
+      "disabled_p_index": null,
+      "disabled_pattern": null,
+      "safe_rows": 0,
+      "unsafe_rows": 95,
+      "recall_vuln": null,
+      "triage_reduction": 0.0,
+      "safe_rows_delta_vs_all": 63
+    }
+  ]
+}

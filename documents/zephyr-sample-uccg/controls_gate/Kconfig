@@ -1,0 +1,60 @@
+mainmenu "UCCG CONTROLS-gating benchmark configuration"
+
+# CG-01: plain positive gate
+config UCCG_CG_BASIC
+	bool "Enable the positively gated copy (CG-01)"
+	default y
+
+# CG-02: negative gate (#ifndef). The unsafe fallback is compiled when this
+# symbol is NOT set, so the vulnerable assignment is n, not y.
+config UCCG_CG_SAFE_MODE
+	bool "Use the bounded copy path (CG-02)"
+	default n
+
+# CG-03: #else arm. The unsafe copy lives in the else, so it is reached when
+# this symbol is unset.
+config UCCG_CG_FAST
+	bool "Use the fast path (CG-03)"
+	default n
+
+# CG-04: #elif chain. Mode 2 selects the unsafe arm.
+config UCCG_CG_MODE
+	int "Transfer mode (CG-04)"
+	default 2
+	range 0 3
+
+# CG-05: nested gates. Both must hold for the sink to be compiled.
+config UCCG_CG_OUTER
+	bool "Outer gate (CG-05)"
+	default y
+
+config UCCG_CG_INNER
+	bool "Inner gate (CG-05)"
+	default y
+
+# CG-06: compound condition, both symbols tested in one #if.
+config UCCG_CG_A
+	bool "Compound gate A (CG-06)"
+	default y
+
+config UCCG_CG_B
+	bool "Compound gate B (CG-06)"
+	default y
+
+# CG-07: asymmetric gating. The sink is gated by this symbol; its bounds check
+# is outside the gated region and is governed by a different symbol.
+config UCCG_CG_ASYM_SINK
+	bool "Gate over the sink (CG-07)"
+	default y
+
+config UCCG_CG_ASYM_GUARD
+	bool "Gate over the bounds check (CG-07)"
+	default n
+
+# CG-08: the whole helper function is gated; the sink is reached through a call
+# from ungated code.
+config UCCG_CG_CROSSFN
+	bool "Compile the gated helper (CG-08)"
+	default y
+
+osource "Kconfig.zephyr"

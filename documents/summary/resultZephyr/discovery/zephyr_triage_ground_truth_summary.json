@@ -1,0 +1,122 @@
+{
+ "source": [
+  "zephyr_triage_hop1.json",
+  "zephyr_triage_hop2.json",
+  "zephyr_triage_hop3.json"
+ ],
+ "ground_truth_only": true,
+ "overall": {
+  "total": 629,
+  "vuln": 16,
+  "syntheticVuln": 0,
+  "realVuln": 0,
+  "safe": 613,
+  "vuln_ratio": 0.025437
+ },
+ "per_file": [
+  {
+   "file": "zephyr_triage_hop1.json",
+   "total": 68,
+   "vuln": 3,
+   "safe": 65,
+   "vuln_ratio": 0.044118
+  },
+  {
+   "file": "zephyr_triage_hop2.json",
+   "total": 213,
+   "vuln": 5,
+   "safe": 208,
+   "vuln_ratio": 0.023474
+  },
+  {
+   "file": "zephyr_triage_hop3.json",
+   "total": 348,
+   "vuln": 8,
+   "safe": 340,
+   "vuln_ratio": 0.022989
+  }
+ ],
+ "vuln_items": [
+  {
+   "hop": 1,
+   "config": "CONFIG_UCCG_X",
+   "sink_file_line": "samples/uccg/toy_copy_sink/src/main.c:49"
+  },
+  {
+   "hop": 1,
+   "config": "CONFIG_WIFI_CREDENTIALS_STATIC_SSID",
+   "sink_file_line": "subsys/net/l2/wifi/wifi_mgmt.c:1814"
+  },
+  {
+   "hop": 1,
+   "config": "CONFIG_ZS01_SSID",
+   "sink_file_line": "samples/uccg/zs01_strlen_chain/src/main.c:44"
+  },
+  {
+   "hop": 2,
+   "config": "CONFIG_AWS_MQTT_PORT",
+   "sink_file_line": "samples/net/cloud/aws_iot_mqtt/src/main.c:442"
+  },
+  {
+   "hop": 2,
+   "config": "CONFIG_TLS_CREDENTIALS_SHELL_DIGEST_BUF_SIZE",
+   "sink_file_line": "subsys/net/lib/tls_credentials/tls_credentials_shell.c:818"
+  },
+  {
+   "hop": 2,
+   "config": "CONFIG_UCCG_X",
+   "sink_file_line": "samples/uccg/toy_copy_sink/src/main.c:93"
+  },
+  {
+   "hop": 2,
+   "config": "CONFIG_UCCG_X",
+   "sink_file_line": "samples/uccg/toy_copy_sink/src/main.c:59"
+  },
+  {
+   "hop": 2,
+   "config": "CONFIG_LOG_BACKEND_NET_USE_DHCPV4_OPTION",
+   "sink_file_line": "subsys/net/lib/dhcpv4/dhcpv4.c:100"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_LORA_RYLRXX_CMD_BUF_SIZE",
+   "sink_file_line": "drivers/lora/rylrxxx.c:265"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_LORA_RYLRXX_CMD_BUF_SIZE",
+   "sink_file_line": "drivers/lora/rylrxxx.c:295"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_LORA_RYLRXX_CMD_BUF_SIZE",
+   "sink_file_line": "drivers/lora/rylrxxx.c:317"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_WIFI_ESWIFI_MAX_DATA_SIZE",
+   "sink_file_line": "drivers/wifi/eswifi/eswifi_socket_offload.c:211"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_UCCG_ADDR_LEN",
+   "sink_file_line": "samples/uccg/toy_copy_sink/src/main.c:81"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_UCCG_ADDR_LEN",
+   "sink_file_line": "samples/uccg/toy_copy_sink/src/main.c:70"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_UCCG_ADDR_LEN",
+   "sink_file_line": "samples/uccg/fp_copy_sink/src/main.c:61"
+  },
+  {
+   "hop": 3,
+   "config": "CONFIG_UCCG_PKT_LEN",
+   "sink_file_line": "samples/uccg/fp_copy_sink/src/main.c:87"
+  }
+ ],
+ "vuln_items_count": 16
+}

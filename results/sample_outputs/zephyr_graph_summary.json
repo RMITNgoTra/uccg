@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-04-16T21:34:38",
+  "graph_name": "zephyr",
+  "timing_seconds": {
+    "phase1_stage1_config_steps_1_to_3": 5.93,
+    "phase1_stage2_code_steps_1_to_5": 446.69,
+    "phase1_total": 452.63,
+    "neo4j_stage1_config_step4": 8.12,
+    "neo4j_stage2_code_step6": 302.59,
+    "neo4j_total": 310.7,
+    "pipeline_total": 763.33
+  },
+  "kconfig_parse": {
+    "parameters": 19742,
+    "choices": 767,
+    "menus": 390
+  },
+  "config_lookup_parameter_count": 19742,
+  "nodes": {
+    "in_memory_before_neo4j": {
+      "code_by_label": {
+        "Function": 71421,
+        "Variable": 364206,
+        "Operation": 374963,
+        "Statement": 416400,
+        "ConfigBranch": 38642
+      },
+      "config_by_label": {
+        "ConfigParam": 19742,
+        "ConfigChoice": 767,
+        "ConfigMenu": 390
+      },
+      "total": 1286531
+    }
+  },
+  "edges": {
+    "in_memory_before_neo4j": {
+      "code_by_type": {
+        "total_edges": 2466407,
+        "CALLS": 339428,
+        "DEFINES": 136782,
+        "USES": 1053771,
+        "DATA_FLOW": 331467,
+        "RESULT_FLOWS_TO": 213854,
+        "CONTAINED_IN": 14764,
+        "CONTAINS": 243449,
+        "AFFECTS": 12762,
+        "CONTROLS": 57735
+      },
+      "config_by_type": {
+        "DEPENDS_ON": 4222,
+        "SELECTS": 13465,
+        "IN_CHOICE": 1979,
+        "IN_MENU": 3098,
+        "total": 22764
+      }
+    }
+  }
+}
