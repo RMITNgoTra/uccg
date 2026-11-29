@@ -104,3 +104,8 @@ ground-truth CVE labels used in the comparison with Joern.
 Per-finding reports for vulnerabilities that upstream maintainers have not yet
 fixed are deliberately not included, as stated in the paper's Ethical
 Considerations.
+
+## License
+
+The code in this repository is released under the MIT License; see `LICENSE`.
+The paper itself is published open access under CC-BY 4.0.
